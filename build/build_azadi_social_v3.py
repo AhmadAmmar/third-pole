@@ -43,7 +43,7 @@ wrap, esc = v.wrap, v.esc
 
 def mark(S=512, sea=PAPER, ring=True):
     """The v2 map mark in v3 colours: madder land, indigo mountains, cream rivers, marigold star."""
-    s = v.mark_southasia(S, land_col=MADDER, sea=sea, ink=INDIGO, contours=PAPER, ring=ring)
+    s = v.mark_southasia(S, land_col=MADDER, sea=sea, ink=INDIGO, contours=INDIGO, ring=ring)   # mountains indigo, rivers cream
     return s.replace(f'fill="{INDIGO}" stroke="{sea}"', f'fill="{MARIGOLD}" stroke="{INDIGO}"')
 
 
