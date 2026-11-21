@@ -140,7 +140,9 @@ class Renderer:
         self.page.set_content(self.head + svg + "</body></html>"); self.page.wait_for_timeout(900)
         self.page.screenshot(path=str(out))
         from PIL import Image
-        Image.open(out).convert("RGB").resize((W, H), Image.LANCZOS).save(out.with_name(out.stem + "_ig.jpg"), quality=95, subsampling=0)
+        ig = Image.open(out).convert("RGB").resize((W, H), Image.LANCZOS)          # Instagram's exact portrait size
+        ig.save(out.with_name(out.stem + "_ig.png"), optimize=True)                   # upload this: no resize, one compression
+        ig.save(out.with_name(out.stem + "_ig.jpg"), quality=95, subsampling=0)       # same image as JPEG, smaller file
 
     def close(self):
         self.b.close(); self.pw.stop()
