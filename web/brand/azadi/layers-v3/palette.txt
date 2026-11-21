@@ -1,0 +1,7 @@
+azadi.asia v3 palette
+paper     #f2ead9  rgb(242, 234, 217)
+ink       #211d1a  rgb(33, 29, 26)
+indigo    #24324a  rgb(36, 50, 74)
+madder    #9a3b32  rgb(154, 59, 50)
+marigold  #d39b3a  rgb(211, 155, 58)
+stone     #6b6358  rgb(107, 99, 88)
