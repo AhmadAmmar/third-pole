@@ -99,9 +99,7 @@ def write_psd(parts):
 
 def write_gpkg():
     f = OUT / "azadi_mark.gpkg"
-    if f.exists():
-        f.unlink()
-    crs = v.LAEA
+    crs = v.LAEA   # layers are overwritten one by one, so the file can stay open in QGIS
     disc = Point(0, 0).buffer(v.RADIUS, 256)
     gpd.GeoDataFrame({"part": ["sea disc"]}, geometry=[disc], crs=crs).to_file(f, layer="disc")
     gpd.GeoDataFrame({"part": ["land"]}, geometry=[v.LAND], crs=crs).to_file(f, layer="land")
@@ -113,6 +111,14 @@ def write_gpkg():
     riv["geometry"] = riv.geometry.intersection(v.LAND).simplify(3000)
     riv = riv[~riv.geometry.is_empty & riv.geom_type.isin(["LineString", "MultiLineString"])]
     riv[["name", "geometry"]].dissolve("name").reset_index().to_file(f, layer="rivers")
+    full = gpd.read_file(NE / "ne_50m_rivers_lake_centerlines.geojson").cx[25:135, -15:60]   # same rivers, not cut at the circle
+    full = full.to_crs(crs); src = v.DOM.buffer(150000)
+    seeds = full[full.intersects(src)]                     # rivers that rise in or cross the Third Pole ...
+    full = full[full.name.isin(set(seeds.name.dropna())) | full.intersects(src)]   # ... at full length, every named piece
+    full["name"] = full.name.fillna("")
+    full[["name", "geometry"]].dissolve("name").reset_index().to_file(f, layer="rivers_full")
+    land = gpd.read_file(NE / "ne_50m_land.geojson").cx[25:135, -15:60].to_crs(crs)
+    gpd.GeoDataFrame({"part": ["land beyond the circle"]}, geometry=[land.union_all()], crs=crs).to_file(f, layer="land_context")
     star = Polygon([inv(x, y) for x, y in star_geom()])
     gpd.GeoDataFrame({"part": ["star"]}, geometry=[star], crs=crs).to_file(f, layer="star")
     dom = gpd.read_file(DEV / "shared-geodata/data/third_pole/domain_variants/third_pole_domain_balanced_contiguous.geojson").to_crs(crs)

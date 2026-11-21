@@ -26,10 +26,19 @@ ld = qk.vec(G, "land", "Land, no borders (madder)"); qk.single(ld, MADDER, MADDE
 sd = qk.vec(G, "disc", "Sea disc (paper)"); qk.single(sd, PAPER, PAPER, 0); layers.append(sd)
 for l in layers:
     qk.add(P, l, grp)
-dm = qk.vec(G, "domain", "Third Pole domain, unsimplified (reference)"); qk.single(dm, None, MARIGOLD, 0.6)
-qk.add(P, dm, root.addGroup("Reference"), visible=False)
+ref = root.addGroup("Beyond the circle (reference)")
+rf = qk.vec(G, "rivers_full", "Rivers, full length (not cut at the circle)"); qk.single(rf, None, "#3b6ea5", 0.7); qk.label(rf, "name", 7)
+qk.add(P, rf, ref)
+dm = qk.vec(G, "domain", "Third Pole / mountain domain, full outline"); qk.single(dm, None, INDIGO, 0.8)
+dm.renderer().symbol().symbolLayer(0).setStrokeStyle(qk.Qt.PenStyle.DashLine); qk.add(P, dm, ref)
+lc = qk.vec(G, "land_context", "Land beyond the circle"); qk.single(lc, MADDER, MADDER, 0, opacity=.25); qk.add(P, lc, ref)
+bm = root.addGroup("Basemap")
+qk.add(P, qk.xyz(qk.LABELS, "Place labels and borders (Esri)"), bm)
+qk.add(P, qk.xyz("type=xyz&url=https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/%7Bz%7D/%7By%7D/%7Bx%7D&zmax=13&zmin=0", "Shaded relief (Esri)"), bm)
+qk.add(P, qk.xyz(qk.ESRI, "Satellite imagery (Esri)"), bm, visible=False)
+layers += [rf, lc]
 for l in layers + [dm]:
     assert l.isValid(), l.name()
-qk.set_view(P, QgsRectangle(-2800000, -2800000, 2800000, 2800000), P.crs())
+qk.set_view(P, QgsRectangle(-4500000, -3500000, 4500000, 4000000), P.crs())
 P.write(str(O / "azadi_mark.qgz")); print("wrote", O / "azadi_mark.qgz")
 qk.stop()
