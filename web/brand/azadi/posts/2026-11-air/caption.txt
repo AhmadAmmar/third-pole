@@ -1,6 +1,6 @@
 Smog has no border. Every winter one haze covers Lahore, Amritsar, Delhi and the cities of the Ganges plain, and each government points across the border for its cause. Satellites see one body of air. On 6 November 2026 the haze stretched 1,400 kilometres from Multan to Patna, with crop fires burning on both sides of the border.
 
-Breathing Lahore's air this year has cost the equivalent of 3.7 cigarettes a day, and Delhi's 3.9. In India's Punjab and Haryana 61% of crop fires now burn in November, the stillest weeks of the year, partly because laws passed in 2008 and 2009 to save groundwater pushed the rice harvest later. Under both Punjabs the groundwater is still falling.
+Breathing Lahore's air this year has cost the equivalent of 3.7 cigarettes a day, and Delhi's 3.9. In India's Punjab and Haryana 61% of crop fires now burn in November, when the air near the ground is renewed three to four times more slowly than in May, partly because laws passed in 2008 and 2009 to save groundwater pushed the rice harvest later. Under both Punjabs the groundwater is still falling.
 
 Every number comes from open satellite and ground data and our own analysis; sources and code are on the last slide. This is the first post in a series on the air of South Asia.
 

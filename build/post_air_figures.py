@@ -96,18 +96,42 @@ def haze_map(numbers):
     numbers.update(map_day="6 November 2026", map_fire_cells=int((fire > 0).sum()), map_aod_punjab=round(float(np.nanmedian(box)), 1))
 
 
+def ventilation(numbers):
+    """Monthly mean mixing-layer height (m), 10 m wind (m/s) and ventilation coefficient (their product, m2/s: how fast
+    the air near the ground is replaced), ERA5 daily means 2019-2026, Delhi and Lahore (south-asia-smog step 02)."""
+    c = pd.read_csv(SMOG / "outputs/city_daily.csv", parse_dates=["date"])
+    out = {}
+    for city in ("Delhi", "Lahore"):
+        x = c[c.city == city].copy(); x["vc"] = x.boundary_layer_height * x.wind
+        m = x.groupby(x.date.dt.month)[["boundary_layer_height", "wind", "vc"]].mean(); out[city] = m
+        key = city.lower()
+        numbers[f"{key}_blh_may"] = f"{m.loc[5, 'boundary_layer_height']:,.0f}"; numbers[f"{key}_blh_nov"] = f"{m.loc[11, 'boundary_layer_height']:,.0f}"
+        numbers[f"{key}_wind_nov"] = f"{m.loc[11, 'wind']:.1f}"; numbers[f"{key}_wind_may"] = f"{m.loc[5, 'wind']:.1f}"
+        numbers[f"{key}_vc_nov_share"] = f"{m.loc[11, 'vc'] / m.loc[5, 'vc']:.0%}"
+        numbers[f"{key}_vc_oct_to_nov"] = f"{1 - m.loc[11, 'vc'] / m.loc[10, 'vc']:.0%}"
+    numbers["met_years"] = "2019 to 2026"
+    return out
+
+
 def pm25_cycle(numbers):
     d = pd.read_csv(SMOG / "outputs/pm25_ground_daily.csv", parse_dates=["date"])
+    vent = ventilation(numbers)
     fig, ax = plt.subplots(figsize=(10, 3.9))
     months = np.arange(1, 13)
+    ax2 = ax.twinx(); ax2.set_zorder(0); ax.set_zorder(1); ax.patch.set_visible(False)
+    vc = (vent["Delhi"].vc + vent["Lahore"].vc) / 2 / 1000
+    ax2.bar(months, vc.reindex(months).values, width=.62, color="#d8cdb6", lw=0)
+    ax2.set_ylabel("ventilation, thousand m²/s\n(bars: how fast the air is replaced)", color=STONE, fontsize=12)
+    ax2.tick_params(colors=STONE, labelsize=11); ax2.spines["right"].set_visible(True); ax2.spines["right"].set_color(STONE)
     for c, col in (("Delhi", MADDER), ("Lahore", INDIGO)):
         s = d[(d.city == c) & (d.date.dt.year <= 2025)]
         m = s.groupby(s.date.dt.month).pm25.median().reindex(months)
         ax.plot(months, m.values, "-o", color=col, lw=2.6, ms=6)
-        ax.text(12.25, m.values[-1], c, color=col, fontsize=14, va="center", fontweight="bold")
+        ax.text(1.25, m.values[0] + (14 if c == "Lahore" else -18), c, color=col, fontsize=14, va="center", fontweight="bold",
+                path_effects=[pe.withStroke(linewidth=3, foreground=PAPER)])
         numbers[f"pm25_{c.lower()}_nov"] = int(round(m.loc[11])); numbers[f"pm25_{c.lower()}_jul"] = int(round(m.loc[7]))
     ax.axhline(15, color=STONE, lw=1, ls="--"); ax.text(1.1, 22, "WHO daily guideline, 15", fontsize=12, color=STONE)
-    ax.set_xticks(months, list("JFMAMJJASOND")); ax.set_xlim(.6, 13.4)
+    ax.set_xticks(months, list("JFMAMJJASOND")); ax.set_xlim(.5, 12.5)
     ax.set_ylabel("PM2.5, micrograms per m³\n(median of daily means)")
     ax.axvspan(10.5, 11.5, color=MARIGOLD, alpha=.18, lw=0)
     fig.tight_layout(); save(fig, "fig_pm25.png")

@@ -9,7 +9,7 @@
 \caption{
 Smog has no border. Every winter one haze covers Lahore, Amritsar, Delhi and the cities of the Ganges plain, and each government points across the border for its cause. Satellites see one body of air. On {{map_day}} the haze stretched 1,400 kilometres from Multan to Patna, with crop fires burning on both sides of the border.
 
-Breathing Lahore's air this year has cost the equivalent of {{lahore_cigs_2026}} cigarettes a day, and Delhi's {{delhi_cigs_2026}}. In India's Punjab and Haryana {{nov_post}} of crop fires now burn in November, the stillest weeks of the year, partly because laws passed in 2008 and 2009 to save groundwater pushed the rice harvest later. Under both Punjabs the groundwater is still falling.
+Breathing Lahore's air this year has cost the equivalent of {{lahore_cigs_2026}} cigarettes a day, and Delhi's {{delhi_cigs_2026}}. In India's Punjab and Haryana {{nov_post}} of crop fires now burn in November, when the air near the ground is renewed three to four times more slowly than in May, partly because laws passed in 2008 and 2009 to save groundwater pushed the rice harvest later. Under both Punjabs the groundwater is still falling.
 
 Every number comes from open satellite and ground data and our own analysis; sources and code are on the last slide. This is the first post in a series on the air of South Asia.
 }
@@ -21,7 +21,7 @@ Every number comes from open satellite and ground data and our own analysis; sou
 
 Every winter the same brown haze settles over Lahore, Amritsar, Delhi and the cities of the Ganges plain. It is usually reported city by city, as if each capital produced its own air, and each government tends to point across the border for its cause.
 
-Satellites see one body of air. This series follows it from space and from the ground: where the haze lies, why it thickens in November, who burns what and when, and how a law written to protect groundwater in Indian Punjab helped to move the worst smoke into the stillest weeks of the year.
+Satellites see one body of air. This series follows it from space and from the ground: where the haze lies, why it thickens in November, who burns what and when, and how a law written to protect groundwater in Indian Punjab helped to move the worst smoke into November, when the air over the plain is renewed three to four times more slowly than in spring.
 
 \slide{figure}{fig_map.png}
 \kicker{Air · {{map_day}}}
@@ -32,12 +32,12 @@ On {{map_day}} the particles in the air over the plain dimmed sunlight so strong
 
 \slide{figure}{fig_pm25.png}
 \kicker{Air · why winter}
-\title{The same city breathes a different air in November}
+\title{Why November air is worse}
 \source{Ground monitors (OpenAQ), median of daily mean PM2.5 by month, {{pm25_years}}; WHO air quality guidelines 2021}
 
-At street level, ground monitors measure PM2.5, the particles small enough to reach deep into the lungs. On a median July day Delhi breathes {{pm25_delhi_jul}} micrograms per cubic metre and Lahore {{pm25_lahore_jul}}; in November {{pm25_delhi_nov}} and {{pm25_lahore_nov}}, more than ten times the World Health Organization's daily guideline of 15.
+Ground monitors measure PM2.5, particles small enough to reach deep into the lungs. A median July day in Delhi carries {{pm25_delhi_jul}} micrograms per cubic metre; a November day {{pm25_delhi_nov}}, twelve times the World Health Organization's daily guideline of 15. Lahore rises from {{pm25_lahore_jul}} to {{pm25_lahore_nov}}.
 
-The cities do not emit ten times more in November. Vehicles, industry, coal power, brick kilns and household fuel pollute all year. What changes is the air: on clear winter nights the ground cools, the air touching it becomes colder than the air above, and this inversion caps mixing at a few hundred metres instead of two or three kilometres, in the very weeks when straw is burnt.
+The cities do not emit four to six times more in November. What changes is how fast their air is renewed: on clear winter nights the ground cools, the air touching it becomes colder than the air above, and this inversion stops it rising. Over Lahore the layer in which smoke can mix shrinks from {{lahore_blh_may}} metres in May to {{lahore_blh_nov}} in November and the wind slows, so the ventilation, shown by the bars, falls to {{lahore_vc_nov_share}} of its May value.
 
 \slide{number}{}
 \kicker{Air · what it costs}
@@ -64,9 +64,9 @@ Part of India's decline is probably real, the result of subsidies for straw-mana
 \unit{of the season's fires in India's Punjab and Haryana now burn in November}
 \source{NASA MODIS active fires, 15 September to 15 December, 2003-2025; azadi.asia analysis}
 
-Between 2003 and 2008, {{nov_pre}} of the fires detected in India's Punjab and Haryana each season burned in November. Since 2010 the average has been {{nov_post}}, and the date by which half of a season's fires had burned moved from about 24 October to about 3 November, from weeks when the air still mixes to weeks when inversions are frequent.
+Between 2003 and 2008, {{nov_pre}} of the fires detected in India's Punjab and Haryana each season burned in November. Since 2010 the average has been {{nov_post}}, and the date by which half of a season's fires had burned moved from about 24 October to about 3 November. From October to November the average ventilation of the air falls by about {{lahore_vc_oct_to_nov}} over Lahore and {{delhi_vc_oct_to_nov}} over Delhi, so smoke released later is diluted less.
 
-Pakistan's Punjab has long burned later, with {{nov_pk}} of its fires in November since 2010, so the two harvests now coincide in time as well as in place, and their smoke collects in the same shallow layer of air.
+Pakistan's Punjab has long burned later, with {{nov_pk}} of its fires in November since 2010, so the two harvests now coincide in time as well as in place, and their smoke collects in the same mixing layer, on average only {{lahore_blh_nov}} to {{delhi_blh_nov}} metres deep in November.
 
 \slide{text}{}
 \kicker{Water · the hidden cause}
@@ -76,7 +76,7 @@ Rice needs standing water, and in Indian Punjab, where the annual rainfall is lo
 
 To slow that fall, Punjab and Haryana passed laws in 2008 and 2009 that forbid transplanting rice before mid-June, so that more of the crop's water comes from the monsoon. Planting later means harvesting later, in late October and November, and leaves two or three weeks before wheat must be sown. Burning the straw is the cheapest way to meet that deadline.
 
-Our analysis shows that burning had already been drifting later before the laws, so the laws did not start the shift; compared with Pakistan's Punjab, the change at 2009 itself is not statistically significant (p = {{step_p_gap}}). What the laws did was fix the harvest in the season when the air disperses smoke least, a trade-off between saving water and clean air that researchers described in Nature Sustainability in 2019.
+Our analysis shows that burning had already been drifting later before the laws, so the laws did not start the shift; compared with Pakistan's Punjab, the jump at 2009 itself is small enough to arise by chance in about half of comparable records (p = {{step_p_gap}}). What the laws did was fix the harvest in November, when ventilation over the plain is close to its yearly low, a trade-off between saving water and clean air that researchers described in Nature Sustainability in 2019.
 
 \slide{figure}{fig_groundwater.png}
 \kicker{Water · groundwater}
