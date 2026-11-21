@@ -146,8 +146,52 @@ class Renderer:
         self.b.close(); self.pw.stop()
 
 
+# Words that usually hide a missing number, date, place or mechanism. Each use is reported on every build; a word that
+# is meant can be allowed for one post with a line "% allow: word, word" in slides.tex.
+VAGUE = ["recently", "lately", "nowadays", "long", "soon", "often", "usually", "sometimes", "many", "several", "various",
+         "some", "few", "most", "much", "very", "huge", "massive", "significant", "significantly", "stillest", "dramatic",
+         "dramatically", "sharply", "rapidly", "quickly", "slowly", "low", "high", "cheap", "decades", "years ago",
+         "for years", "spring", "winter", "summer", "mid-june", "the season", "this year", "so far", "relatively",
+         "arguably", "basically", "essentially", "clearly", "obviously"]
+
+
+def clarity(text):
+    """Report vague words, slide by slide, so each is replaced by its number, date, place or mechanism, or allowed."""
+    allow = {w.strip().lower() for l in text.splitlines() if l.lower().startswith("% allow:") for w in l.split(":", 1)[1].split(",")}
+    body = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("%"))
+    found = []
+    for n, chunk in enumerate(re.split(r"^\\slide", body, flags=re.M)):
+        for w in VAGUE:
+            if w in allow:
+                continue
+            for m in re.finditer(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", chunk, flags=re.I):
+                found.append((n, w, chunk[max(0, m.start() - 40):m.end() + 40].replace("\n", " ")))
+    return found
+
+
+def record(post, text):
+    """Keep every version of slides.tex: history/<time>.tex and a dated unified diff appended to CHANGES.md."""
+    import datetime
+    import difflib
+    hist = post / "history"; hist.mkdir(exist_ok=True)
+    versions = sorted(hist.glob("*.tex"))
+    prev = versions[-1].read_text(encoding="utf-8") if versions else ""
+    if prev == text:
+        return False
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    (hist / (stamp.replace(":", "").replace(" ", "_") + ".tex")).write_text(text, encoding="utf-8")
+    diff = "".join(difflib.unified_diff(prev.splitlines(True), text.splitlines(True), "before", "after", n=0))
+    with open(post / "CHANGES.md", "a", encoding="utf-8") as f:
+        f.write(f"\n## {stamp}\n\n" + ("first recorded version\n" if not prev else "```diff\n" + diff + "```\n"))
+    return True
+
+
 def build(post, force=False, renderer=None):
     post = Path(post); tex = post / "slides.tex"
+    raw = tex.read_text(encoding="utf-8")
+    record(post, raw)
+    for n, w, ctx in clarity(raw):
+        print(f"  check wording, slide {n}: '{w}' in ...{ctx}...")
     numbers = json.loads((post / "numbers.json").read_text(encoding="utf-8")) if (post / "numbers.json").exists() else {}
     slides, meta = parse(tex.read_text(encoding="utf-8"), numbers)
     if meta:

@@ -116,7 +116,7 @@ def ventilation(numbers):
 def pm25_cycle(numbers):
     d = pd.read_csv(SMOG / "outputs/pm25_ground_daily.csv", parse_dates=["date"])
     vent = ventilation(numbers)
-    fig, ax = plt.subplots(figsize=(10, 3.9))
+    fig, ax = plt.subplots(figsize=(10, 3.45))
     months = np.arange(1, 13)
     ax2 = ax.twinx(); ax2.set_zorder(0); ax.set_zorder(1); ax.patch.set_visible(False)
     vc = (vent["Delhi"].vc + vent["Lahore"].vc) / 2 / 1000
@@ -141,7 +141,7 @@ def pm25_cycle(numbers):
 def fires_chart(numbers):
     t = pd.read_csv(SMOG / "outputs/paddy_law_fire_timing.csv"); s = pd.read_csv(SMOG / "outputs/paddy_law_stats.csv").set_index("series")
     w = t.pivot(index="year", columns="region", values="fires")
-    fig, ax = plt.subplots(figsize=(10, 3.9))
+    fig, ax = plt.subplots(figsize=(10, 3.45))
     ax.axvspan(2007.5, 2009.5, color=MARIGOLD, alpha=.22, lw=0)
     ax.text(2008.5, 37.5, "groundwater\nlaws", ha="center", fontsize=11, color=STONE, va="top")
     ax.plot(w.index, w[IN] / 1000, "-o", color=MADDER, lw=2.6, ms=5)
@@ -163,7 +163,7 @@ def fires_chart(numbers):
 def groundwater_chart(numbers):
     g = pd.read_csv(GW / "outputs/units_monthly.csv"); g = g[g.stores != "CLSM"]; g["year"] = g.month.str[:4].astype(int)
     u = pd.read_csv(GW / "outputs/units_trends.csv"); u = u[u.period.str.startswith("whole")].set_index("unit")
-    fig, ax = plt.subplots(figsize=(10, 3.9))
+    fig, ax = plt.subplots(figsize=(10, 3.45))
     ax.axvspan(2017.5, 2018.5, color="#dcd3c0", lw=0); ax.text(2018, 15, "no\nsatellite", fontsize=10, color=STONE, ha="center")
     ends = {}
     for unit, c, lab in (("Indian Punjab, Haryana, Delhi", MADDER, "India: Punjab,\nHaryana, Delhi"), ("Pakistan Punjab", INDIGO, "Pakistan:\nPunjab")):
@@ -171,8 +171,12 @@ def groundwater_chart(numbers):
         ax.plot(a.index, a.values, "-o", color=c, lw=2.6, ms=5); ax.text(2025.4, a.values[-1], lab, color=c, fontsize=12, va="center", fontweight="bold")
         ends[unit] = a.values[-1] - a.values[0]
     ax.axhline(0, color=STONE, lw=.8); ax.set_xlim(2001.5, 2028.8)
-    ax.set_ylabel("groundwater stored, cm of water\n(change from 2004-09 average)")
+    ax.set_ylabel("groundwater, cm of water\n(vs 2004-09 average)")
     fig.tight_layout(); save(fig, "fig_groundwater.png")
+    t = pd.read_csv(GW / "outputs/units_trends.csv")
+    per = lambda unit, pre: abs(t[(t.unit == unit) & t.period.str.startswith(pre)].trend_cm_yr.iloc[0])
+    numbers.update(gw_in_0209=f"{per('Indian Punjab, Haryana, Delhi', '2002'):.1f}", gw_in_2018=f"{per('Indian Punjab, Haryana, Delhi', '2018'):.1f}",
+                   gw_pk_1017=f"{per('Pakistan Punjab', '2010'):.1f}", gw_pk_2018=f"{per('Pakistan Punjab', '2018'):.1f}")
     numbers.update(gw_in=f"{abs(u.loc['Indian Punjab, Haryana, Delhi', 'trend_cm_yr']):.1f}", gw_pk=f"{abs(u.loc['Pakistan Punjab', 'trend_cm_yr']):.1f}",
                    gw_in_total=f"{abs(ends['Indian Punjab, Haryana, Delhi']):.0f}")
 
