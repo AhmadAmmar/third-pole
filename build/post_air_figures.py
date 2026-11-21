@@ -153,9 +153,22 @@ def groundwater_chart(numbers):
                    gw_in_total=f"{abs(ends['Indian Punjab, Haryana, Delhi']):.0f}")
 
 
+def health_cost(numbers):
+    """Cigarette equivalent (PM2.5 / 22, Berkeley Earth) and life expectancy lost (0.098 years per ug/m3 above the WHO
+    annual guideline of 5, the AQLI coefficient) for Lahore and Delhi, 2026 to date, from south-asia-smog step 52."""
+    c = pd.read_csv(SMOG / "outputs/city_update_2025_2026.csv")
+    for city in ("Lahore", "Delhi"):
+        r = c[(c.city == city) & (c.year == 2026)].iloc[0]
+        numbers[f"{city.lower()}_pm25_2026"] = f"{r.pm25:.0f}"
+        numbers[f"{city.lower()}_cigs_2026"] = f"{r.cigarettes_per_day:.1f}"
+        numbers[f"{city.lower()}_years_2026"] = f"{r.life_years_lost:.1f}"
+        numbers[f"{city.lower()}_cigs_year_2026"] = f"{r.cigarettes_per_day * 365:,.0f}"
+    numbers["health_to"] = "14 November 2026"
+
+
 if __name__ == "__main__":
     nums = {}
-    for f in (haze_map, pm25_cycle, fires_chart, groundwater_chart):
+    for f in (haze_map, pm25_cycle, fires_chart, groundwater_chart, health_cost):
         f(nums)
     (POST / "numbers.json").write_text(json.dumps(nums, indent=1), encoding="utf-8")
     print(json.dumps(nums, indent=1))

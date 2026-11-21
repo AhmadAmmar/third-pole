@@ -8,6 +8,10 @@ slides.tex format (see the file itself): \\slide{type}{figure} starts a slide (t
 \\kicker{}, \\title{}, \\source{}, \\number{}, \\unit{} and paragraphs separated by blank lines; {{name}} takes a value from
 numbers.json; lines starting with % are ignored.
 
+Post-level fields (anywhere outside a slide, before the first \slide): \caption{...} (the Instagram caption,
+paragraphs separated by blank lines) and \tags{one, two, three} (up to five; written as hashtags). Every build writes
+caption.txt from them and rebuilds all_slides.jpg, every slide on one page, whenever any slide changed.
+
 Outputs per slide NN: NN.svg (editable vector), NN.png at 2160 x 2700 (twice Instagram's size, for sharp downscaling) and
 NN_ig.jpg at 1080 x 1350 (Instagram's portrait format, quality 95). A slide is re-rendered only when its text, its
 figure file or numbers.json changed (hashes in .render_cache.json). The text on each slide is set at the largest size
@@ -28,6 +32,7 @@ import build_azadi_social_v3 as k  # noqa: E402
 W, H, X0, X1 = 1080, 1350, 80, 1000
 BOTTOM = H - 175
 SIZES = tuple(range(42, 24, -1))
+ENGINE = hashlib.sha1((Path(__file__).read_bytes() + Path(k.__file__).read_bytes())).hexdigest()   # layout code changes re-render all
 
 
 # ---------- parsing ----------
@@ -38,8 +43,19 @@ def parse(text, numbers):
     missing = re.findall(r"\{\{(\w+)\}\}", text)
     if missing:
         raise KeyError(f"numbers.json has no value for: {sorted(set(missing))}")
+    head, *chunks = re.split(r"^\\slide", text, flags=re.M)
+    meta = {}
+    c = re.search(r"\\caption\{(.*?)\}\s*(?=\\tags|\Z)", head, flags=re.S)
+    if c:
+        meta["caption"] = "\n\n".join(" ".join(p.split()) for p in re.split(r"\n\s*\n", c.group(1)) if p.strip())
+    t = re.search(r"\\tags\{([^}]*)\}", head)
+    if t:
+        tags = [x.strip().lstrip("#").replace(" ", "") for x in t.group(1).split(",") if x.strip()]
+        if len(tags) > 5:
+            raise ValueError("at most five tags")
+        meta["tags"] = tags
     slides = []
-    for chunk in re.split(r"^\\slide", text, flags=re.M)[1:]:
+    for chunk in chunks:
         m = re.match(r"\{(\w+)\}\{([^}]*)\}", chunk)
         s = {"type": m.group(1), "figure": m.group(2).strip()}
         body = chunk[m.end():]
@@ -49,7 +65,7 @@ def parse(text, numbers):
                 s[field] = f.group(1).strip(); body = body.replace(f.group(0), "")
         s["paragraphs"] = [" ".join(p.split()) for p in re.split(r"\n\s*\n", body) if p.strip()]
         slides.append(s)
-    return slides
+    return slides, meta
 
 
 # ---------- layout ----------
@@ -91,10 +107,13 @@ def render_svg(s, n, of, post):
         body = sig + chrome + a + f'<rect x="{X0}" y="{y + 6:.0f}" width="96" height="6" fill="{ac}"/>' + text_block(y + 70, s["paragraphs"], fg, H - 200, name) \
             + f'<text x="{X1}" y="{H - 145}" text-anchor="end" font-family="{k.SANS}" font-size="26" fill="{ac}">swipe  →</text>'
     elif s["type"] == "number":
-        u, yu = k.lines(84, 590, s.get("unit", ""), 40, 40, k.SANS, fg, 1.2, 600)
-        src = f'<text x="{X0}" y="{BOTTOM + 10}" font-family="{k.SANS}" font-size="20" fill="{mu}">{k.esc(s.get("source", ""))}</text>'
-        body = chrome + f'<text x="72" y="520" font-family="{k.SERIF}" font-weight="600" font-size="280" fill="{ac}">{k.esc(s["number"])}</text>' \
-            + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30, name) + src
+        # lining figures (old-style 3, 4, 5, 7, 9 drop below the baseline in Cormorant); the label starts well below
+        num = (f'<text x="72" y="400" font-family="{k.SERIF}" font-weight="600" font-size="230" '
+               f'style="font-variant-numeric: lining-nums; font-feature-settings: \'lnum\' 1" fill="{ac}">{k.esc(s["number"])}</text>')
+        u, yu = k.lines(84, 545, s.get("unit", ""), 40, 40, k.SANS, fg, 1.2, 600)
+        src_lines = k.wrap(s.get("source", ""), 92)
+        src, _ = k.lines(X0, BOTTOM + 10 - 25 * (len(src_lines) - 1), s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
+        body = chrome + num + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30 - 25 * len(src_lines), name) + src
     elif s["type"] == "figure":
         a, y = k.lines(X0, 250, s["title"], 27, 56, k.SERIF, fg, 1.06, 600)
         fp = post / s["figure"]; fh = min(fig_height(fp, X1 - X0 + 40), 560)
@@ -130,12 +149,15 @@ class Renderer:
 def build(post, force=False, renderer=None):
     post = Path(post); tex = post / "slides.tex"
     numbers = json.loads((post / "numbers.json").read_text(encoding="utf-8")) if (post / "numbers.json").exists() else {}
-    slides = parse(tex.read_text(encoding="utf-8"), numbers)
+    slides, meta = parse(tex.read_text(encoding="utf-8"), numbers)
+    if meta:
+        tags = " ".join("#" + t for t in meta.get("tags", []))
+        (post / "caption.txt").write_text(meta.get("caption", "") + "\n\n" + tags + "\n", encoding="utf-8")
     cache_f = post / ".render_cache.json"; cache = json.loads(cache_f.read_text()) if cache_f.exists() and not force else {}
     own = renderer is None; r = renderer; done = []
     for n, s in enumerate(slides, 1):
         fig = post / s["figure"] if s["figure"] else None
-        key = hashlib.sha1((json.dumps(s, sort_keys=True) + str(len(slides)) + (hashlib.sha1(fig.read_bytes()).hexdigest() if fig else "")).encode()).hexdigest()
+        key = hashlib.sha1((ENGINE + json.dumps(s, sort_keys=True) + str(len(slides)) + (hashlib.sha1(fig.read_bytes()).hexdigest() if fig else "")).encode()).hexdigest()
         if cache.get(str(n)) == key and (post / f"{n:02d}.png").exists():
             continue
         svg = render_svg(s, n, len(slides), post)
@@ -144,9 +166,24 @@ def build(post, force=False, renderer=None):
             r = Renderer()
         r.png(svg, post / f"{n:02d}.png"); cache[str(n)] = key; done.append(n)
     cache_f.write_text(json.dumps(cache), encoding="utf-8")
+    sheet = post / "all_slides.jpg"
+    if done or not sheet.exists():
+        contact_sheet(post, len(slides))
     if own and r is not None:
         r.close()
     return done
+
+
+def contact_sheet(post, n, cols=4, tw=540):
+    """Every slide on one page, in order, for review (all_slides.jpg)."""
+    from PIL import Image, ImageDraw
+    th = int(tw * H / W); rows = -(-n // cols); g = 24
+    sheet = Image.new("RGB", (cols * tw + (cols + 1) * g, rows * th + (rows + 1) * g), "#d9d2c3")
+    for i in range(n):
+        f = post / f"{i + 1:02d}_ig.jpg"
+        if f.exists():
+            sheet.paste(Image.open(f).convert("RGB").resize((tw, th), Image.LANCZOS), (g + (i % cols) * (tw + g), g + (i // cols) * (th + g)))
+    sheet.save(post / "all_slides.jpg", quality=90)
 
 
 def watch(post):

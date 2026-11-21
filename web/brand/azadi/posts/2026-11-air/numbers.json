@@ -18,5 +18,14 @@
  "step_p_gap": "0.53",
  "gw_in": "3.4",
  "gw_pk": "0.9",
- "gw_in_total": "88"
+ "gw_in_total": "88",
+ "lahore_pm25_2026": "82",
+ "lahore_cigs_2026": "3.7",
+ "lahore_years_2026": "7.6",
+ "lahore_cigs_year_2026": "1,361",
+ "delhi_pm25_2026": "85",
+ "delhi_cigs_2026": "3.9",
+ "delhi_years_2026": "7.9",
+ "delhi_cigs_year_2026": "1,416",
+ "health_to": "14 November 2026"
 }

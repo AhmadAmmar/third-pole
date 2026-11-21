@@ -6,6 +6,15 @@
 % {{name}} inserts a number computed from the data (numbers.json, made by build/post_air_figures.py), so numbers stay
 % right when the data are updated. Lines starting with % are notes and are not printed.
 
+\caption{
+Smog has no border. Every winter one haze covers Lahore, Amritsar, Delhi and the cities of the Ganges plain, and each government points across the border for its cause. Satellites see one body of air. On {{map_day}} the haze stretched 1,400 kilometres from Multan to Patna, with crop fires burning on both sides of the border.
+
+Breathing Lahore's air this year has cost the equivalent of {{lahore_cigs_2026}} cigarettes a day, and Delhi's {{delhi_cigs_2026}}. In India's Punjab and Haryana {{nov_post}} of crop fires now burn in November, the stillest weeks of the year, partly because laws passed in 2008 and 2009 to save groundwater pushed the rice harvest later. Under both Punjabs the groundwater is still falling.
+
+Every number comes from open satellite and ground data and our own analysis; sources and code are on the last slide. This is the first post in a series on the air of South Asia.
+}
+\tags{SmogHasNoBorder, Punjab, AirPollution, Groundwater, SouthAsia}
+
 \slide{cover}{}
 \kicker{Air · one airshed}
 \title{Smog has no border}
@@ -29,6 +38,16 @@ On {{map_day}} the particles in the air over the plain dimmed sunlight so strong
 At street level, ground monitors measure PM2.5, the particles small enough to reach deep into the lungs. On a median July day Delhi breathes {{pm25_delhi_jul}} micrograms per cubic metre and Lahore {{pm25_lahore_jul}}; in November {{pm25_delhi_nov}} and {{pm25_lahore_nov}}, more than ten times the World Health Organization's daily guideline of 15.
 
 The cities do not emit ten times more in November. Vehicles, industry, coal power, brick kilns and household fuel pollute all year. What changes is the air: on clear winter nights the ground cools, the air touching it becomes colder than the air above, and this inversion caps mixing at a few hundred metres instead of two or three kilometres, in the very weeks when straw is burnt.
+
+\slide{number}{}
+\kicker{Air · what it costs}
+\number{{{lahore_cigs_2026}}}
+\unit{cigarettes a day: the cost of breathing Lahore's air in 2026}
+\source{PM2.5: satellite estimates for 2022 scaled by ground monitors to {{health_to}} (provisional); Berkeley Earth cigarette equivalence; AQLI life-expectancy coefficient}
+
+Lahore's air has averaged about {{lahore_pm25_2026}} micrograms of PM2.5 per cubic metre so far this year, and Delhi's about {{delhi_pm25_2026}}. Researchers at Berkeley Earth estimated that breathing 22 micrograms per cubic metre for a day carries roughly the mortality risk of smoking one cigarette, which makes this year's air worth about {{lahore_cigs_2026}} cigarettes a day in Lahore and {{delhi_cigs_2026}} in Delhi, for every resident, child or adult, smoker or not.
+
+Measured another way, the Air Quality Life Index at the University of Chicago estimates that each microgram above the World Health Organization's annual guideline of 5 shortens life by about 0.1 year. At this year's levels that is about {{lahore_years_2026}} years of life expectancy in Lahore and {{delhi_years_2026}} in Delhi, if the air stayed this way.
 
 \slide{figure}{fig_fires.png}
 \kicker{Air · fires on both sides}

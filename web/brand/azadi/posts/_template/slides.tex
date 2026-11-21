@@ -1,0 +1,40 @@
+% azadi.asia post template. Copy this folder to posts/<yyyy-mm-topic>, then:
+%     python build/azadi_post.py web/brand/azadi/posts/<folder> --watch
+% Saving this file re-renders changed slides (NN.png 2160x2700, NN_ig.jpg 1080x1350), caption.txt and all_slides.jpg.
+% Slide types: cover, text, figure (needs a figure file in this folder), number. {{name}} reads numbers.json.
+% Writing: full sentences in paragraphs; no lists; name places, mechanisms, units and uncertainties; explain each figure
+% within the story, in the order a reader looks at it.
+
+\caption{
+First paragraph of the Instagram caption.
+
+Second paragraph.
+}
+\tags{One, Two, Three, Four, Five}
+
+\slide{cover}{}
+\kicker{Topic · subtopic}
+\title{Headline}
+
+Opening paragraph.
+
+\slide{figure}{fig_example.png}
+\kicker{Topic · place or date}
+\title{What the figure shows}
+\source{Data source, product, dates; azadi.asia analysis}
+
+The story of the figure.
+
+\slide{number}{}
+\kicker{Topic · number}
+\number{{{example}}}
+\unit{what the number counts}
+\source{Where it comes from}
+
+What it means.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+
+Sources, versions, dates, code.
