@@ -6,8 +6,8 @@ Writes web/brand/azadi/layers-v3/azadi_mark.qgz in the mark's projection (Lamber
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path.home() / "dev/commons-city/src"))
-from engines import qgiskit as qk  # noqa: E402
+sys.path.insert(0, str(Path.home() / "dev/research-helpers/src"))
+from research_helpers import qgis as qk  # noqa: E402
 from qgis.core import QgsCoordinateReferenceSystem, QgsRectangle  # noqa: E402
 
 O = Path(__file__).resolve().parents[1] / "web/brand/azadi/layers-v3"; G = str(O / "azadi_mark.gpkg")
