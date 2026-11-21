@@ -1,0 +1,14 @@
+azadi.asia map mark, v3: designer pack
+
+Start with 00-start-here/azadi-designer-guide.pdf (5 pages).
+
+Quick version
+- Illustrator / Inkscape / Affinity: open 01-vector/azadi-master.svg (all layers, named, editable)
+- Photoshop / GIMP / Photopea: open 02-raster/azadi-layers.psd (all layers, named)
+- Canva: upload what you need from 01-vector/layers (SVG) or 02-raster/layers (PNG); custom size 3600 x 3600,
+  place each at X 0, Y 0, width 3600, height 3600
+- Colours: 04-colours (.ase for Adobe, .gpl for GIMP/Inkscape, .txt for hex)
+- QGIS: 03-gis/azadi.qgz
+
+The one rule: keep the canvas 3600 x 3600 px and never move, rotate or scale the map relative to it.
+Then any export can be put back on the real map with the world files in 05-georeference.

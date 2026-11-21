@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{textcomp,graphicx,xcolor,booktabs,tabularx,enumitem,hyperref}
+\usepackage{ebgaramond}\usepackage[scaled=.88]{helvet}
+\definecolor{indigo}{HTML}{24324A}\definecolor{madder}{HTML}{9A3B32}\definecolor{marigold}{HTML}{D39B3A}
+\hypersetup{colorlinks,linkcolor=madder,urlcolor=madder}
+\setlist{itemsep=2pt}
+\usepackage{xurl}
+\newcommand{\f}[1]{\nolinkurl{#1}}
+\newenvironment{rulebox}{\par\medskip\noindent\begin{minipage}{\linewidth}\color{indigo}\sffamily\small}{\end{minipage}\medskip}
+\title{\color{indigo}\textbf{azadi.asia map mark, v3}\\[2pt]\large Designer pack: every layer, any program, coordinates kept}
+\date{November 2026}
+\begin{document}
+\maketitle
+
+\noindent This pack holds every part of the azadi.asia map mark as its own layer, in vector and raster form, so you can
+recolour it, drop the star, trim the rivers that run outside the circle, add ornament, and set \emph{azadi.asia} around or
+over the logo. Every file sits on the same map frame, so whatever you do in Illustrator, Photoshop, GIMP, Inkscape or Canva,
+the geography stays true and can be put back on a real map.
+
+\section*{1\quad The one rule}
+\begin{rulebox}
+\textbf{Keep the canvas (artboard) at 3600 × 3600 pixels and never move, rotate or scale the map relative to it.}\\
+Move, add or delete anything that is not geography (text, ornament, the star, the ring) as you like.
+\end{rulebox}
+Why: the frame is a square of the Earth 9,000 km a side, in a Lambert azimuthal equal-area projection centred on
+80°\,E, 24°\,N (every country keeps its true area; shapes are truest near the centre). On a 3600 px canvas, one pixel is
+2.5 km. Design programs throw away map information when they save, but because the frame never changes, a small text file
+(a \emph{world file}, in \f{05-georeference}) puts any export back in exactly the right place. Section~7 shows this working.
+
+\section*{2\quad What is in the pack}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+\f{00-start-here} & this guide \\
+\f{01-vector} & \f{azadi-master.svg}: all layers, named, fully editable; \f{layers/}: one SVG per layer \\
+\f{02-raster} & \f{azadi-layers.psd}: all layers as named Photoshop layers; \f{layers/}: one transparent PNG per layer;
+  relief shading and elevation (GeoTIFF and PNG); a flat preview \\
+\f{03-gis} & \f{azadi.gpkg} (all layers in metres) and \f{azadi.qgz} (QGIS project) \\
+\f{04-colours} & the palette as \f{.ase} (Adobe), \f{.gpl} (GIMP, Inkscape) and \f{.txt} (hex and RGB for Canva) \\
+\f{05-georeference} & \f{frame.txt} (the rule, in full), world files, check points \\ \bottomrule
+\end{tabularx}
+
+\section*{3\quad The layers}
+\begin{center}\includegraphics[width=\linewidth]{img/layers-sheet.png}\end{center}
+Every layer is the full canvas size and lines up with every other (the chequerboard is transparency). Bottom to top:
+\begin{enumerate}[label=\textbf{\arabic*}]
+\item \textbf{background}: paper colour; delete it for a transparent logo.
+\item \textbf{land-beyond}: the land outside the circle (Arabia, Central Asia, China, Southeast Asia), faint. Use it to
+ extend the map past the ring, or delete it.
+\item \textbf{sea-disc}: the paper-coloured disc behind the land.
+\item \textbf{land}: South Asia and its neighbours inside the circle, one shape, \emph{no national borders} (on purpose).
+\item \textbf{mountains-edge}: the outline of the Third Pole (the Hindu Kush–Karakoram–Himalaya–Tibet high mountains).
+\item \textbf{mountains-rings}: three inner rings, drawn like contour lines.
+\item \textbf{rivers}: the rivers that leave the Third Pole (Indus, Ganges, Brahmaputra, Irrawaddy, Mekong, Amu Darya and others), inside the circle.
+\item \textbf{rivers-beyond}: the same rivers where they run on outside the circle (Yangtze and Yellow River to the east,
+ Amu Darya to the Aral Sea). \emph{Trim these as far as you like}: section~5.
+\item \textbf{star}: optional; hide or delete it freely.
+\item \textbf{ring}: the outer ring.
+\item \textbf{guides} (non-printing): 10° graticule, check marks with coordinates, and two dashed red circles that are
+ ready-made \emph{text paths} for setting azadi.asia around the logo, just outside and just inside the ring.
+\end{enumerate}
+The PSD and the master SVG also hold \textbf{relief} (hill shading from NOAA ETOPO1) between the land and the mountains.
+
+\section*{4\quad Colours}
+paper \f{\#f2ead9}, ink \f{\#211d1a}, \textcolor{indigo}{indigo \f{\#24324a}}, \textcolor{madder}{madder \f{\#9a3b32}},
+\textcolor{marigold}{marigold \f{\#d39b3a}}, stone \f{\#6b6358}, river blue \f{\#3b6ea5} (used only for the rivers beyond).
+Any layer can take any colour: in vector files change the fill or stroke; in the PSD, lock the layer's transparency and
+fill, or add a \emph{Color Overlay}. Fonts used with the mark: Cormorant Garamond and Source Sans 3 (free, Google Fonts).
+
+\section*{5\quad Step by step in each program}
+\emph{Note on screenshots: Illustrator, Photoshop, GIMP and Inkscape were not available on the machine that made this pack,
+so these steps are written out without screenshots. The QGIS screenshot (section~6) and the round-trip test (section~7) are real.}
+
+\subsection*{Adobe Illustrator (vector, recommended)}
+\begin{enumerate}
+\item \emph{File > Open} \f{01-vector/azadi-master.svg}. The artboard is 3600 × 3600 px. In \emph{Window > Layers}, each
+ layer of section~3 is a named group; lock the ones you are not editing.
+\item Colours: \emph{Swatches} panel menu > \emph{Open Swatch Library > Other Library} > \f{04-colours/azadi-v3.ase}.
+\item Trim rivers outside the circle: select \emph{rivers-beyond}, use the \emph{Scissors} (C) or \emph{Eraser} (Shift+E)
+ tool, or draw a shape and use \emph{Pathfinder > Minus Front}. Delete the whole layer for none.
+\item Text around the logo: select the dashed red circle in \emph{guides} (outer or inner), copy it, paste in front
+ (Ctrl+F) into a new layer, then use the \emph{Type on a Path} tool and click on it. Centre the text with
+ \emph{Type > Type on a Path > Options}. Text over the logo: an ordinary text box.
+\item Before export, hide \emph{guides}. \emph{File > Export > Export for Screens}: artboard, PNG or JPG, size 3600 px
+ (or 1×). For print, save as PDF or SVG; the artboard keeps the frame.
+\end{enumerate}
+
+\subsection*{Adobe Photoshop (raster)}
+\begin{enumerate}
+\item Open \f{02-raster/azadi-layers.psd}: one named pixel layer per part, 3600 × 3600 px.
+\item Recolour a layer: \emph{Layer Style > Color Overlay}, or lock transparency (the first lock icon) and fill.
+\item Trim rivers: add a layer mask to \emph{08-rivers-beyond} and paint black where you want them gone (reversible).
+\item Text along the ring: open \f{01-vector/layers/11-guides.svg} via \emph{File > Place Embedded}, at 3600 px, position
+ 0,0; use the \emph{Type} tool on the dashed circle. Or draw a circle path with the Ellipse tool in \emph{Path} mode
+ centred on the canvas (radius 1080 px is the ring).
+\item Never use \emph{Crop} or \emph{Canvas Size}. To make a smaller copy, use \emph{Export As} and change only the
+ export scale; keep a 3600 px master.
+\end{enumerate}
+
+\subsection*{GIMP (free)} Open the PSD (all layers come through). Import the palette from
+\f{04-colours/azadi-v3.gpl} (\emph{Windows > Dockable Dialogs > Palettes}, right-click > \emph{Import Palette}). Text on a
+circle: import \f{11-guides.svg} as paths (\emph{File > Import Paths}), then \emph{Text along Path}.
+Export with \emph{File > Export As} at the full size.
+
+\subsection*{Inkscape (free vector)} Open \f{azadi-master.svg}; the layers appear in \emph{Layers and Objects}. Text on a
+circle: select a text object and a dashed circle, \emph{Text > Put on Path}.
+
+\subsection*{Canva}
+\begin{enumerate}
+\item Create a design with \emph{Custom size} 3600 × 3600 px.
+\item Upload the files you want from \f{01-vector/layers/} (SVG: you can recolour them in Canva) or \f{02-raster/layers/} (PNG).
+\item Place each one, then set \emph{Position > Advanced}: width 3600, height 3600, X 0, Y 0. They then line up exactly.
+\item Canva has a \emph{Curve} text effect for circular text: centre it on the canvas (1800, 1800).
+\item Download as PNG at 3600 × 3600.
+\end{enumerate}
+
+\section*{6\quad The same layers in QGIS (GIS)}
+\begin{center}\includegraphics[width=\linewidth]{img/qgis-project.png}\end{center}
+\f{03-gis/azadi.qgz} opens every layer on the real map, with the same names and colours, plus relief, a 10° graticule,
+place labels and the unsimplified Third Pole outline. Use it to check what a river or coastline really is, or to make new
+layers on the same frame (export them at 9,000 km = 3600 px). QGIS shows the projection as ``Unknown CRS'' only because it
+is a custom one; its definition is in \f{05-georeference/frame.txt}.
+
+\section*{7\quad Getting a finished design back onto the map (tested)}
+To show that coordinates survive a design program, the flat preview was re-saved as a JPEG, which removes all map
+information, just as Photoshop or Canva would. The JPEG was then given only the world file
+\f{05-georeference/azadi-frame.jgw} (renamed to match) and opened in QGIS, with the original Natural Earth coastline,
+straight from longitude and latitude, drawn on top in cyan:
+\begin{center}\includegraphics[width=.48\linewidth]{img/roundtrip-full.png}\hfill\includegraphics[width=.48\linewidth]{img/roundtrip-zoom.png}\end{center}
+The coastlines match to the pixel, including Sri Lanka and the Gulf of Mannar. To do the same with any export:
+\begin{enumerate}
+\item Export at 3600 × 3600 px (PNG, JPG or TIFF).
+\item Copy the matching world file next to it with the same name: \f{.pgw} for PNG, \f{.jgw} for JPG, \f{.tfw} for TIFF
+ (e.g.\ \f{final.png} + \f{final.pgw}), plus the \f{.prj} with the same name.
+\item Drag it into QGIS. If QGIS asks for a projection, pick the project's (the azadi.qgz one).
+\end{enumerate}
+A different size? Export at an exact multiple (1800 or 7200 px) and see \f{frame.txt}.
+
+\section*{8\quad Sources and licences}
+Land and rivers: Natural Earth 1:50m (public domain). Relief and elevation: NOAA ETOPO1 (public domain). Third Pole outline:
+shared-geodata domain (balanced, contiguous). Fonts: SIL Open Font License. The mark: azadi.asia.
+\end{document}
