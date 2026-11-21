@@ -1,0 +1,89 @@
+% azadi.asia post: "Smog has no border" (air, November 2026).
+%
+% Edit any text here and save: the watcher re-renders only the slides you changed.
+%     python build/azadi_post.py web/brand/azadi/posts/2026-11-air --watch
+% Each slide begins with \slide{type}{figure}; types: cover, text, figure, number. Blank lines separate paragraphs.
+% {{name}} inserts a number computed from the data (numbers.json, made by build/post_air_figures.py), so numbers stay
+% right when the data are updated. Lines starting with % are notes and are not printed.
+
+\slide{cover}{}
+\kicker{Air · one airshed}
+\title{Smog has no border}
+
+Every winter the same brown haze settles over Lahore, Amritsar, Delhi and the cities of the Ganges plain. It is usually reported city by city, as if each capital produced its own air, and each government tends to point across the border for its cause.
+
+Satellites see one body of air. This series follows it from space and from the ground: where the haze lies, why it thickens in November, who burns what and when, and how a law written to protect groundwater in Indian Punjab helped to move the worst smoke into the stillest weeks of the year.
+
+\slide{figure}{fig_map.png}
+\kicker{Air · {{map_day}}}
+\title{One haze over two Punjabs}
+\source{NASA MODIS MAIAC aerosol optical depth at 550 nm and MODIS active fires, {{map_day}}; boundaries FAO GAUL; rivers Natural Earth}
+
+On {{map_day}} the particles in the air over the plain dimmed sunlight so strongly that the aerosol optical depth, below 0.2 in clean air, exceeded 1 along a band 1,400 kilometres long, from west of Multan through Delhi to Patna. Fires, the black dots, clustered in the rice belt on both sides of the border between Lahore and Amritsar. The haze ends abruptly at the Himalayan foothills, which close the plain to the north.
+
+\slide{figure}{fig_pm25.png}
+\kicker{Air · why winter}
+\title{The same city breathes a different air in November}
+\source{Ground monitors (OpenAQ), median of daily mean PM2.5 by month, {{pm25_years}}; WHO air quality guidelines 2021}
+
+At street level, ground monitors measure PM2.5, the particles small enough to reach deep into the lungs. On a median July day Delhi breathes {{pm25_delhi_jul}} micrograms per cubic metre and Lahore {{pm25_lahore_jul}}; in November {{pm25_delhi_nov}} and {{pm25_lahore_nov}}, more than ten times the World Health Organization's daily guideline of 15.
+
+The cities do not emit ten times more in November. Vehicles, industry, coal power, brick kilns and household fuel pollute all year. What changes is the air: on clear winter nights the ground cools, the air touching it becomes colder than the air above, and this inversion caps mixing at a few hundred metres instead of two or three kilometres, in the very weeks when straw is burnt.
+
+\slide{figure}{fig_fires.png}
+\kicker{Air · fires on both sides}
+\title{Fewer fires detected in India, more in Pakistan}
+\source{NASA MODIS Terra and Aqua active fires (MOD14A1, MYD14A1, collection 6.1), 15 September to 15 December; azadi.asia analysis}
+
+The same two satellites have counted fires in both Punjabs every harvest since 2003, each point a season's total of one-kilometre pixels with an active fire. In India's Punjab and Haryana the count peaked at {{fires_in_2021}} in 2021 and fell to {{fires_in_2025}} in 2025, a drop of {{fires_drop}}; in Pakistan's Punjab it doubled, from about {{fires_pk_early}} a season in 2003 to 2009 to about {{fires_pk_late}} recently.
+
+Part of India's decline is probably real, the result of subsidies for straw-management machinery and of enforcement. Part may be fires that are smaller, or lit after the last satellite passes in the early afternoon, which these instruments cannot see.
+
+\slide{number}{}
+\kicker{Air · timing}
+\number{{{nov_post}}}
+\unit{of the season's fires in India's Punjab and Haryana now burn in November}
+\source{NASA MODIS active fires, 15 September to 15 December, 2003-2025; azadi.asia analysis}
+
+Between 2003 and 2008, {{nov_pre}} of the fires detected in India's Punjab and Haryana each season burned in November. Since 2010 the average has been {{nov_post}}, and the date by which half of a season's fires had burned moved from about 24 October to about 3 November, from weeks when the air still mixes to weeks when inversions are frequent.
+
+Pakistan's Punjab has long burned later, with {{nov_pk}} of its fires in November since 2010, so the two harvests now coincide in time as well as in place, and their smoke collects in the same shallow layer of air.
+
+\slide{text}{}
+\kicker{Water · the hidden cause}
+\title{How a groundwater law moved the smoke}
+
+Rice needs standing water, and in Indian Punjab, where the annual rainfall is low, most of that water is pumped from aquifers by electric tubewells. Farmers grow rice because the state buys it at a guaranteed minimum price, a procurement system built during the Green Revolution of the 1960s and 1970s, and because electricity for pumping has been free or cheap for decades. The water table has fallen across most of the state.
+
+To slow that fall, Punjab and Haryana passed laws in 2008 and 2009 that forbid transplanting rice before mid-June, so that more of the crop's water comes from the monsoon. Planting later means harvesting later, in late October and November, and leaves two or three weeks before wheat must be sown. Burning the straw is the cheapest way to meet that deadline.
+
+Our analysis shows that burning had already been drifting later before the laws, so the laws did not start the shift; compared with Pakistan's Punjab, the change at 2009 itself is not statistically significant (p = {{step_p_gap}}). What the laws did was fix the harvest in the season when the air disperses smoke least, a trade-off between saving water and clean air that researchers described in Nature Sustainability in 2019.
+
+\slide{figure}{fig_groundwater.png}
+\kicker{Water · groundwater}
+\title{The water under both Punjabs is still falling}
+\source{GRACE and GRACE-FO, mean of JPL, CSR and GFZ solutions with ERA5-Land and GLDAS stores removed; azadi.asia analysis}
+
+The GRACE satellites weigh the water stored underground by measuring changes in Earth's gravity; each line is that store, in centimetres of water spread over the region, against its 2004 to 2009 average. Under India's Punjab, Haryana and Delhi it has fallen by about {{gw_in}} cm a year since 2002, about {{gw_in_total}} cm in all, the fastest of the twenty South Asian regions we measured.
+
+Pakistan's Punjab, on the same aquifer system and the same rice-wheat rotation, has lost about {{gw_pk}} cm a year. India's decline slowed after 2010 but has not stopped; Pakistan's has quickened since 2018.
+
+\slide{text}{}
+\kicker{What would change it}
+\title{One airshed needs one plan}
+
+Because the haze ignores the border, measurement should too. India and Pakistan each publish air-quality data, but not in a shared, open and real-time form for the whole plain, and no joint body plans for the airshed. Sharing monitor data and satellite analyses across the border would show where smoke comes from on each day, and would replace accusation with evidence.
+
+Fines and bans have not ended burning, because they do not change its economics. Paying for straw to be collected and used, through machines, storage and markets for biomass, gives farmers an alternative within the two weeks they have. Guaranteed prices and procurement for crops that need less water would let farmers in semi-arid Punjab move away from rice without losing income, slowing both the fall of the water table and the late-season burning.
+
+The year-round sources deserve the same attention as the fires. Controls on vehicles, industry, brick kilns and coal power reduce the base on which each November's smoke accumulates, and fire monitoring should include night-time and small-fire detection, so that progress is measured honestly.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+
+Fire detections are from NASA's MODIS instruments on the Terra and Aqua satellites (MOD14A1 and MYD14A1, collection 6.1), counted daily in each region from 15 September to 15 December for 2003 to 2025. Haze is MODIS MAIAC aerosol optical depth at 550 nm (MCD19A2). Ground PM2.5 is from monitors reporting to OpenAQ. Groundwater is from the GRACE and GRACE-FO missions, using the mean of the JPL, CSR and GFZ solutions, with soil moisture from ERA5-Land and GLDAS and glacier loss from Hugonnet and others (2021) removed. Boundaries are from the FAO Global Administrative Unit Layers and rivers from Natural Earth.
+
+The laws are the Punjab Preservation of Subsoil Water Act, 2009, and the Haryana Preservation of Subsoil Water Act, 2009. The trade-off between groundwater conservation and air pollution was described by Balwinder-Singh and others in Nature Sustainability, volume 2, pages 580 to 583 (2019).
+
+All analyses, with code that reproduces every number in this series, are open at github.com/AhmadAmmar in the repositories south-asia-smog and south-asia-groundwater, including the tests showing that the shift in burning dates began before the 2009 laws.

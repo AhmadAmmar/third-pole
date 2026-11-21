@@ -1,0 +1,22 @@
+{
+ "map_day": "6 November 2026",
+ "map_fire_cells": 410,
+ "map_aod_punjab": 1.4,
+ "pm25_delhi_nov": 185,
+ "pm25_delhi_jul": 31,
+ "pm25_lahore_nov": 226,
+ "pm25_lahore_jul": 48,
+ "pm25_years": "2019 to 2025",
+ "fires_in_2021": "35,295",
+ "fires_in_2025": "5,934",
+ "fires_drop": "83%",
+ "fires_pk_early": "1,889",
+ "fires_pk_late": "3,804",
+ "nov_pre": "24%",
+ "nov_post": "61%",
+ "nov_pk": "68%",
+ "step_p_gap": "0.53",
+ "gw_in": "3.4",
+ "gw_pk": "0.9",
+ "gw_in_total": "88"
+}

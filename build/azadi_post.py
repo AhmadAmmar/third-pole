@@ -1,0 +1,179 @@
+"""Render an azadi.asia post from its slides.tex, and re-render changed slides each time the file is saved.
+
+    python build/azadi_post.py web/brand/azadi/posts/2026-11-air            # render slides that changed
+    python build/azadi_post.py web/brand/azadi/posts/2026-11-air --all      # render every slide
+    python build/azadi_post.py web/brand/azadi/posts/2026-11-air --watch    # keep running; re-render on every save
+
+slides.tex format (see the file itself): \\slide{type}{figure} starts a slide (types cover, text, figure, number), then
+\\kicker{}, \\title{}, \\source{}, \\number{}, \\unit{} and paragraphs separated by blank lines; {{name}} takes a value from
+numbers.json; lines starting with % are ignored.
+
+Outputs per slide NN: NN.svg (editable vector), NN.png at 2160 x 2700 (twice Instagram's size, for sharp downscaling) and
+NN_ig.jpg at 1080 x 1350 (Instagram's portrait format, quality 95). A slide is re-rendered only when its text, its
+figure file or numbers.json changed (hashes in .render_cache.json). The text on each slide is set at the largest size
+(42 down to 25 px) at which its paragraphs fill the space under the title and figure without overflowing; if a slide
+cannot fit at 25 px the run stops and names it, so the text is trimmed rather than made unreadable.
+"""
+import base64
+import hashlib
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import build_azadi_social_v3 as k  # noqa: E402
+
+W, H, X0, X1 = 1080, 1350, 80, 1000
+BOTTOM = H - 175
+SIZES = tuple(range(42, 24, -1))
+
+
+# ---------- parsing ----------
+def parse(text, numbers):
+    text = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("%"))
+    for key, val in numbers.items():
+        text = text.replace("{{" + key + "}}", str(val))
+    missing = re.findall(r"\{\{(\w+)\}\}", text)
+    if missing:
+        raise KeyError(f"numbers.json has no value for: {sorted(set(missing))}")
+    slides = []
+    for chunk in re.split(r"^\\slide", text, flags=re.M)[1:]:
+        m = re.match(r"\{(\w+)\}\{([^}]*)\}", chunk)
+        s = {"type": m.group(1), "figure": m.group(2).strip()}
+        body = chunk[m.end():]
+        for field in ("kicker", "title", "source", "number", "unit"):
+            f = re.search(r"\\" + field + r"\{((?:[^{}]|\{[^{}]*\})*)\}", body)
+            if f:
+                s[field] = f.group(1).strip(); body = body.replace(f.group(0), "")
+        s["paragraphs"] = [" ".join(p.split()) for p in re.split(r"\n\s*\n", body) if p.strip()]
+        slides.append(s)
+    return slides
+
+
+# ---------- layout ----------
+def chars(size):
+    return int((X1 - X0) / (0.43 * size))
+
+
+def text_block(y0, paragraphs, fg, bottom=BOTTOM, name=""):
+    for size in SIZES:
+        y = y0 + size; out = []
+        for p in paragraphs:
+            for line in k.wrap(p, chars(size)):
+                out.append(f'<text x="{X0}" y="{y:.0f}" font-family="{k.SANS}" font-size="{size}" fill="{fg}" opacity="0.95">{k.esc(line)}</text>')
+                y += size * 1.42
+            y += size * 0.55
+        if y - size * 0.55 <= bottom:
+            return "".join(out)
+    raise ValueError(f"slide '{name}' does not fit at {SIZES[-1]} px: shorten its text or its figure")
+
+
+def image(path, x, y, w, h):
+    b64 = base64.b64encode(Path(path).read_bytes()).decode()
+    return f'<image x="{x}" y="{y:.0f}" width="{w}" height="{h:.0f}" href="data:image/png;base64,{b64}" preserveAspectRatio="xMidYMid meet"/>'
+
+
+def fig_height(path, width):
+    from PIL import Image
+    im = Image.open(path); return width * im.height / im.width
+
+
+def render_svg(s, n, of, post):
+    theme = "indigo" if s["type"] == "number" else "paper"
+    bg, fg, ac, mu = k.frame(theme)
+    chrome = k.chrome(W, H, theme, s.get("kicker", ""), n, of)
+    name = s.get("title", s.get("number", str(n)))
+    if s["type"] == "cover":
+        a, y = k.lines(X0, 330, s["title"], 17, 112, k.SERIF, fg, 1.02, 600)
+        sig = f'<g transform="translate({W-430},{H-560}) scale({520/512:.3f})" opacity="0.10">{k.v.mark_southasia(512, land_col=fg, sea=bg, contours=bg, ink=bg, ring=False)}</g>'
+        body = sig + chrome + a + f'<rect x="{X0}" y="{y + 6:.0f}" width="96" height="6" fill="{ac}"/>' + text_block(y + 70, s["paragraphs"], fg, H - 200, name) \
+            + f'<text x="{X1}" y="{H - 145}" text-anchor="end" font-family="{k.SANS}" font-size="26" fill="{ac}">swipe  →</text>'
+    elif s["type"] == "number":
+        u, yu = k.lines(84, 590, s.get("unit", ""), 40, 40, k.SANS, fg, 1.2, 600)
+        src = f'<text x="{X0}" y="{BOTTOM + 10}" font-family="{k.SANS}" font-size="20" fill="{mu}">{k.esc(s.get("source", ""))}</text>'
+        body = chrome + f'<text x="72" y="520" font-family="{k.SERIF}" font-weight="600" font-size="280" fill="{ac}">{k.esc(s["number"])}</text>' \
+            + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30, name) + src
+    elif s["type"] == "figure":
+        a, y = k.lines(X0, 250, s["title"], 27, 56, k.SERIF, fg, 1.06, 600)
+        fp = post / s["figure"]; fh = min(fig_height(fp, X1 - X0 + 40), 560)
+        body = chrome + a + image(fp, X0 - 20, y - 20, X1 - X0 + 40, fh)
+        src, ys = k.lines(X0, y - 20 + fh + 22, s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
+        body += src
+        body += text_block(ys + 14, s["paragraphs"], fg, BOTTOM, name)   # the figure keeps its full width; the text must fit
+    else:
+        a, y = k.lines(X0, 250, s["title"], 27, 62, k.SERIF, fg, 1.06, 600)
+        body = chrome + a + f'<rect x="{X0}" y="{y - 18:.0f}" width="96" height="6" fill="{ac}"/>' + text_block(y + 40, s["paragraphs"], fg, BOTTOM, name)
+    return k.svg((W, H), body, bg, f"azadi.asia slide {n}")
+
+
+# ---------- rendering ----------
+class Renderer:
+    def __init__(self):
+        from playwright.sync_api import sync_playwright
+        self.pw = sync_playwright().start(); self.b = self.pw.chromium.launch()
+        self.page = self.b.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
+        fam = ("Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600")
+        self.head = f'<html><head><link href="https://fonts.googleapis.com/css2?family={fam}&display=block" rel="stylesheet"><style>html,body{{margin:0}}</style></head><body>'
+
+    def png(self, svg, out):
+        self.page.set_content(self.head + svg + "</body></html>"); self.page.wait_for_timeout(900)
+        self.page.screenshot(path=str(out))
+        from PIL import Image
+        Image.open(out).convert("RGB").resize((W, H), Image.LANCZOS).save(out.with_name(out.stem + "_ig.jpg"), quality=95, subsampling=0)
+
+    def close(self):
+        self.b.close(); self.pw.stop()
+
+
+def build(post, force=False, renderer=None):
+    post = Path(post); tex = post / "slides.tex"
+    numbers = json.loads((post / "numbers.json").read_text(encoding="utf-8")) if (post / "numbers.json").exists() else {}
+    slides = parse(tex.read_text(encoding="utf-8"), numbers)
+    cache_f = post / ".render_cache.json"; cache = json.loads(cache_f.read_text()) if cache_f.exists() and not force else {}
+    own = renderer is None; r = renderer; done = []
+    for n, s in enumerate(slides, 1):
+        fig = post / s["figure"] if s["figure"] else None
+        key = hashlib.sha1((json.dumps(s, sort_keys=True) + str(len(slides)) + (hashlib.sha1(fig.read_bytes()).hexdigest() if fig else "")).encode()).hexdigest()
+        if cache.get(str(n)) == key and (post / f"{n:02d}.png").exists():
+            continue
+        svg = render_svg(s, n, len(slides), post)
+        (post / f"{n:02d}.svg").write_text(svg, encoding="utf-8")
+        if r is None:
+            r = Renderer()
+        r.png(svg, post / f"{n:02d}.png"); cache[str(n)] = key; done.append(n)
+    cache_f.write_text(json.dumps(cache), encoding="utf-8")
+    if own and r is not None:
+        r.close()
+    return done
+
+
+def watch(post):
+    post = Path(post); files = [post / "slides.tex", post / "numbers.json"]
+    stamp = lambda: tuple(f.stat().st_mtime if f.exists() else 0 for f in files + sorted(post.glob("fig_*.png")))
+    r = Renderer(); last = None
+    print(f"watching {post / 'slides.tex'}: save the file to re-render; Ctrl+C to stop", flush=True)
+    try:
+        while True:
+            s = stamp()
+            if s != last:
+                last = s
+                try:
+                    done = build(post, renderer=r)
+                    print(time.strftime("%H:%M:%S"), "rendered slides", done or "none (no change)", flush=True)
+                except Exception as e:
+                    print(time.strftime("%H:%M:%S"), "not rendered:", e, flush=True)
+            time.sleep(1)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        r.close()
+
+
+if __name__ == "__main__":
+    p = sys.argv[1]
+    if "--watch" in sys.argv:
+        watch(p)
+    else:
+        print("rendered slides", build(p, force="--all" in sys.argv))
