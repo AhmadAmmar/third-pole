@@ -1,0 +1,8 @@
+Smog has no border.
+
+Every November one haze covers Lahore and Delhi. Satellites show fires on both sides of the border, and a plain that
+traps smoke under cool, still air. In India's Punjab and Haryana, 61% of crop fires now burn in November
+(24% in 2003-08), partly because a 2009 law to save groundwater pushed the rice crop later. Detected fires there
+fell 83% since 2021; in Pakistan's Punjab they have doubled since the 2000s.
+
+All numbers come from open satellite data and our own analysis; sources on the last slide, methods and code linked in bio.
