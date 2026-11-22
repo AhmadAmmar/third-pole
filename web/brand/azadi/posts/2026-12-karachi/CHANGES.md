@@ -306,3 +306,31 @@ first recorded version
 +At night the pattern flips. Concrete and brick release the heat they stored, and the dense core stays warmest, {{night_city}}°C against {{night_rural}}°C outside. Night heat is the danger in a heatwave, because bodies cannot recover, so trees, shade and paths for the sea breeze matter most in the densest towns.
 +
 ```
+
+## 2026-11-22 03:58:20
+
+```diff
+--- before
++++ after
+@@ -120,0 +121,10 @@
++\slide{figure}{fig_insar_check.png}
++\kicker{Land · how sure are we}
++\title{Checking the radar}
++\alt{Map of Karachi showing ground motion only where the radar measurement passed a consistency test, with grey where it failed, mostly on tidal flats and creeks. Labels give rates: Mansehra Colony minus 16, Qayyumabad minus 10, Machar Colony minus 6, DHA Phase 8 minus 5 and Surjani Town Sector 5 minus 3 millimetres a year.}
++\source{Sentinel-1 ascending, 68 interferograms, 31 dates, 2023–2025; phase closure over 30 triplets; commons-city analysis}
++
++Each radar measurement was checked by closing loops: the change from date A to B plus B to C must equal A to C. Where a loop failed, in grey, the satellite lost track of the ground, mostly on tidal flats and creeks; {{insar_reliable_pct}} of the area passed, including every neighbourhood named here.
++
++A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where fast construction scrambled its signal. With shorter intervals between images, ours measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
++
+```
+
+## 2026-11-22 03:59:16
+
+```diff
+--- before
++++ after
+@@ -129 +129 @@
+-A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where fast construction scrambled its signal. With shorter intervals between images, ours measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
++A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where fast construction scrambled its signal. Ours, built from image pairs 24 to 48 days apart at 80-metre resolution, measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
+```

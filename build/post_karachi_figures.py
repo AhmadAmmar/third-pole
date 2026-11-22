@@ -613,6 +613,31 @@ def hospitals_map(nb):
     nb["n_hospitals"] = f"{len(hxy):,}"
 
 
+def insar_check(nb):
+    """Where the radar measurement passes the phase-closure test, and the rate at named places (commons-city
+    20_insar_reliability.py): reliable = no closure error in 30 triplets, temporal coherence > 0.7, spatial > 0.5."""
+    with rasterio.open(CC / "insar_reliability.tif") as r:
+        rel = r.read(2); vr = r.read(3); b = r.bounds
+    fig, ax, win = base()
+    ax.imshow(np.where(rel == 0, 1, np.nan), extent=(b.left, b.right, b.bottom, b.top), cmap=ListedColormap(["#b7aea0"]),
+              zorder=2, interpolation="nearest")
+    levels = [-30, -15, -10, -5, 5, 15]
+    cm, norm = ListedColormap(["#5a2116", "#9a3b32", "#cf7a4a", "#efe8d6", "#9fb6c4"]), BoundaryNorm(levels, 5)
+    ax.imshow(np.ma.masked_invalid(vr), extent=(b.left, b.right, b.bottom, b.top), cmap=cm, norm=norm, zorder=3, interpolation="nearest")
+    finish(ax, win); places(ax, skip=("Korangi", "Saddar", "Keamari"))
+    s = pd.read_csv(CC / "insar_sites.csv")
+    for _, q in s.iterrows():
+        if q.site in ("DHA Phase 8", "Machar Colony", "Surjani Town Sector 5", "Mansehra Colony", "Qayyumabad"):
+            x, y = utm(q.lon, q.lat); ax.plot(x, y, "o", ms=6, color=INK, zorder=10)
+            ax.text(x + 500, y + 300, f"{q.site}: {q.vel_reliable_mmyr:+.0f} mm/yr", fontsize=11, path_effects=HALO, zorder=11)
+    colorbar_below(fig, ax, cm, norm, levels, "vertical motion where reliable, mm a year, 2023–2025; grey = failed the closure test")
+    save(fig, "fig_insar_check.png")
+    with rasterio.open(CC / "insar_reliability.tif") as r:
+        nb["insar_reliable_pct"] = f"{np.nanmean(r.read(2)) * 100:.0f}%"
+    for _, q in s.iterrows():
+        nb["site_" + q.site.lower().replace(" ", "_").replace("-", "_")] = f"{q.vel_reliable_mmyr:.0f}"
+
+
 def limits(nb):
     """Land, water and carbon arithmetic for growth and retreat, compact against suburban, from commons-city outputs.
 
@@ -655,7 +680,7 @@ def limits(nb):
 
 if __name__ == "__main__":
     nb = {}
-    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, limits):
+    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, limits):
         f(nb); print("done", f.__name__)
     (POST / "numbers.json").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     print(json.dumps(nb, indent=1))
