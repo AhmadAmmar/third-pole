@@ -12,7 +12,8 @@ Post-level fields (anywhere outside a slide, before the first \slide): \caption{
 paragraphs separated by blank lines) and \tags{one, two, three} (up to five; written as hashtags). Every build writes
 caption.txt from them and rebuilds all_slides.jpg, every slide on one page, whenever any slide changed.
 
-Outputs per slide NN: NN.svg (editable vector), NN.png at 2160 x 2700 (twice Instagram's size, for sharp downscaling) and
+Outputs per slide NN: instagram/NN.png at 1080 x 1350 (Instagram portrait size: upload these), instagram/jpg/NN.jpg (same, JPEG),
+large/NN.png at 2160 x 2700 (web, print, talks) and svg/NN.svg (vector, editable). Old layout files (NN.png, NN_ig.*) are not used.
 NN_ig.jpg at 1080 x 1350 (Instagram's portrait format, quality 95). A slide is re-rendered only when its text, its
 figure file or numbers.json changed (hashes in .render_cache.json). The text on each slide is set at the largest size
 (42 down to 25 px) at which its paragraphs fill the space under the title and figure without overflowing; if a slide
@@ -136,13 +137,17 @@ class Renderer:
         fam = ("Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600")
         self.head = f'<html><head><link href="https://fonts.googleapis.com/css2?family={fam}&display=block" rel="stylesheet"><style>html,body{{margin:0}}</style></head><body>'
 
-    def png(self, svg, out):
+    def png(self, svg, post, n):
+        """large/NN.png at 2160 x 2700; instagram/NN.png at 1080 x 1350 (upload these); instagram/jpg/NN.jpg as JPEG."""
+        for d in ("large", "instagram", "instagram/jpg"):
+            (post / d).mkdir(parents=True, exist_ok=True)
+        big = post / "large" / f"{n:02d}.png"
         self.page.set_content(self.head + svg + "</body></html>"); self.page.wait_for_timeout(900)
-        self.page.screenshot(path=str(out))
+        self.page.screenshot(path=str(big))
         from PIL import Image
-        ig = Image.open(out).convert("RGB").resize((W, H), Image.LANCZOS)          # Instagram's exact portrait size
-        ig.save(out.with_name(out.stem + "_ig.png"), optimize=True)                   # upload this: no resize, one compression
-        ig.save(out.with_name(out.stem + "_ig.jpg"), quality=95, subsampling=0)       # same image as JPEG, smaller file
+        ig = Image.open(big).convert("RGB").resize((W, H), Image.LANCZOS)          # Instagram's exact portrait size
+        ig.save(post / "instagram" / f"{n:02d}.png", optimize=True)                  # upload this: no resize, one compression
+        ig.save(post / "instagram/jpg" / f"{n:02d}.jpg", quality=95, subsampling=0)  # same image as JPEG, smaller file
 
     def close(self):
         self.b.close(); self.pw.stop()
@@ -204,13 +209,17 @@ def build(post, force=False, renderer=None):
     for n, s in enumerate(slides, 1):
         fig = post / s["figure"] if s["figure"] else None
         key = hashlib.sha1((ENGINE + json.dumps(s, sort_keys=True) + str(len(slides)) + (hashlib.sha1(fig.read_bytes()).hexdigest() if fig else "")).encode()).hexdigest()
-        if cache.get(str(n)) == key and (post / f"{n:02d}.png").exists():
+        if cache.get(str(n)) == key and (post / "instagram" / f"{n:02d}.png").exists():
             continue
         svg = render_svg(s, n, len(slides), post)
-        (post / f"{n:02d}.svg").write_text(svg, encoding="utf-8")
+        (post / "svg").mkdir(exist_ok=True); (post / "svg" / f"{n:02d}.svg").write_text(svg, encoding="utf-8")
         if r is None:
             r = Renderer()
-        r.png(svg, post / f"{n:02d}.png"); cache[str(n)] = key; done.append(n)
+        r.png(svg, post, n); cache[str(n)] = key; done.append(n)
+    for d, ext in (("instagram", "png"), ("instagram/jpg", "jpg"), ("large", "png"), ("svg", "svg")):   # slides removed from slides.tex
+        for f in (post / d).glob(f"[0-9][0-9].{ext}"):
+            if int(f.stem) > len(slides):
+                f.unlink()
     cache_f.write_text(json.dumps(cache), encoding="utf-8")
     sheet = post / "all_slides.jpg"
     if done or not sheet.exists():
@@ -226,7 +235,7 @@ def contact_sheet(post, n, cols=4, tw=540):
     th = int(tw * H / W); rows = -(-n // cols); g = 24
     sheet = Image.new("RGB", (cols * tw + (cols + 1) * g, rows * th + (rows + 1) * g), "#d9d2c3")
     for i in range(n):
-        f = post / f"{i + 1:02d}_ig.jpg"
+        f = post / "instagram/jpg" / f"{i + 1:02d}.jpg"
         if f.exists():
             sheet.paste(Image.open(f).convert("RGB").resize((tw, th), Image.LANCZOS), (g + (i % cols) * (tw + g), g + (i // cols) * (th + g)))
     sheet.save(post / "all_slides.jpg", quality=90)
