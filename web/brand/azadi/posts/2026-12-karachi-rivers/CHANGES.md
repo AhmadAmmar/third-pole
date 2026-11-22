@@ -125,3 +125,13 @@ first recorded version
 -Rivers, industrial land and military land are from OpenStreetMap, measured on the UTM zone 42 North grid in which the map is drawn. Water supply and sewage figures are from the Sindh government and the Karachi Water and Sewerage Corporation, as reported by Dawn and Express Tribune in 2025 and 2026. Wind direction is the south-westerly sea breeze of Karachi's afternoons from March to October.
 +Rivers, industrial land and military land are from OpenStreetMap, measured on the UTM zone 42 North grid in which the map is drawn. Water supply and sewage figures are from the Sindh government and the Karachi Water and Sewerage Corporation, as reported by Dawn and Express Tribune in 2025 and 2026. Built-up area by year is GHSL R2023A (1975–2020); streams are traced from Copernicus GLO-30 terrain; water turbidity is Sentinel-2; population in 1941 and 1951 is from those censuses. Wind direction is the south-westerly sea breeze of Karachi's afternoons from March to October.
 ```
+
+## 2026-11-22 04:36:53
+
+```diff
+--- before
++++ after
+@@ -42 +42 @@
+-\alt{Zoomed map of central Karachi from Orangi and Sohrab Goth to Lyari and Machar Colony. Natural stream channels traced from the terrain are blue where still open and red where buildings now cover them, through Orangi, Nazimabad, Liaquatabad, Gulshan-e-Iqbal and Jamshed.}
++\alt{Zoomed map of central Karachi from Orangi and Sohrab Goth to Lyari and Machar Colony. Natural stream channels traced from the terrain are blue where still open and red where buildings now cover them, through Orangi, Nazimabad, Liaquatabad, Gulshan-e-Iqbal and Jamshed Quarters.}
+```
