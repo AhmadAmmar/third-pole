@@ -19,7 +19,7 @@ DEV = Path.home() / "dev"
 Q = DEV / "south-asia-smog/data/qgis"; G = Q / "smog_layers.gpkg"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-12-air-map"
 NE = DEV / "shared-geodata/data/natural_earth"
-PAPER, INK, STONE, SEA = "#f2ead9", "#211d1a", "#6b6358", "#dfe6e8"
+PAPER, INK, STONE, SEA = "#f2ead9", "#211d1a", "#6b6358", "#c3d3dc"
 CRS = "+proj=laea +lon_0=79 +lat_0=22 +datum=WGS84 +units=m"
 SEQ = ["#fbecc9", "#f6cf8e", "#ee9f5c", "#d96b3c", "#b33b2e", "#7c1f1f", "#4a0f14"]
 DIV = ["#2c5d8a", "#7fa7c9", "#efe8d6", "#e89a7a", "#b33b2e"]
@@ -39,11 +39,13 @@ def frame(figsize=(10, 7.0)):
     t = Transformer.from_crs(4326, CRS, always_xy=True)
     xs, ys = t.transform([W, E, W, E, 79, 79], [S, S, N, N, S, N])
     ax.set_xlim(min(xs) + 2e5, max(xs) - 2e5); ax.set_ylim(min(ys) + 1e5, max(ys) - 1.5e5); ax.set_aspect("equal"); ax.axis("off")
+    x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()                  # sea as a filled panel: axis("off") hides the face colour
+    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, color=SEA, zorder=-1))
     return fig, ax, land, t
 
 
 def finish(fig, ax, land, t, cm=None, norm=None, ticks=None, label="", legend=None, fmt="{:g}"):
-    land.boundary.plot(ax=ax, color=STONE, lw=.4, zorder=5)
+    land.boundary.plot(ax=ax, color=INK, lw=.9, zorder=5)
     for n, (lo, la) in CITIES.items():
         x, y = t.transform(lo, la); ax.plot(x, y, "o", ms=6, mfc=PAPER, mec=INK, mew=1.3, zorder=8)
         ax.text(x + 4e4, y + 3e4, n, fontsize=14, path_effects=HALO, zorder=9)
@@ -68,6 +70,9 @@ def raster(name, file, levels, cols, label, fmt="{:g}", extra=None):
         tr, w, h = calculate_default_transform(r.crs, CRS, r.width, r.height, *r.bounds)
         dst = np.full((h, w), np.nan, "float32")
         reproject(rasterio.band(r, 1), dst, dst_transform=tr, dst_crs=CRS, resampling=Resampling.bilinear, dst_nodata=np.nan)
+    from rasterio.features import rasterize                      # land only: the sea keeps its own colour
+    onland = rasterize(((g, 1) for g in land.geometry), out_shape=dst.shape, transform=tr).astype(bool)
+    dst[~onland] = np.nan
     cm, norm = ListedColormap(cols), BoundaryNorm(levels, len(cols))
     ax.imshow(np.ma.masked_invalid(dst), extent=(tr.c, tr.c + w * tr.a, tr.f + h * tr.e, tr.f), cmap=cm, norm=norm, zorder=1,
               interpolation="nearest", alpha=.92)
@@ -133,7 +138,7 @@ if __name__ == "__main__":
            "NO₂ column, µmol/m², mean 2019–2025 (Sentinel-5P)", extra=plants_and("hotspots_no2"))
     raster("09_so2_sources", "so2_mean_2019_2025.tif", [0, 20, 50, 100, 150, 200, 300], SEQ[:6],
            "SO₂ column, µmol/m², mean 2019–2025 (Sentinel-5P)", extra=plants_and("hotspots_so2"))
-    raster("12_dust", "uvai_mean_2019_2025.tif", [-1, -.5, 0, .5, 1, 1.5], DIV, "UV aerosol index, 2019–2025: above 0 = dust or smoke", "{:+g}")
+    raster("12_dust", "uvai_mean_2019_2025.tif", [-1, -.5, 0, .5, 1, 1.5], ["#e2dccd", "#efe6cf", "#f2cf9a", "#e0864f", "#a8321f"], "UV aerosol index, 2019–2025: above 0 = dust or smoke", "{:+g}")
     raster("04_no2_change", "no2_change.tif", [-6, -2, 0, 2, 6, 12], DIV, "NO₂ change, 2025 minus 2019, µmol/m²", "{:+g}")
     raster("13_fires_november", "fire_nov_2019_2025.tif", [1, 5, 15, 40, 100, 200, 340], SEQ[:6], "fire pixels per 0.1° cell, November mean 2019–2025")
     monitors_map()
