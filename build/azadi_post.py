@@ -1,4 +1,4 @@
-"""Render an azadi.asia post from its slides.tex, and re-render changed slides each time the file is saved.
+r"""Render an azadi.asia post from its slides.tex, and re-render changed slides each time the file is saved.
 
     python build/azadi_post.py web/brand/azadi/posts/2026-11-air            # render slides that changed
     python build/azadi_post.py web/brand/azadi/posts/2026-11-air --all      # render every slide
