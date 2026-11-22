@@ -22,8 +22,8 @@ This post maps them district by district, with what they cost in health, and sho
 \slide{figure}{15_pm25_districts.png}
 \kicker{Air · fine particles}
 \title{Where the air is worst}
-\alt{Map of South Asia's districts shaded by population-weighted PM2.5 in 2022, darkest across the Indo-Gangetic Plain from Pakistan's Punjab to Bangladesh and in Afghanistan's Sistan basin, lightest in the south of India and Sri Lanka.}
-\source{Population-weighted PM2.5 by district, {{pm25_year}}; satellite-derived estimates; geoBoundaries; south-asia-smog analysis}
+\alt{Map of South Asia's districts shaded by population-weighted PM2.5 in 2022, darkest across the Indo-Gangetic Plain from Pakistan's Punjab to Bangladesh and in Afghanistan's Sistan basin; southern India and Sri Lanka, cleaner, lie south of the map.}
+\source{Population-weighted PM2.5 by district, {{pm25_year}}; satellite-derived estimates; geoBoundaries; map north of 15° N; south-asia-smog analysis}
 
 Across the {{pop_bn}} billion people covered, the air averaged {{pm25_mean}} micrograms of PM2.5 per cubic metre in {{pm25_year}}, and {{share_above_35}} of them lived where the yearly average exceeded 35, seven times the World Health Organization's guideline. The darkest band follows the Indo-Gangetic Plain from Pakistan's Punjab through Delhi to Bangladesh.
 
@@ -70,7 +70,7 @@ Red marks particles that absorb ultraviolet light, mostly desert dust: over Sist
 \slide{figure}{19_monitors.png}
 \kicker{Measurement · the ground}
 \title{Where nobody measures}
-\alt{Map of OpenAQ PM2.5 sensors in South Asia: dense clusters in Indian and Pakistani cities, two in Afghanistan and four in Sri Lanka, and gaps across rural India.}
+\alt{Map of OpenAQ PM2.5 sensors in South Asia: dense clusters in Indian and Pakistani cities, two in Afghanistan, and gaps across rural India and Pakistan.}
 \source{OpenAQ PM2.5 sensors used in this analysis, reference monitors and low-cost sensors}
 
 Of {{sensors}} PM2.5 sensors reporting to OpenAQ in the region, {{sensors_in}} are in India and {{sensors_pk}} in Pakistan, clustered in large cities; Afghanistan has {{sensors_af}}. Where there are no monitors, only satellites estimate the air, so the countryside and the poorest districts are the least measured.
@@ -82,4 +82,4 @@ Of {{sensors}} PM2.5 sensors reporting to OpenAQ in the region, {{sensors_in}} a
 
 Nitrogen dioxide, sulphur dioxide and the aerosol index are monthly means from Sentinel-5P, 2019 to 2025, on a 0.1-degree grid. District PM2.5 is population-weighted for {{pm25_year}}; life expectancy follows the Air Quality Life Index, and asthma the concentration–response function of Achakulwisut and colleagues (2019). Power plants are from the World Resources Institute's Global Power Plant Database, and ground sensors from OpenAQ.
 
-Maps were made in QGIS from the south-asia-smog project; its code is open at github.com/AhmadAmmar.
+Maps show South Asia north of 15° N, where the worst air is, and were made from the same layers as the south-asia-smog QGIS project; its code is open at github.com/AhmadAmmar.

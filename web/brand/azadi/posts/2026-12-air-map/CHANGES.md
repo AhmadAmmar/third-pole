@@ -37,3 +37,21 @@ first recorded version
 -A lifetime at these levels shortens life by 3 years in a typical district and by more than 9 in the most polluted districts of the plain. The worst district is Zaranj in Afghanistan's Sistan basin, where dust lifted from dried lake beds keeps PM2.5 near {{zaranj_pm25}} micrograms and costs about {{zaranj_years}} years.
 +A lifetime at these levels shortens life by 3 years in a typical district and by more than 9 in districts above 95 micrograms, in Delhi and along the plain. The worst district is Zaranj in Afghanistan's Sistan basin, where dust lifted from dried lake beds keeps PM2.5 near {{zaranj_pm25}} micrograms and costs about {{zaranj_years}} years.
 ```
+
+## 2026-11-22 05:11:35
+
+```diff
+--- before
++++ after
+@@ -25,2 +25,2 @@
+-\alt{Map of South Asia's districts shaded by population-weighted PM2.5 in 2022, darkest across the Indo-Gangetic Plain from Pakistan's Punjab to Bangladesh and in Afghanistan's Sistan basin, lightest in the south of India and Sri Lanka.}
+-\source{Population-weighted PM2.5 by district, {{pm25_year}}; satellite-derived estimates; geoBoundaries; south-asia-smog analysis}
++\alt{Map of South Asia's districts shaded by population-weighted PM2.5 in 2022, darkest across the Indo-Gangetic Plain from Pakistan's Punjab to Bangladesh and in Afghanistan's Sistan basin; southern India and Sri Lanka, cleaner, lie south of the map.}
++\source{Population-weighted PM2.5 by district, {{pm25_year}}; satellite-derived estimates; geoBoundaries; map north of 15° N; south-asia-smog analysis}
+@@ -73 +73 @@
+-\alt{Map of OpenAQ PM2.5 sensors in South Asia: dense clusters in Indian and Pakistani cities, two in Afghanistan and four in Sri Lanka, and gaps across rural India.}
++\alt{Map of OpenAQ PM2.5 sensors in South Asia: dense clusters in Indian and Pakistani cities, two in Afghanistan, and gaps across rural India and Pakistan.}
+@@ -85 +85 @@
+-Maps were made in QGIS from the south-asia-smog project; its code is open at github.com/AhmadAmmar.
++Maps show South Asia north of 15° N, where the worst air is, and were made from the same layers as the south-asia-smog QGIS project; its code is open at github.com/AhmadAmmar.
+```

@@ -83,8 +83,8 @@ def chars(size):
     return int((X1 - X0) / (0.43 * size))
 
 
-def text_block(y0, paragraphs, fg, bottom=BOTTOM, name=""):
-    for size in SIZES:
+def text_block(y0, paragraphs, fg, bottom=BOTTOM, name="", sizes=SIZES):
+    for size in sizes:
         y = y0 + size; out = []
         for p in paragraphs:
             for line in k.wrap(p, chars(size)):
@@ -126,11 +126,20 @@ def render_svg(s, n, of, post):
         body = chrome + num + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30 - 25 * len(src_lines), name) + src
     elif s["type"] == "figure":
         a, y = k.lines(X0, 250, s["title"], 27, 56, k.SERIF, fg, 1.06, 600)
-        fp = post / s["figure"]; fh = min(fig_height(fp, X1 - X0 + 40), 560)
-        body = chrome + a + image(fp, X0 - 20, y - 20, X1 - X0 + 40, fh)
-        src, ys = k.lines(X0, y - 20 + fh + 22, s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
-        body += src
-        body += text_block(ys + 14, s["paragraphs"], fg, BOTTOM, name)   # the figure keeps its full width; the text must fit
+        fp = post / s["figure"]; natural = fig_height(fp, X1 - X0 + 40)
+        # tallest figure (up to 800 px) whose text still fits at a readable 27 px or more; tall maps (a whole region)
+        # were shrunk to half the slide width by the old fixed cap of 560 px. Falls back to 560 and the usual sizes.
+        for cap in (800, 760, 720, 680, 640, 600, 560):
+            fh = min(natural, cap)
+            src, ys = k.lines(X0, y - 20 + fh + 22, s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
+            try:
+                txt = text_block(ys + 14, s["paragraphs"], fg, BOTTOM, name)
+                break
+            except ValueError:
+                if cap == 560:
+                    raise
+        w_img = (X1 - X0 + 40) * min(1, fh / natural) if natural > fh else X1 - X0 + 40
+        body = chrome + a + image(fp, X0 - 20 + (X1 - X0 + 40 - w_img) / 2, y - 20, w_img, fh) + src + txt
     else:
         a, y = k.lines(X0, 250, s["title"], 27, 62, k.SERIF, fg, 1.06, 600)
         body = chrome + a + f'<rect x="{X0}" y="{y - 18:.0f}" width="96" height="6" fill="{ac}"/>' + text_block(y + 40, s["paragraphs"], fg, BOTTOM, name)

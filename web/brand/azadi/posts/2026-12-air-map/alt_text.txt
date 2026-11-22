@@ -2,7 +2,7 @@ Alt text, one per slide: paste into Advanced settings > Accessibility > Write al
 
 Slide 1: Cover slide titled One region, one air, introducing district maps of South Asia's air pollution, its health cost and its sources.
 
-Slide 2: Map of South Asia's districts shaded by population-weighted PM2.5 in 2022, darkest across the Indo-Gangetic Plain from Pakistan's Punjab to Bangladesh and in Afghanistan's Sistan basin, lightest in the south of India and Sri Lanka.
+Slide 2: Map of South Asia's districts shaded by population-weighted PM2.5 in 2022, darkest across the Indo-Gangetic Plain from Pakistan's Punjab to Bangladesh and in Afghanistan's Sistan basin; southern India and Sri Lanka, cleaner, lie south of the map.
 
 Slide 3: Map of years of life expectancy lost to PM2.5 by district, using the Air Quality Life Index, with the highest losses, over 9 years, in Afghanistan's Sistan basin and the Indo-Gangetic Plain.
 
@@ -14,6 +14,6 @@ Slide 6: Map of the share of new childhood asthma cases attributable to nitrogen
 
 Slide 7: Map of the UV absorbing aerosol index from Sentinel-5P, 2019 to 2025: red over the deserts of Iran, Afghanistan, Balochistan and the Thar, where dust absorbs ultraviolet light, blue over the humid east and the sea.
 
-Slide 8: Map of OpenAQ PM2.5 sensors in South Asia: dense clusters in Indian and Pakistani cities, two in Afghanistan and four in Sri Lanka, and gaps across rural India.
+Slide 8: Map of OpenAQ PM2.5 sensors in South Asia: dense clusters in Indian and Pakistani cities, two in Afghanistan, and gaps across rural India and Pakistan.
 
 Slide 9: Text slide listing sources: Sentinel-5P, MODIS, FIRMS, OpenAQ, the WRI power plant database, geoBoundaries, the Air Quality Life Index and the asthma concentration-response function, with the code on GitHub.
