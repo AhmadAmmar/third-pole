@@ -1,0 +1,5 @@
+The ground under parts of Karachi and Lahore is sinking, centimetres a year in places, as the clay beneath them gives up the water pumped from it. Radar satellites can measure this to the millimetre from space, for free. This post shows what they found, how the measurement works, how we tested whether to believe it, and what it means for the people living on the sinking ground.
+
+[land subsidence, InSAR, Sentinel-1, Karachi, Lahore, groundwater, Korangi, Landhi, MintPy, radar, sinking cities, Pakistan, urban planning, aquifer, climate]
+
+#SinkingCities #Karachi #Lahore #Groundwater #Pakistan

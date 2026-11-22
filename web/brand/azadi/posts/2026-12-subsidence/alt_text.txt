@@ -1,0 +1,17 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled The ground is sinking, introducing radar satellite measurements of land subsidence in Karachi and Lahore.
+
+Slide 2: Text slide explaining InSAR: the Sentinel-1 satellites send radar pulses every 12 days, and comparing the timing of echoes between passes reveals ground movement of millimetres.
+
+Slide 3: Map of ground motion in Karachi from Sentinel-1 radar, 2023 to 2025: a large area of sinking around Korangi, Landhi and Shah Faisal along the Malir River, named neighbourhoods labelled, and smaller patches near Qayyumabad and Bhittai Colony.
+
+Slide 4: Bar chart of vertical motion at twelve named Karachi places, before and after atmospheric correction: Mansehra Colony, Landhi Sector 21, Gulistan-e-Malir and Bagh-e-Korangi sinking 12 to 15 millimetres a year, Qayyumabad and Bhittai Colony 9 to 10, Machar Colony and DHA Phase 8 about 4 to 5, Clifton and Saddar near zero.
+
+Slide 5: Map of Karachi showing ground motion only where the radar measurement passed a phase-closure test, with grey where it failed, mostly on tidal flats and creeks, and labels at Mansehra Colony, Qayyumabad, Machar Colony, DHA Phase 8 and Surjani Town.
+
+Slide 6: Map of Lahore's ground motion from Sentinel-1 radar, 2023 to 2024: a bowl of sinking ground under the city's south, dark red where it sinks faster than 30 millimetres a year, surrounded by grey farmland where the measurement failed the checks.
+
+Slide 7: Text slide on what subsidence means and how to slow it: replacing groundwater with piped surface water, recharging aquifers, registering wells, and planning drains and flood defences for ground that is still sinking.
+
+Slide 8: Text slide on the method and code: Sentinel-1 data, ASF HyP3 interferograms, MintPy time series, ERA5 correction, phase-closure tests, and code on GitHub.
