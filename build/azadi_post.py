@@ -147,6 +147,18 @@ def render_svg(s, n, of, post):
 
 
 # ---------- rendering ----------
+def replace(src, dst, tries=20):
+    """Move a finished file into place, retrying while another program (an image viewer) holds the target open."""
+    import os
+    import time
+    for i in range(tries):
+        try:
+            os.replace(src, dst); return
+        except OSError:
+            time.sleep(.5)
+    raise OSError(f"{dst} stayed locked for {tries / 2:.0f} s: close it in the image viewer and rebuild")
+
+
 class Renderer:
     def __init__(self):
         from playwright.sync_api import sync_playwright
@@ -161,11 +173,13 @@ class Renderer:
             (post / d).mkdir(parents=True, exist_ok=True)
         big = post / "large" / f"{n:02d}.png"
         self.page.set_content(self.head + svg + "</body></html>"); self.page.wait_for_timeout(900)
-        self.page.screenshot(path=str(big))
+        tmp = big.with_suffix(".tmp.png"); self.page.screenshot(path=str(tmp))
         from PIL import Image
-        ig = Image.open(big).convert("RGB").resize((W, H), Image.LANCZOS)          # Instagram's exact portrait size
-        ig.save(post / "instagram" / f"{n:02d}.png", optimize=True)                  # upload this: no resize, one compression
-        ig.save(post / "instagram/jpg" / f"{n:02d}.jpg", quality=95, subsampling=0)  # same image as JPEG, smaller file
+        ig = Image.open(tmp).convert("RGB").resize((W, H), Image.LANCZOS)          # Instagram's exact portrait size
+        for target, kw in ((post / "instagram" / f"{n:02d}.png", {"optimize": True}),              # upload this
+                           (post / "instagram/jpg" / f"{n:02d}.jpg", {"quality": 95, "subsampling": 0})):
+            t = target.with_name(target.stem + ".tmp" + target.suffix); ig.save(t, **kw); replace(t, target)
+        replace(tmp, big)
 
     def close(self):
         self.b.close(); self.pw.stop()
