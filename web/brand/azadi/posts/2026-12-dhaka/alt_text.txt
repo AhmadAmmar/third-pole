@@ -18,4 +18,10 @@ Slide 8: Text slide on Dhaka's groundwater: the city draws its water mainly from
 
 Slide 9: Text slide on Dhaka's air pollution: brick kilns around the city, traffic, construction dust and burning, with estimates of the kilns' share ranging from 13 to nearly 60 percent.
 
-Slide 10: Text slide listing sources: GHSL, Landsat, Sentinel-2, Sentinel-1, ESA WorldCover, OpenStreetMap, the 2022 census, BWDB groundwater records and published studies of wetlands and air.
+Slide 10: Map of Bangladesh's nitrogen dioxide from November to February, 2019 to 2025: the darkest patch over Dhaka, others over Kolkata, Rajshahi and Chattogram, lighter over the rural delta and the hills of Sylhet and the south-east.
+
+Slide 11: Chart of Dhaka's air by month, 2019 to 2025: nitrogen dioxide above 150 micromoles per square metre from October to March and lowest in July, and aerosol haze highest in January and lowest in July and August.
+
+Slide 12: Line chart of groundwater storage under the Bengal basin of West Bengal and Bangladesh from 2002 to 2025, swinging by tens of centimetres each year with the monsoon and, on average, falling by under 1 centimetre a year until about 2016 and recovering after 2020.
+
+Slide 13: Text slide listing sources: GHSL, Landsat, Sentinel-2, Sentinel-1, ESA WorldCover, OpenStreetMap, the 2022 census, BWDB groundwater records and published studies of wetlands and air.

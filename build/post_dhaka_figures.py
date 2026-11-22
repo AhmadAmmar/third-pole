@@ -137,9 +137,88 @@ def flood(nb):
     nb["flood_km2"] = f"{a.sum() * 100 / 1e6:.0f}"; nb["flood_events"] = str(int(f["n_event"]))
 
 
+SMOG = DEV / "south-asia-smog/data/grids"; GW = DEV / "south-asia-groundwater/outputs"
+
+
+def grids(var):
+    out = {}
+    for f in sorted((SMOG / var).glob("*.npz")):
+        y, m = map(int, f.stem.split("-"))
+        if 2019 <= y <= 2025:
+            a = np.load(f)["mean"].astype(float); a[~np.isfinite(a)] = np.nan; out[(y, m)] = a
+    return out
+
+
+def box(a, w, e, s_, n):
+    r0, r1, c0, c1 = int((37 - n) / .1), int((37 - s_) / .1), int((w - 60) / .1), int((e - 60) / .1)
+    return np.nanmean(a[r0:r1, c0:c1])
+
+
+def air_season(nb):
+    """Dhaka's monthly cycle, 2019-2025 means: NO2 (Sentinel-5P), aerosol optical depth (MODIS MAIAC), CO (Sentinel-5P)."""
+    K = (90.30, 90.55, 23.65, 23.95)
+    clim = {v: [np.nanmean([box(g[(y, m)], *K) for y in range(2019, 2026) if (y, m) in g]) for m in range(1, 13)]
+            for v, g in (("no2", grids("no2")), ("aod", grids("aod")), ("co", grids("co")))}
+    fig, ax = plt.subplots(figsize=(10, 4.6)); ax2 = ax.twinx(); mo = np.arange(1, 13)
+    ax2.bar(mo, clim["aod"], color=MARIGOLD, alpha=.5, width=.7, zorder=1)
+    ax.plot(mo, clim["no2"], "o-", color=MADDER, lw=2.6, zorder=3); ax.set_zorder(ax2.get_zorder() + 1); ax.patch.set_visible(False)
+    ax.set_xticks(mo, list("JFMAMJJASOND")); ax.set_ylabel("NO₂ column, µmol/m²\n(line)", color=MADDER, fontsize=13)
+    ax2.set_ylabel("aerosol optical depth\n(bars: haze of all particles)", color="#9a6a1c", fontsize=13); ax2.spines["right"].set_visible(True)
+    ax.set_ylim(0, max(clim["no2"]) * 1.15); ax.spines[["top"]].set_visible(False); ax.set_facecolor(PAPER)
+    fig.tight_layout(); fig.savefig(POST / "fig_air_season.png", dpi=240); plt.close(fig)
+    n = np.array(clim["no2"]); a = np.array(clim["aod"])
+    nb["no2_dry"] = f"{np.nanmean(n[[10, 11, 0, 1]]):.0f}"; nb["no2_wet"] = f"{np.nanmean(n[[5, 6, 7, 8]]):.0f}"
+    nb["no2_ratio"] = f"{np.nanmean(n[[10, 11, 0, 1]]) / np.nanmean(n[[5, 6, 7, 8]]):.1f}"
+    nb["aod_dry"] = f"{np.nanmean(a[[10, 11, 0, 1]]):.2f}"
+    nb["aod_peak_month"] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(np.nanargmax(a))]
+
+
+def air_map(nb):
+    """Bangladesh, November-February 2019-2025 mean NO2 (Sentinel-5P), land only, with the main cities."""
+    import geopandas as gpd
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    g = grids("no2"); a = np.nanmean([v for (y, m), v in g.items() if m in (11, 12, 1, 2)], axis=0)
+    W, E, S, N = 87.8, 93.0, 20.5, 26.8
+    r0, r1, c0, c1 = int((37 - N) / .1), int((37 - S) / .1), int((W - 60) / .1), int((E - 60) / .1)
+    sub = a[r0:r1, c0:c1]
+    land = gpd.read_file(DEV / "shared-geodata/data/natural_earth/ne_50m_land.geojson").cx[80:100, 15:32]
+    m = rasterize(((x, 1) for x in land.geometry), out_shape=sub.shape, transform=from_origin(W, N, .1, .1)).astype(bool)
+    sub = np.where(m, sub, np.nan)
+    fig, ax = plt.subplots(figsize=(10, 10.6)); ax.set_facecolor("#c3d3dc")
+    lev = [10, 20, 30, 45, 70, 110, 170, 260]; cm = ListedColormap(["#fbecc9", "#f6cf8e", "#ee9f5c", "#d96b3c", "#b33b2e", "#7c1f1f", "#3e0d10"]); nm = BoundaryNorm(lev, 7)
+    ax.add_patch(plt.Rectangle((W, S), E - W, N - S, color="#c3d3dc", zorder=-1))     # sea: axis("off") hides the face colour
+    ax.imshow(sub, extent=(W, E, S, N), cmap=cm, norm=nm, interpolation="nearest", aspect=1 / np.cos(np.deg2rad(23.7)))
+    land.boundary.plot(ax=ax, color=INK, lw=.9)
+    for n_, (x, y) in {"Dhaka": (90.41, 23.81), "Chattogram": (91.83, 22.36), "Khulna": (89.56, 22.85), "Rajshahi": (88.60, 24.37),
+                      "Sylhet": (91.87, 24.89), "Kolkata": (88.36, 22.57), "Mymensingh": (90.40, 24.75), "Barishal": (90.35, 22.70)}.items():
+        ax.plot(x, y, "o", ms=7, mfc=PAPER, mec=INK, mew=1.4); ax.text(x + .06, y + .05, n_, fontsize=15, path_effects=HALO)
+    ax.set_xlim(W, E); ax.set_ylim(S, N); ax.axis("off")
+    bar(fig, ax, cm, nm, lev, "NO₂ column, µmol/m², November–February 2019–2025 (Sentinel-5P)", pos=(.03, .04, .55, .025))
+    save(fig, "fig_air_map.png")
+    nb["no2_dhaka_dry"] = f"{box(a, 90.30, 90.55, 23.65, 23.95):.0f}"; nb["no2_bd_land"] = f"{np.nanmedian(sub):.0f}"
+
+
+def gw_bengal(nb):
+    """GRACE groundwater for the Bengal basin unit (West Bengal and Bangladesh): ensemble monthly mean and spread."""
+    import pandas as pd
+    d = pd.read_csv(GW / "units_monthly.csv"); d = d[d.unit.str.startswith("Bengal")]
+    d["month"] = pd.to_datetime(d.month)
+    g = d.groupby("month").gwsa_cm.agg(["mean", "min", "max"]); r = g.rolling(12, center=True, min_periods=6).mean()
+    fig, ax = plt.subplots(figsize=(10, 4.6))
+    ax.fill_between(g.index, g["min"], g["max"], color="#9fb6c4", alpha=.5, lw=0, label="range of 8 satellite and model combinations")
+    ax.plot(g.index, g["mean"], color="#5f7fa6", lw=.8); ax.plot(r.index, r["mean"], color=INDIGO, lw=2.6, label="12-month average")
+    ax.axhline(0, color=STONE, lw=.8); ax.set_ylabel("groundwater, cm of water\n(vs 2004–09 average)", fontsize=13)
+    ax.spines[["top", "right"]].set_visible(False); ax.set_facecolor(PAPER); ax.legend(loc="lower left", frameon=False, fontsize=12)
+    fig.tight_layout(); fig.savefig(POST / "fig_gw_bengal.png", dpi=240); plt.close(fig)
+    t = pd.read_csv(GW / "units_trends.csv"); t = t[t.unit.str.startswith("Bengal")].set_index("period")
+    nb["bgw_whole"] = f"{t.loc['whole (step at gap)', 'trend_cm_yr']:.1f}"; nb["bgw_km3"] = f"{t.loc['whole (step at gap)', 'km3_yr']:.1f}"
+    nb["bgw_0209"], nb["bgw_1017"], nb["bgw_18"] = (f"{t.loc[p, 'trend_cm_yr']:.1f}" for p in ("2002-2009", "2010-2017", "2018-latest"))
+
+
 if __name__ == "__main__":
     nb = {}
-    for fn in (density, heat, wetlands, flood):       # rivers: turbidity cannot see the Buriganga's dark, chemical pollution
+    for fn in (density, heat, wetlands, flood, air_season, air_map, gw_bengal):       # rivers: turbidity cannot see the Buriganga's dark, chemical pollution
         try:
             fn(nb); print("done", fn.__name__, flush=True)
         except FileNotFoundError as e:

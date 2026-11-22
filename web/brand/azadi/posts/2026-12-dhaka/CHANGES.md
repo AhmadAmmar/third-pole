@@ -52,3 +52,55 @@ first recorded version
 -The wetlands held the monsoon rain; filling them for housing is why streets now stand under water after a storm.
 +The wetlands held the monsoon rain; with them filled, streets flood after storms.
 ```
+
+## 2026-11-22 06:38:01
+
+```diff
+--- before
++++ after
+@@ -98,0 +99,26 @@
++\slide{figure}{fig_air_map.png}
++\kicker{Air · from space}
++\title{Bangladesh's dirtiest air}
++\alt{Map of Bangladesh's nitrogen dioxide from November to February, 2019 to 2025: the darkest patch over Dhaka, others over Kolkata, Rajshahi and Chattogram, lighter over the rural delta and the hills of Sylhet and the south-east.}
++\source{Sentinel-5P tropospheric NO₂, monthly means on a 0.1° grid, November–February 2019–2025}
++
++Nitrogen dioxide, from burning fuel in engines, kilns and power plants, is densest over Dhaka from November to February, {{no2_dhaka_dry}} micromoles per square metre, about eight times the {{no2_bd_land}} of a typical place in the country. Smaller patches mark Chattogram's port and industry, Rajshahi and, across the border, Kolkata.
++
++\slide{figure}{fig_air_season.png}
++\kicker{Air · the dry season}
++\title{Winter air, monsoon air}
++\alt{Chart of Dhaka's air by month, 2019 to 2025: nitrogen dioxide high from November to March and lowest in July, and aerosol haze highest in January and lowest in July and August.}
++\source{Sentinel-5P NO₂ and MODIS MAIAC aerosol optical depth over Dhaka, monthly means 2019–2025}
++
++From November to February Dhaka's nitrogen dioxide averages {{no2_dry}} micromoles per square metre, {{no2_ratio}} times its June-to-September level, and haze peaks in {{aod_peak_month}}. In the dry months the brick kilns fire, traffic fumes are not washed out by rain, and cool nights trap smoke near the ground; the monsoon rain cleans the air.
++
++\slide{figure}{fig_gw_bengal.png}
++\kicker{Water · from space}
++\title{The delta's groundwater}
++\alt{Line chart of groundwater storage under the Bengal basin of West Bengal and Bangladesh from 2002 to 2025, swinging by tens of centimetres each year with the monsoon and, on average, falling slowly until about 2016 and recovering after 2020.}
++\source{GRACE/GRACE-FO ensemble (south-asia-groundwater), Bengal basin unit: West Bengal and Bangladesh}
++
++Satellites that weigh water show the delta's aquifers filling each monsoon and draining each dry season. Across the Bengal basin the trend since 2002 is {{bgw_whole}} centimetres of water a year, {{bgw_km3}} cubic kilometres; the loss slowed from {{bgw_0209}} to {{bgw_1017}} and ended after 2018.
++
++This regional average hides Dhaka: the city's wells are drawn far faster than the delta recharges them, a local fall the satellites' 300-kilometre view cannot resolve.
++
+@@ -104 +130 @@
+-Population is GHSL 2020 at 100 metres and the 2022 census; heat is Landsat 8 and 9 surface temperature; wetlands compare Landsat dry-season water in 1989–93 and 2021–25; flooding is Sentinel-1 radar; water bodies are ESA WorldCover. Groundwater, wetland, canal and kiln figures are from the Bangladesh Water Development Board and studies reported by the Daily Star, Dhaka Tribune and Dialogue Earth.
++Population is GHSL 2020 at 100 metres and the 2022 census; heat is Landsat 8 and 9 surface temperature; wetlands compare Landsat dry-season water in 1989–93 and 2021–25; flooding is Sentinel-1 radar; water bodies are ESA WorldCover; air is Sentinel-5P and MODIS; regional groundwater is GRACE. Groundwater, wetland, canal and kiln figures are from the Bangladesh Water Development Board and studies reported by the Daily Star, Dhaka Tribune and Dialogue Earth.
+```
+
+## 2026-11-22 06:38:43
+
+```diff
+--- before
++++ after
+@@ -109,2 +109,2 @@
+-\title{Winter air, monsoon air}
+-\alt{Chart of Dhaka's air by month, 2019 to 2025: nitrogen dioxide high from November to March and lowest in July, and aerosol haze highest in January and lowest in July and August.}
++\title{Dry-season air, monsoon air}
++\alt{Chart of Dhaka's air by month, 2019 to 2025: nitrogen dioxide above 150 micromoles per square metre from October to March and lowest in July, and aerosol haze highest in January and lowest in July and August.}
+@@ -118 +118 @@
+-\alt{Line chart of groundwater storage under the Bengal basin of West Bengal and Bangladesh from 2002 to 2025, swinging by tens of centimetres each year with the monsoon and, on average, falling slowly until about 2016 and recovering after 2020.}
++\alt{Line chart of groundwater storage under the Bengal basin of West Bengal and Bangladesh from 2002 to 2025, swinging by tens of centimetres each year with the monsoon and, on average, falling by under 1 centimetre a year until about 2016 and recovering after 2020.}
+```

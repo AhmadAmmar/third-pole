@@ -9,5 +9,17 @@
  "n_1991": "40",
  "n_2023": "76",
  "flood_km2": "59",
- "flood_events": "8"
+ "flood_events": "8",
+ "no2_dry": "234",
+ "no2_wet": "86",
+ "no2_ratio": "2.7",
+ "aod_dry": "0.60",
+ "aod_peak_month": "January",
+ "no2_dhaka_dry": "234",
+ "no2_bd_land": "29",
+ "bgw_whole": "-0.7",
+ "bgw_km3": "-1.5",
+ "bgw_0209": "-0.9",
+ "bgw_1017": "-0.4",
+ "bgw_18": "0.1"
 }
