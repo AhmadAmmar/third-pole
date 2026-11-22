@@ -1,0 +1,85 @@
+% azadi.asia post: South Asia's air mapped district by district (air series, post 2).
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-air-map --watch
+% Maps: south-asia-smog src/70_qgis_prep.py and 71_qgis_project.py (QGIS layouts, copied here).
+% Numbers: south-asia-smog outputs (exposure_district_year.csv 2022, no2_district_year.csv 2025, hotspots, OpenAQ sensors).
+% Lines starting with % are notes and are not printed.
+
+\caption{
+Nearly two billion people in South Asia breathe air that averages {{pm25_mean}} micrograms of fine particles per cubic metre, more than ten times the World Health Organization's annual guideline of 5. This post maps where that air is worst, district by district, what it costs in years of life and childhood asthma, which power plants and fires produce it, and where nobody is measuring it from the ground.
+}
+\keywords{South Asia, air pollution, PM2.5, nitrogen dioxide, sulphur dioxide, coal power, crop fires, dust, asthma, life expectancy, Sentinel-5P, OpenAQ, India, Pakistan, Bangladesh}
+\tags{AirPollution, SouthAsia, CleanAir, ClimateJustice, Maps}
+
+\slide{cover}{}
+\kicker{Air · South Asia, district by district}
+\title{One region, one air}
+\alt{Cover slide titled One region, one air, introducing district maps of South Asia's air pollution, its health cost and its sources.}
+
+The haze that covers Lahore and Delhi each November is one part of a larger pattern. From Afghanistan to Bangladesh, satellites and ground monitors show where the air is worst, and the same few sources recur: coal power, burning crops and waste, traffic, industry and desert dust.
+
+This post maps them district by district, with what they cost in health, and shows where the air is not measured at all.
+
+\slide{figure}{15_pm25_districts.png}
+\kicker{Air · fine particles}
+\title{Where the air is worst}
+\alt{Map of South Asia's districts shaded by population-weighted PM2.5 in 2022, darkest across the Indo-Gangetic Plain from Pakistan's Punjab to Bangladesh and in Afghanistan's Sistan basin, lightest in the south of India and Sri Lanka.}
+\source{Population-weighted PM2.5 by district, {{pm25_year}}; satellite-derived estimates; geoBoundaries; south-asia-smog analysis}
+
+Across the {{pop_bn}} billion people covered, the air averaged {{pm25_mean}} micrograms of PM2.5 per cubic metre in {{pm25_year}}, and {{share_above_35}} of them lived where the yearly average exceeded 35, seven times the World Health Organization's guideline. The darkest band follows the Indo-Gangetic Plain from Pakistan's Punjab through Delhi to Bangladesh.
+
+\slide{figure}{17_life_years.png}
+\kicker{Air · what it costs}
+\title{Years of life lost}
+\alt{Map of years of life expectancy lost to PM2.5 by district, using the Air Quality Life Index, with the highest losses, over 9 years, in Afghanistan's Sistan basin and the Indo-Gangetic Plain.}
+\source{Air Quality Life Index (University of Chicago): 0.098 years per µg/m³ above 5, applied to district PM2.5, {{pm25_year}}}
+
+A lifetime at these levels shortens life by 3 years in a typical district and by more than 9 across much of the plain. The worst district is Zaranj in Afghanistan's Sistan basin, where dust lifted from dried lake beds keeps PM2.5 near {{zaranj_pm25}} micrograms and costs about {{zaranj_years}} years.
+
+\slide{figure}{10_no2_hotspots.png}
+\kicker{Sources · nitrogen dioxide}
+\title{The hotspots are power plants}
+\alt{Map of South Asia's nitrogen dioxide from Sentinel-5P, 2019 to 2025, with 30 hotspots marked by source: 19 coal power plants, mostly in central and eastern India, 5 gas or oil plants, 2 cities and 4 unattributed.}
+\source{Sentinel-5P NO₂ mean 2019–2025; hotspots and attribution, south-asia-smog; WRI Global Power Plant Database}
+
+Of the {{n_no2_hot}} strongest nitrogen dioxide hotspots in the region, {{coal_no2}} sit within a few kilometres of a coal power plant, most in the coal belt of central and eastern India; the strongest is the 3,000-megawatt Rihand plant in Uttar Pradesh. Only 2 are cities: the gas from a large coal plant outweighs that of a city's traffic.
+
+\slide{figure}{09_so2_sources.png}
+\kicker{Sources · sulphur dioxide}
+\title{Sulphur from coal}
+\alt{Map of sulphur dioxide from Sentinel-5P, 2019 to 2025, with hotspots marked: 17 at coal power plants and 12 unattributed, likely industry and brick kilns, with thermal power plants of 300 megawatts or more as dots.}
+\source{Sentinel-5P SO₂ mean 2019–2025; hotspots south-asia-smog; WRI Global Power Plant Database (≥ 300 MW)}
+
+Sulphur dioxide comes almost only from burning coal and oil. {{coal_so2}} of the 30 strongest sulphur hotspots are at coal power plants, few of which run the scrubbers that India's 2015 emission rules required; {{unattr_so2}} more match no listed plant and are likely smelters, refineries and brick kilns.
+
+\slide{figure}{18_asthma_no2.png}
+\kicker{Health · childhood asthma}
+\title{Asthma from traffic and power}
+\alt{Map of the share of new childhood asthma cases attributable to nitrogen dioxide by district in 2025, highest in Dhaka at 37 percent and in the industrial districts of eastern India and the large cities.}
+\source{District NO₂ 2025 with the Achakulwisut et al. (2019) concentration–response function; south-asia-smog analysis}
+
+Nitrogen dioxide from traffic and power plants inflames children's airways. Across the region an estimated {{asthma_region}} of new childhood asthma cases are attributable to it, and in Dhaka {{asthma_dhaka}}, the highest share of any district.
+
+\slide{figure}{12_dust.png}
+\kicker{Sources · dust}
+\title{Dust from the dry west}
+\alt{Map of the UV absorbing aerosol index from Sentinel-5P, 2019 to 2025: red over the deserts of Iran, Afghanistan, Balochistan and the Thar, where dust absorbs ultraviolet light, blue over the humid east and the sea.}
+\source{Sentinel-5P UV absorbing aerosol index, mean 2019–2025}
+
+Red marks particles that absorb ultraviolet light, mostly desert dust: over Sistan, Balochistan and the Thar. Dust is natural, but drying lakes, overgrazing and diverted rivers expose more of it; the Hamoun lakes of Sistan, now often dry, are a source of Zaranj's air.
+
+\slide{figure}{19_monitors.png}
+\kicker{Measurement · the ground}
+\title{Where nobody measures}
+\alt{Map of OpenAQ PM2.5 sensors in South Asia: dense clusters in Indian and Pakistani cities, very few in Afghanistan, rural India, Myanmar and Sri Lanka.}
+\source{OpenAQ PM2.5 sensors used in this analysis, reference monitors and low-cost sensors}
+
+Of {{sensors}} PM2.5 sensors reporting to OpenAQ in the region, {{sensors_in}} are in India and {{sensors_pk}} in Pakistan, clustered in large cities; Afghanistan has {{sensors_af}}. Where there are no monitors, only satellites estimate the air, so the countryside and the poorest districts are the least measured.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: Sentinel-5P, MODIS, FIRMS, OpenAQ, the WRI power plant database, geoBoundaries, the Air Quality Life Index and the asthma concentration-response function, with the code on GitHub.}
+
+Nitrogen dioxide, sulphur dioxide and the aerosol index are monthly means from Sentinel-5P, 2019 to 2025, on a 0.1-degree grid. District PM2.5 is population-weighted for {{pm25_year}}; life expectancy follows the Air Quality Life Index, and asthma the concentration–response function of Achakulwisut and colleagues (2019). Power plants are from the World Resources Institute's Global Power Plant Database, and ground sensors from OpenAQ.
+
+Maps were made in QGIS from the south-asia-smog project; its code is open at github.com/AhmadAmmar.

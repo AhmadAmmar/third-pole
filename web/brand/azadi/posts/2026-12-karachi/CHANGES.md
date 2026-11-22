@@ -354,3 +354,21 @@ first recorded version
 -A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where fast construction scrambled its signal. Ours, built from image pairs 24 to 48 days apart at 80-metre resolution, measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
 +A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where construction scrambled its signal. Ours, from image pairs 24 to 48 days apart, measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
 ```
+
+## 2026-11-22 04:18:19
+
+```diff
+--- before
++++ after
+@@ -79,0 +80,10 @@
++
++\slide{figure}{fig_flood.png}
++\kicker{Floods · what radar sees}
++\title{The 2022 monsoon from space}
++\alt{Map of Karachi with open water detected by Sentinel-1 radar after the July and August 2022 monsoon rains: in the Malir riverbed, on salt pans near Hawkes Bay and on fields at the city's edge, with little detected in the built-up streets.}
++\source{Sentinel-1 RTC VV backscatter: event minimum 24 July–31 August 2022 against April–June 2022 median; Microsoft Planetary Computer}
++
++Radar sees through cloud, so it can map floods during the rain. After the 2022 monsoon it found {{flood_km2}} square kilometres of new open water around Karachi, in the Malir riverbed, on the salt pans by Hawkes Bay and on fields at the city's edge.
++
++It found almost none in the streets, where water stood for days. Buildings reflect radar back to the satellite and hide the water between them, so urban floods need other evidence: residents' reports, photographs and the buried streams on the next post's maps.
+```

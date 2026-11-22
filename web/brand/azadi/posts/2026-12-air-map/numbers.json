@@ -1,0 +1,5 @@
+{"pop_bn": "1.93", "pm25_mean": "53", "share_above_35": "79%", "pm25_year": "2022",
+ "coal_no2": "19", "n_no2_hot": "30", "coal_so2": "17", "unattr_so2": "12",
+ "asthma_region": "18%", "asthma_dhaka": "37%",
+ "zaranj_pm25": "135", "zaranj_years": "12.8",
+ "sensors": "1,904", "sensors_in": "1,024", "sensors_pk": "478", "sensors_af": "2", "sensors_ref": "1,015"}
