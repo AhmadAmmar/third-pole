@@ -766,6 +766,76 @@ def water_zoom(nb):
         save(fig, name)
 
 
+NE = (67.12, 67.52, 24.90, 25.17)            # Malir, Bahria Town, Bahria Sports City, DHA City, the M-9
+
+
+def schemes_layer():
+    s = gpd.read_file(CC / "karachi_vectors.gpkg", layer="schemes").to_crs(32642)
+    return s[s.name.isin(["Bahria Town Karachi", "Bahria Town Sports City Karachi", "DHA City"])]
+
+
+def bahria_today(nb):
+    """North-east zoomed, today: people per hectare (2026) and built-up land (WorldCover 2021) in the private schemes."""
+    fig, ax, win = base((10, 5.4), NE)
+    p = pop_now(); _, b = band("layers_people.tif", "pop2020_ghsl")
+    bu, _ = band("layers_landcover.tif", "built_wc")
+    ax.imshow(np.where(bu > .3, 1, np.nan), extent=(b.left, b.right, b.bottom, b.top), cmap=ListedColormap(["#cbbfa8"]), zorder=2, interpolation="nearest")
+    levels = [5, 50, 150, 300, 1000]
+    cm, norm = ListedColormap(["#e3c08a", "#cf9655", "#9a3b32", "#5a2116"]), BoundaryNorm(levels, 4)
+    ax.imshow(np.ma.masked_less(p, 5), extent=(b.left, b.right, b.bottom, b.top), cmap=cm, norm=norm, zorder=3, interpolation="nearest")
+    sc = schemes_layer(); sc.boundary.plot(ax=ax, color=INK, lw=1.6, linestyle=(0, (4, 2)), zorder=8)
+    for _, r in sc.iterrows():
+        c = r.geometry.representative_point(); ax.text(c.x, c.y, r["name"].replace(" Karachi", ""), fontsize=13, weight="bold", ha="center", path_effects=HALO, zorder=11)
+    finish(ax, win, towns=False); name_places(ax, ["Gadap Town"], 11)
+    ax.scatter([], [], marker="s", s=130, color="#cbbfa8", label="built up (WorldCover 2021)")
+    colorbar_below(fig, ax, cm, norm, levels, "people per hectare, 2026 (census 2023, GHSL pattern)")
+    ax.legend(loc="upper left", frameon=True, facecolor=PAPER, edgecolor="none", fontsize=12).set_zorder(14)
+    save(fig, "fig_bahria_today.png")
+    rs = pd.read_csv(CC / "reuse_schemes.csv").set_index("name")
+    for n, k in (("Bahria Town Karachi", "bt"), ("DHA City", "dhac"), ("Bahria Town Sports City Karachi", "btsc")):
+        q = rs.loc[n]
+        nb[f"{k}_km2"] = f"{q.area_km2:.0f}"; nb[f"{k}_built_km2"] = f"{q.built_worldcover_km2:.1f}"
+        nb[f"{k}_pop"] = f"{round(q.pop_worldpop, -3):,.0f}"
+        nb[f"{k}_cap15k"] = f"{q.area_km2 * 15000 / 1e6:.1f}"            # million residents if planned compact
+        nb[f"{k}_dens"] = f"{q.pop_worldpop / q.area_km2:,.0f}"
+
+
+def bahria_vision(nb):
+    """The same window, proposed: compact districts at the best sites, rail with 800 m station catchments, the Malir
+    river corridor and farmland kept open, the schemes completed at compact density instead of plots."""
+    fig, ax, win = base((10, 5.4), NE)
+    _, b = band("layers_people.tif", "pop2020_ghsl")
+    crop, _ = band("layers_landcover.tif", "crop")
+    ax.imshow(np.where(crop > .3, 1, np.nan), extent=(b.left, b.right, b.bottom, b.top), cmap=ListedColormap(["#9bb87a"]), zorder=2, interpolation="nearest")
+    with rasterio.open(CC / "layers_flood.tif") as r:
+        fl = np.fmax(np.nan_to_num(r.read(list(r.descriptions).index("river100_rcp8p5_2080") + 1)), np.nan_to_num(r.read(list(r.descriptions).index("glofas100") + 1)))
+    ax.imshow(np.where(fl > .3, 1, np.nan), extent=(b.left, b.right, b.bottom, b.top), cmap=ListedColormap(["#a9c4d4"]), zorder=3, interpolation="nearest")
+    sc = schemes_layer(); sc.plot(ax=ax, color="#d39b3a", alpha=.35, lw=0, zorder=4); sc.boundary.plot(ax=ax, color=INK, lw=1.2, zorder=8)
+    rs = pd.read_csv(CC / "relocation_sites.csv")
+    for _, q in rs.iterrows():
+        x, y = utm(q.lon, q.lat); h = (q.area_km2 ** .5) * 500
+        ax.add_patch(plt.Rectangle((x - h, y - h), 2 * h, 2 * h, color=MADDER, alpha=.8, zorder=6))
+    lines = gpd.read_file(CC / "karachi_transit.gpkg", layer="lines").to_crs(32642)
+    stops = gpd.read_file(CC / "karachi_transit.gpkg", layer="stops").to_crs(32642)
+    rail = lines[lines["mode"] == "rail"]
+    stops[stops["mode"] == "rail"].buffer(800).plot(ax=ax, color=INDIGO, alpha=.12, lw=0, zorder=5)
+    rail.plot(ax=ax, color=INK, lw=4.2, zorder=9); rail.plot(ax=ax, color=PAPER, lw=1.6, linestyle=(0, (3, 3)), zorder=10)
+    stops[stops["mode"] == "rail"].plot(ax=ax, color=PAPER, edgecolor=INK, markersize=26, zorder=11)
+    finish(ax, win, towns=False); name_places(ax, ["Gadap Town"], 11)
+    for c, t in ((MADDER, "compact district, 15,000 residents per km²"), ("#d39b3a", "private scheme: complete at compact density"),
+                 ("#9bb87a", "farmland kept"), ("#a9c4d4", "river floodplain kept open (100-year flood)"),
+                 (INDIGO, "within 800 m of a rail station")):
+        ax.scatter([], [], marker="s", s=130, color=c, alpha=.8 if c == INDIGO else 1, label=t)
+    ax.plot([], [], color=INK, lw=4, label="proposed Bahria rail line")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=10.5, ncol=2)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.2); fig.savefig(POST / "fig_bahria_vision.png", dpi=220); plt.close(fig)
+    l = pd.read_csv(CC / "transit_lines.csv").drop_duplicates("line").set_index("line")   # one row per line
+    br = next(n for n in l.index if n.startswith("Bahria rail"))
+    nb["bahria_rail_km"], nb["bahria_rail_stops"] = f"{l.loc[br, 'km']:.0f}", str(int(l.loc[br, "stops"]))
+    nb["bahria_rail_pphpd"] = f"{l.loc[br, 'pphpd_2050']:,.0f}"
+    nb["n_sites"] = str(len(rs)); nb["site_residents"] = f"{rs.residents_at_15k.iloc[0]:,.0f}"
+
+
 def limits(nb):
     """Land, water and carbon arithmetic for growth and retreat, compact against suburban, from commons-city outputs.
 
@@ -808,12 +878,12 @@ def limits(nb):
 
 if __name__ == "__main__":
     nb = {}
-    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, history, choked, south_coast, water_zoom, limits):
+    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, history, choked, south_coast, water_zoom, bahria_today, bahria_vision, limits):
         f(nb); print("done", f.__name__)
     (POST / "numbers.json").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     print(json.dumps(nb, indent=1))
     import shutil                                   # sister posts share figures and numbers with this one
-    for folder, figs in (("2026-12-karachi-commons", ["fig_futures.png", "fig_hospitals.png", "fig_south_coast.png"]),
+    for folder, figs in (("2026-12-karachi-commons", ["fig_futures.png", "fig_hospitals.png", "fig_south_coast.png", "fig_bahria_today.png", "fig_bahria_vision.png"]),
                          ("2026-12-karachi-rivers", ["fig_rivers.png", "fig_history.png", "fig_choked.png"])):
         V = POST.parent / folder; V.mkdir(exist_ok=True)
         for f in figs + ["numbers.json"]:

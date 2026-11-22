@@ -12,20 +12,26 @@ Slide 5: Text slide proposing that Karachi's mangroves and creeks be held in com
 
 Slide 6: Large number 79 square kilometres on dark blue: the area of Bahria Town Karachi, of which 4.8 square kilometres was built over in 2021, while families displaced from the coast and the nullahs wait for homes.
 
-Slide 7: Text slide proposing community land trusts and public housing on land above the 2100 flood levels, near rail, built with the communities who move, and keeping households together.
+Slide 7: Zoomed map of Karachi's north-east showing people per hectare in 2026 and built-up land: dense settlements in Gadap Town and along the Super Highway, while the dashed outlines of Bahria Town, Bahria Town Sports City and DHA City are mostly empty, with scattered built areas.
 
-Slide 8: Text slide proposing water as a public right with tanker markets replaced by piped supply, shade trees and parks along the rivers, and free, frequent public transport.
+Slide 8: The same zoomed map, proposed: a rail line from Malir Cantonment north through Bahria Town with stations 1.5 kilometres apart and grey 800-metre circles around them, red squares for compact districts of 15,000 residents per square kilometre beside the stations, the private schemes shaded for completion at compact density, farmland in green and the Malir floodplain in blue kept open.
 
-Slide 9: Large number 8 square kilometres on dark blue: the land needed to rehouse 123,000 people from retreat blocks in compact mid-rise districts, against 26 to 48 square kilometres built like Bahria Town.
+Slide 9: Text slide listing the parameters of the proposal: density of 15,000 residents per square kilometre gross, stations every 1.5 kilometres with 800-metre walking catchments, trains every 5 minutes, and exclusions for floodplains, farmland, mangroves, steep slopes and existing settlements.
 
-Slide 10: Text slide: if Karachi grows by 9.8 to 23.6 million people by 2050, compact districts would need 650 to 1,570 square kilometres, while suburbs like Bahria Town would need 2,000 to 9,100, four to eighteen times the city's built-up area today.
+Slide 10: Text slide proposing community land trusts and public housing on land above the 2100 flood levels, near rail, built with the communities who move, and keeping households together.
 
-Slide 11: Text slide: Karachi's 650 million gallons a day equal 129 litres per person per day before losses, enough for everyone; by 2050 it would fall to 90 litres without K-IV, or 181 with it.
+Slide 11: Text slide proposing water as a public right with tanker markets replaced by piped supply, shade trees and parks along the rivers, and free, frequent public transport.
 
-Slide 12: Map of Karachi's hospitals from OpenStreetMap, the people living more than 3 kilometres from one, mostly in Gadap, Bin Qasim and Keamari at the city's edges, and 12 proposed sites numbered by the number of people each would bring within reach.
+Slide 12: Large number 8 square kilometres on dark blue: the land needed to rehouse 123,000 people from retreat blocks in compact mid-rise districts, against 26 to 48 square kilometres built like Bahria Town.
 
-Slide 13: Text slide explaining the site criteria: slope, flood depth, height above sea, heat, distance to rail, to empty schemes and to the existing city, weighted by pairwise comparison and tested by repeating the analysis 300 times with changed weights.
+Slide 13: Text slide: if Karachi grows by 9.8 to 23.6 million people by 2050, compact districts would need 650 to 1,570 square kilometres, while suburbs like Bahria Town would need 2,000 to 9,100, four to eighteen times the city's built-up area today.
 
-Slide 14: Text slide stating what the analysis shows quantitatively, land, water, carbon of construction, mangrove and tree planting, and what it cannot yet prove, such as staying within ecological limits, which needs a carbon budget and local limits for water and land.
+Slide 14: Text slide: Karachi's 650 million gallons a day equal 129 litres per person per day before losses, enough for everyone; by 2050 it would fall to 90 litres without K-IV, or 181 with it.
 
-Slide 15: Text slide listing sources: the commons-city triage of Karachi, ESA WorldCover, OpenStreetMap, the Sindh Forest Department, and court and news reports on Bahria Town and the nullah removals.
+Slide 15: Map of Karachi's hospitals from OpenStreetMap, the people living more than 3 kilometres from one, mostly in Gadap, Bin Qasim and Keamari at the city's edges, and 12 proposed sites numbered by the number of people each would bring within reach.
+
+Slide 16: Text slide explaining the site criteria: slope, flood depth, height above sea, heat, distance to rail, to empty schemes and to the existing city, weighted by pairwise comparison and tested by repeating the analysis 300 times with changed weights.
+
+Slide 17: Text slide stating what the analysis shows quantitatively, land, water, carbon of construction, mangrove and tree planting, and what it cannot yet prove, such as staying within ecological limits, which needs a carbon budget and local limits for water and land.
+
+Slide 18: Text slide listing sources: the commons-city triage of Karachi, ESA WorldCover, OpenStreetMap, the Sindh Forest Department, and court and news reports on Bahria Town and the nullah removals.

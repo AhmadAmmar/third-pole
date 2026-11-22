@@ -168,3 +168,116 @@ first recorded version
 -Orange is sea or creek in 1991 that was land by 2023, {{new_land_ha}} hectares in this view; green is mangrove; red is ground sinking up to 15 millimetres a year. DHA Phase 8 is built largely on land reclaimed from the sea and sinks about {{site_dha_phase_8}} millimetres a year.
 +Orange is sea or creek in 1991 that was land by 2023, {{new_land_ha}} hectares in this view; green is mangrove; red is ground sinking up to 15 millimetres a year. DHA Phase 8 is built largely on land reclaimed from the sea and sinks about {{sinks_dha_phase_8}} millimetres a year.
 ```
+
+## 2026-11-22 04:52:30
+
+```diff
+--- before
++++ after
+@@ -70,0 +71,29 @@
++
++\slide{figure}{fig_bahria_today.png}
++\kicker{Land · the schemes today}
++\title{Plots without people}
++\alt{Zoomed map of Karachi's north-east showing people per hectare in 2026 and built-up land: dense settlements in Gadap Town and along the Super Highway, while the dashed outlines of Bahria Town, Bahria Town Sports City and DHA City are mostly empty, with scattered built areas.}
++\source{2026 population (census 2023, GHSL pattern); ESA WorldCover 2021 built-up; scheme boundaries OpenStreetMap; WorldPop 2020 residents}
++
++Bahria Town covers {{bt_km2}} square kilometres; {{bt_built_km2}} were built over in 2021, with about {{bt_pop}} residents, {{bt_dens}} per square kilometre. DHA City covers {{dhac_km2}}, with {{dhac_built_km2}} built and about {{dhac_pop}} residents; Bahria Sports City, {{btsc_km2}}, with about {{btsc_pop}}.
++
++A few kilometres west, Gadap Town's settlements along the Super Highway are denser than 300 people per hectare: the city's workers are crowded beside land held empty for its price.
++
++\slide{figure}{fig_bahria_vision.png}
++\kicker{Land · the same land, proposed}
++\title{Compact towns on a railway}
++\alt{The same zoomed map, proposed: a rail line from Malir Cantonment north through Bahria Town with stations 1.5 kilometres apart and grey 800-metre circles around them, red squares for compact districts of 15,000 residents per square kilometre beside the stations, the private schemes shaded for completion at compact density, farmland in green and the Malir floodplain in blue kept open.}
++\source{commons-city relocation sites and transit plan; ESA WorldCover 2021 cropland; Aqueduct and GloFAS 100-year flood; azadi.asia}
++
++Built as compact towns at 15,000 residents per square kilometre, with streets, schools, clinics, parks and workplaces inside them, Bahria Town's land could house about {{bt_cap15k}} million people, DHA City's {{dhac_cap15k}} million and Sports City's {{btsc_cap15k}} million. The red squares are the {{n_sites}} best sites for new districts, each for about {{site_residents}} people.
++
++A {{bahria_rail_km}}-kilometre railway from the main line at Malir Cantonment, with {{bahria_rail_stops}} stations, would put them within a ten-minute walk of a train. DHA City has no line yet; it would need one before it is built up.
++
++\slide{text}{}
++\kicker{Method · the parameters}
++\title{How the proposal is set}
++\alt{Text slide listing the parameters of the proposal: density of 15,000 residents per square kilometre gross, stations every 1.5 kilometres with 800-metre walking catchments, trains every 5 minutes, and exclusions for floodplains, farmland, mangroves, steep slopes and existing settlements.}
++
++Density is 15,000 residents per square kilometre gross, a third of today's built-up Karachi, which leaves room for parks, schools and work. Every home is within 800 metres, a ten-minute walk, of a station; rail stations are 1.5 kilometres apart, trains run every 5 minutes, and lines are drawn where they reach the most residents and jobs per kilometre of track.
++
++Nothing is built on the 100-year floodplain, on farmland, mangroves or slopes over 20 per cent, or where people already live. Each value is a parameter in the open code, so anyone can change it and see the result.
+```
+
+## 2026-11-22 04:55:10
+
+```diff
+--- before
++++ after
+@@ -80 +80 @@
+-A few kilometres west, Gadap Town's settlements along the Super Highway are denser than 300 people per hectare: the city's workers are crowded beside land held empty for its price.
++West of the schemes, Gadap Town's settlements along the Super Highway are denser than 300 people per hectare: the city's workers are crowded beside land held empty for its price.
+@@ -97 +97 @@
+-Density is 15,000 residents per square kilometre gross, a third of today's built-up Karachi, which leaves room for parks, schools and work. Every home is within 800 metres, a ten-minute walk, of a station; rail stations are 1.5 kilometres apart, trains run every 5 minutes, and lines are drawn where they reach the most residents and jobs per kilometre of track.
++Density is 15,000 residents per square kilometre gross, a third of today's built-up Karachi, which leaves room for parks, schools and work. Every home is within 800 metres, a ten-minute walk, of a station; rail stations are 1.5 kilometres apart, trains run every 5 minutes, and lines are drawn where they reach the largest number of residents and jobs per kilometre of track.
+```
+
+## 2026-11-22 04:55:37
+
+```diff
+--- before
++++ after
+@@ -88 +88 @@
+-Built as compact towns at 15,000 residents per square kilometre, with streets, schools, clinics, parks and workplaces inside them, Bahria Town's land could house about {{bt_cap15k}} million people, DHA City's {{dhac_cap15k}} million and Sports City's {{btsc_cap15k}} million. The red squares are the {{n_sites}} best sites for new districts, each for about {{site_residents}} people.
++Built as compact towns at 15,000 residents per square kilometre, with schools, clinics, parks and work inside them, Bahria Town's land could house about {{bt_cap15k}} million people, DHA City's {{dhac_cap15k}} million and Sports City's {{btsc_cap15k}} million. The red squares are the {{n_sites}} best sites for new districts, each for about {{site_residents}} people.
+```
+
+## 2026-11-22 04:56:10
+
+```diff
+--- before
++++ after
+@@ -90 +90 @@
+-A {{bahria_rail_km}}-kilometre railway from the main line at Malir Cantonment, with {{bahria_rail_stops}} stations, would put them within a ten-minute walk of a train. DHA City has no line yet; it would need one before it is built up.
++A {{bahria_rail_km}}-kilometre railway from the main line at Malir Cantonment, with {{bahria_rail_stops}} stations, would put them within a ten-minute walk of a train. DHA City would need its own line first.
+```
+
+## 2026-11-22 04:57:11
+
+```diff
+--- before
++++ after
+@@ -86 +86 @@
+-\source{commons-city relocation sites and transit plan; ESA WorldCover 2021 cropland; Aqueduct and GloFAS 100-year flood; azadi.asia}
++\source{commons-city sites and transit plan; WorldCover 2021 cropland; 100-year flood (Aqueduct, GloFAS)}
+```
+
+## 2026-11-22 04:57:53
+
+```diff
+--- before
++++ after
+@@ -88 +88 @@
+-Built as compact towns at 15,000 residents per square kilometre, with schools, clinics, parks and work inside them, Bahria Town's land could house about {{bt_cap15k}} million people, DHA City's {{dhac_cap15k}} million and Sports City's {{btsc_cap15k}} million. The red squares are the {{n_sites}} best sites for new districts, each for about {{site_residents}} people.
++Built as compact towns at 15,000 residents per square kilometre, with schools, clinics, parks and work inside them, Bahria Town's land could house about {{bt_cap15k}} million people, DHA City's {{dhac_cap15k}} million and Sports City's {{btsc_cap15k}} million. Red squares: the {{n_sites}} best sites, about {{site_residents}} people each.
+```
+
+## 2026-11-22 04:58:55
+
+```diff
+--- before
++++ after
+@@ -84 +84 @@
+-\title{Compact towns on a railway}
++\title{Towns on a railway}
+```
+
+## 2026-11-22 04:59:35
+
+```diff
+--- before
++++ after
+@@ -90 +90 @@
+-A {{bahria_rail_km}}-kilometre railway from the main line at Malir Cantonment, with {{bahria_rail_stops}} stations, would put them within a ten-minute walk of a train. DHA City would need its own line first.
++A {{bahria_rail_km}}-kilometre railway from Malir Cantonment, with {{bahria_rail_stops}} stations, puts them a ten-minute walk from a train. DHA City would need its own line first.
+@@ -152 +152 @@
+-Of {{n_hospitals}} hospitals mapped in OpenStreetMap cluster in the dense core, and {{hosp_gap_m}} million people, red, live more than 3 kilometres away, mostly in Gadap, Bin Qasim and Keamari. The {{hosp_sites}} numbered sites would bring {{hosp_sites_cover_k}} of them within reach; each was chosen, in turn, to reach the largest number of people still left out, on ground that is not set to flood.
++The {{n_hospitals}} hospitals mapped in OpenStreetMap cluster in the dense core, and {{hosp_gap_m}} million people, red, live more than 3 kilometres away, mostly in Gadap, Bin Qasim and Keamari. The {{hosp_sites}} numbered sites would bring {{hosp_sites_cover_k}} of them within reach; each was chosen, in turn, to reach the largest number of people still left out, on ground that is not set to flood.
+```
