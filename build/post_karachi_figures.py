@@ -898,6 +898,46 @@ def groundwater_region(nb):
     nb["gw_sindh"], nb["gw_sindh_lo"], nb["gw_sindh_hi"] = f"{s.trend_cm_yr:.1f}", f"{s.lo95:.1f}", f"{s.hi95:.1f}"
 
 
+def network(nb):
+    """The 2050 draft network (commons-city 10-11_transit): every line by mode, solid for phase 1 (to 2035), dashed for
+    phases 2-3 (2035-2050), stations as dots; population density behind. Line and station names: 23_network_names.py."""
+    fig, ax, win = base((10, 6.6), (66.85, 67.45, 24.78, 25.12))
+    p = pop_now(); _, b = band("layers_people.tif", "pop2020_ghsl")
+    ax.imshow(np.ma.masked_less(p, 150), extent=(b.left, b.right, b.bottom, b.top), cmap=ListedColormap(["#e7d6b4"]), zorder=2, interpolation="nearest")
+    L = gpd.read_file(CC / "karachi_transit.gpkg", layer="lines").to_crs(32642)
+    S = gpd.read_file(CC / "karachi_transit.gpkg", layer="stops").to_crs(32642)
+    col = {"rail": INK, "metro": MADDER, "brt": "#2e7d32", "tram": "#e07b00"}
+    for (mode, ph), g in L.groupby(["mode", "phase"]):
+        g.plot(ax=ax, color=col.get(mode, STONE), lw=3.2 if mode in ("rail", "metro") else 2.4,
+               linestyle="-" if ph <= 1 else (0, (4, 1.6)), zorder=7 if mode == "rail" else 6, alpha=.95)
+    S.plot(ax=ax, color=PAPER, edgecolor=INK, markersize=7, lw=.6, zorder=9)
+    finish(ax, win, towns=False, roads=False); places(ax)
+    for m, t in (("rail", "rail (main line, Circular Railway, Bahria, Gadap, Hub)"), ("metro", "metro"), ("brt", "bus rapid transit"), ("tram", "tram")):
+        ax.plot([], [], color=col[m], lw=3, label=t)
+    ax.plot([], [], color=STONE, lw=2.5, ls=(0, (4, 1.6)), label="dashed: built 2035–2050")
+    ax.scatter([], [], s=30, color=PAPER, edgecolor=INK, label="station")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=11, ncol=3)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.13); fig.savefig(POST / "fig_network.png", dpi=220); plt.close(fig)
+    ln = pd.read_csv(CC / "transit_lines.csv").drop_duplicates("line")
+    new = ln[ln.status.astype(str).str.startswith("proposed")]
+    for m in ("rail", "metro", "brt", "tram"):
+        q = new[new["mode"] == m]
+        nb[f"net_{m}_lines"], nb[f"net_{m}_km"], nb[f"net_{m}_st"] = str(len(q)), f"{q.km.sum():.0f}", f"{int(q.stops.sum())}"
+    nb["net_all_km"] = f"{ln.km.sum():.0f}"; nb["net_all_st"] = f"{int(ln.stops.sum()):,}"
+    cov = pd.read_csv(CC / "transit_coverage.csv")
+    ph = pd.read_csv(CC / "transit_phasing.csv", index_col=0)
+    nb["net_steel_kt"] = f"{(ph.steel_t_low.sum() / 1000):.0f} to {(ph.steel_t_high.sum() / 1000):.0f}"
+    nb["net_co2_mt"] = f"{ph.ktco2e_low.sum() / 1000:.1f} to {ph.ktco2e_high.sum() / 1000:.1f}"
+    nb["net_jobs_py"] = f"{ph.person_years_low.sum() / 1000:.0f},000 to {ph.person_years_high.sum() / 1000:.0f},000"
+    # buildings per 100,000 new residents: 20-35 m2 floor per person; 600 m2 footprint; 8 or 16 storeys
+    lo, hi = 1e5 * 20, 1e5 * 35
+    nb["bld_floor_m"] = f"{lo / 1e6:.1f} to {hi / 1e6:.1f}"
+    nb["bld_8"] = f"{lo / (600 * 8):,.0f} to {hi / (600 * 8):,.0f}"; nb["bld_16"] = f"{lo / (600 * 16):,.0f} to {hi / (600 * 16):,.0f}"
+    it = pd.read_csv(CC / "rescue_plan_items.csv").set_index("item").loc["new_floor"]
+    nb["retreat_floor_m"] = f"{it.qty_low / 1e6:.1f} to {it.qty_high / 1e6:.1f}"
+    nb["retreat_bld_8"] = f"{it.qty_low / 4800:,.0f} to {it.qty_high / 4800:,.0f}"
+
+
 def limits(nb):
     """Land, water and carbon arithmetic for growth and retreat, compact against suburban, from commons-city outputs.
 
@@ -940,7 +980,7 @@ def limits(nb):
 
 if __name__ == "__main__":
     nb = {}
-    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, history, choked, south_coast, water_zoom, bahria_today, bahria_vision, flood_history, groundwater_region, limits):
+    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, history, choked, south_coast, water_zoom, bahria_today, bahria_vision, flood_history, groundwater_region, network, limits):
         f(nb); print("done", f.__name__)
     (POST / "numbers.json").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     print(json.dumps(nb, indent=1))

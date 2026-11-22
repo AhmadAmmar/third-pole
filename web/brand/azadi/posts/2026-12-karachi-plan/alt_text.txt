@@ -1,0 +1,13 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Rails, stations and homes, introducing the Karachi plan in numbers: transit lines, stations, buildings and materials.
+
+Slide 2: Large number 157 kilometres on dark blue: phase 1 of the plan, five lines with 127 stations by 2035, the Circular Railway, the main line, the Red and Yellow bus lines and a rail line to Bahria Town.
+
+Slide 3: Map of Karachi's draft 2050 transit network: black rail lines including the Circular Railway loop, the main line and new lines to Bahria Town, Gadap and Hub; red metro lines and green bus lines forming a dense grid across central Karachi from Orangi and North Karachi to Saddar and Korangi, solid for phase 1 and dashed for 2035 to 2050; white dots for stations.
+
+Slide 4: Text slide on the number of buildings: each 100,000 new residents need 2 to 3.5 million square metres of floor, about 420 to 730 eight-storey buildings or 210 to 365 sixteen-storey towers, and the reasons to prefer mid-rise.
+
+Slide 5: Text slide giving the network's construction quantities: 690,000 to 1.19 million tonnes of steel, 2.5 to 6.5 million tonnes of carbon dioxide, and 59,000 to 132,000 person-years of work.
+
+Slide 6: Text slide listing sources: commons-city transit demand, design and phasing models, OpenStreetMap streets and rail, GHSL population and jobs, and unit rates for steel, concrete and labour.
