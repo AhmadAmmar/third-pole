@@ -25,5 +25,10 @@
  "glof_ice": "1,067",
  "glof_moraine": "214",
  "pf_cont_mkm2": "1.26",
- "pf_all_mkm2": "2.03"
+ "pf_all_mkm2": "2.03",
+ "kk_glacier": "-1.9",
+ "kk_glacier_others": "-2.8 to -0.9",
+ "kk_rank": "2",
+ "kk_warm": "0.65",
+ "kk_snowfall": "5.4"
 }

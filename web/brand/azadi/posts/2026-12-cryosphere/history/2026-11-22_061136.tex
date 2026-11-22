@@ -1,0 +1,89 @@
+% azadi.asia post: the Third Pole's snow, glacial lakes, outburst floods and permafrost.
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-cryosphere --watch
+% Figures and numbers: python build/post_cryo_figures.py
+% Snow results from uib-snow-cover, cleared for public use by the author on 2026-11-22.
+% Lines starting with % are notes and are not printed.
+% allow: high
+
+\caption{
+The Third Pole, the mountains and plateau from the Hindu Kush to Tibet, holds more ice than anywhere outside the polar regions, and it is changing. Lakes are forming where glaciers melt, outburst floods from them are recorded more each decade, the frozen ground of the plateau is warming, and a smaller share of precipitation falls as snow. This post maps each, and says plainly where the evidence is strong and where it is not.
+}
+\keywords{Third Pole, Himalaya, Karakoram, Hindu Kush, Tibet, snow, glaciers, glacial lakes, GLOF, outburst floods, permafrost, climate change, Gilgit-Baltistan, Nepal, mountain hazards}
+\tags{ThirdPole, Glaciers, Himalaya, ClimateChange, Mountains}
+
+\slide{cover}{}
+\kicker{Ice · the Third Pole}
+\title{Where the ice is changing}
+\alt{Cover slide titled Where the ice is changing, introducing maps of snow, glacial lakes, outburst floods and permafrost across the Third Pole.}
+
+The mountains from the Hindu Kush and Karakoram to the Himalaya and the Tibetan Plateau feed the Indus, Ganges, Brahmaputra and other rivers on which almost two billion people depend. Their snow, glaciers and frozen ground store the water that reaches the plains in the dry months.
+
+Satellites now record how each is changing. Lakes and permafrost show clear signals; snow cover does not yet stand out from its swings between years.
+
+\slide{figure}{fig_snow_map.png}
+\kicker{Snow · 2001 to 2025}
+\title{Snow cover: no clear trend yet}
+\alt{Map of the six mountain ranges of the Third Pole coloured by the change in days of snow cover per decade from 2001 to 2025: the Karakoram gaining 3.9 days, the Tian Shan losing 4.0, the Himalaya 2.6, the Pamirs 2.5, the Hindu Kush 1.9 and the Tibetan Plateau 1.7.}
+\source{MODIS snow cover 2001–2025, Sen's slope and Mann–Kendall test, false-discovery-rate corrected (uib-snow-cover)}
+
+Numbers are days of snow cover a decade. Five ranges lose snow, from {{snow_tp}} days on the Tibetan Plateau to {{snow_ts}} in the Tian Shan; the Karakoram gains {{snow_k}}. None stands out from the swings between years: with no real change, trends this size would still appear in at least {{snow_pmin}} of such records.
+
+\slide{figure}{fig_snow_bars.png}
+\kicker{Snow · warmer, less of it falling}
+\title{The snow holds, the warmth grows}
+\alt{Bar chart of the snow cover trend per range with 95 percent ranges, all crossing zero: the Karakoram positive, the other five negative.}
+\source{uib-snow-cover: MODIS snow, ERA5-Land temperature and snowfall share, 2001–2025}
+
+Each bar's black line is its 95% range; all cross zero. Meanwhile the warm season warms by {{warm_lo}} to {{warm_hi}} °C a decade across the ranges, and outside the Tibetan Plateau the share of precipitation falling as snow drops by {{snowfall_lo}} to {{snowfall_hi}} per cent a decade. Snow cover has held from 2001 to 2025 while its foundations, cold and snowfall, weaken.
+
+\slide{figure}{fig_karakoram.png}
+\kicker{Ice · the Karakoram anomaly}
+\title{Is the Karakoram different?}
+\alt{Three bar charts comparing the six ranges: glacier loss per 50-kilometre cell, largest in the Himalaya and second in the Karakoram; snow-cover days, rising only in the Karakoram; and warm-season warming, among the fastest in the Karakoram and Pamirs. The Karakoram's bars are highlighted in gold.}
+\source{Hugonnet et al. (2021) glacier change 2000–2019 per 0.5° cell; uib-snow-cover snow and ERA5-Land, 2001–2025}
+
+Since the 2000s scientists have described a Karakoram anomaly: glaciers there thinning little or even growing while those of the Himalaya shrink. Our snow data point that way, the only range gaining snow days, but not beyond chance. Spread over each 50-kilometre cell, Karakoram ice loss, {{kk_glacier}} centimetres a year, ranks second, because the range holds so much ice, not because each glacier thins fast.
+
+Its summers warm {{kk_warm}} °C a decade, among the fastest, and its share of snowfall falls {{kk_snowfall}} per cent: the cool, snowy conditions said to sustain the anomaly are weakening.
+
+\slide{figure}{fig_lakes.png}
+\kicker{Ice · new lakes}
+\title{Lakes where ice used to be}
+\alt{Map of glacial lakes across High Mountain Asia: blue dots for 10,342 lakes already present in 2008 and orange dots for 5,006 new lakes by 2017, concentrated along the Himalaya, south-east Tibet, the Karakoram, Hindu Kush and Tian Shan.}
+\source{Hi-MAG annual glacial lake inventory, 30 m Landsat, 2008–2017 (Chen et al. 2021)}
+
+Glacial lakes form behind moraines and ice as glaciers retreat. Their number rose from {{lakes_2008}} in 2008 to {{lakes_2017}} in 2017, {{lakes_pct}} more, and their area from {{lake_area_2008}} to {{lake_area_2017}} square kilometres. Orange marks {{lakes_new}} lakes in 2017 that overlap none mapped in 2008; others drained or merged, so lakes appear and vanish each year.
+
+\slide{figure}{fig_glofs.png}
+\kicker{Hazard · outburst floods}
+\title{When a lake bursts}
+\alt{Map of recorded glacial lake outburst floods in High Mountain Asia coloured by period: grey before 1990, orange 1990 to 2009 and dark red 2010 to 2025, clustered in the Karakoram around Gilgit, in inner Tibet, the Tian Shan near Bishkek and the Himalaya.}
+\source{Glacial Lake Outburst Flood Database v4.2 (Zenodo), events within 60–105° E, 25–45° N}
+
+The database records {{glof_n}} outburst floods in the region since 1833, {{glof_2010}} of them since 2010, against {{glof_pre1990}} before 1990; better satellite detection explains part of that rise. The Karakoram records {{glof_k}}, inner Tibet {{glof_it}} and the western Tian Shan {{glof_wts}}; {{glof_pk}} were in Pakistan. {{glof_ice}} burst from lakes dammed by ice, which form and fail again as glaciers surge.
+
+\slide{figure}{fig_permafrost.png}
+\kicker{Ground · permafrost}
+\title{The frozen plateau}
+\alt{Map of permafrost zones across the Third Pole: continuous permafrost in dark blue across the central Tibetan Plateau, the upper Tian Shan and the Pamirs, with discontinuous, sporadic and isolated permafrost in lighter blues around its edges and along the Himalaya and Karakoram.}
+\source{Obu et al. (2019), Northern Hemisphere permafrost zonation 2000–2016, 1 km}
+
+Ground frozen for at least two years in a row underlies {{pf_all_mkm2}} million square kilometres of this region, {{pf_cont_mkm2}} million of it continuous, mostly on the Tibetan Plateau. As it thaws, slopes lose the ice that binds them, roads and railways on the plateau buckle, and rock and debris fall more readily into valleys and lakes, which can set off outburst floods.
+
+\slide{text}{}
+\kicker{Hazard · what would help}
+\title{Watching the lakes, warning the valleys}
+\alt{Text slide on reducing outburst flood risk: monitoring the largest and fastest-growing lakes by satellite, early-warning sensors and sirens downstream, lowering dangerous lakes, and keeping new building out of flood paths.}
+
+An outburst flood cannot always be prevented, but its harm can be reduced. Satellites can track every lake each year and flag the fastest-growing; sensors and sirens on the largest lakes below unstable slopes give villages minutes to an hour of warning. Engineers lowered Imja Tsho in Nepal in 2016 by cutting an outlet channel.
+
+The cheapest protection is planning: keeping homes, schools and hydropower out of the paths that past floods have taken.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: MODIS snow cover, ERA5-Land, the Hi-MAG glacial lake inventory, the Glacial Lake Outburst Flood Database, and the Obu et al. permafrost map.}
+
+Snow cover is the MODIS daily snow product 2001–2025, analysed by range with Sen's slope, the Mann–Kendall test and a false-discovery-rate correction; temperature and snowfall share are from ERA5-Land. Glacial lakes are the Hi-MAG inventory from 30-metre Landsat images, 2008–2017; outburst floods are the Glacial Lake Outburst Flood Database version 4.2; permafrost is the Obu and colleagues (2019) map for 2000–2016.
+
+Landslide records will follow in a later post; NASA's catalogue could not be downloaded this week. Code: github.com/AhmadAmmar.

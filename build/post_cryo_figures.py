@@ -144,8 +144,45 @@ def permafrost(nb):
     nb["pf_cont_mkm2"] = f"{area.get('Cont', 0) / 1e6:.2f}"; nb["pf_all_mkm2"] = f"{area.sum() / 1e6:.2f}"
 
 
+def karakoram(nb):
+    """Glacier mass change by range (Hugonnet et al. 2021, 2000-2019, 0.5 degree grid in cm water a year over each cell,
+    via south-asia-groundwater) beside snow-cover trend and warm-season warming (uib-snow-cover), one row per range."""
+    import xarray as xr
+    from rasterio.features import rasterize
+    from rasterio.transform import from_origin
+    g = xr.open_dataset(DEV / "south-asia-groundwater/data/processed/glacier_cmyr_0p5.nc"); v = g[list(g.data_vars)[0]]
+    lat, lon = v.lat.values, v.lon.values
+    T = from_origin(lon.min() - .25, lat.max() + .25, .5, .5)
+    a = v.values[::-1] if lat[0] < lat[-1] else v.values              # rows north to south for the transform
+    r = gpd.read_file(U / "data/regions/tp_regions_v2.geojson"); r = r[r.level == "range"]
+    s = pd.read_csv(U / "outputs/atlas_summary.csv").set_index("range")
+    rows = []
+    for _, q in r.iterrows():
+        if q.unit not in s.index:
+            continue
+        m = rasterize([(q.geometry, 1)], out_shape=a.shape, transform=T).astype(bool)
+        rows.append({"range": q.unit, "glacier": np.nanmean(np.where(m & (a < -0.01), a, np.nan)),
+                     "snow": s.loc[q.unit, "sen_days_decade"], "warm": s.loc[q.unit, "warm_t_C_decade"],
+                     "snowfall": s.loc[q.unit, "snowfall_pct_decade"]})
+    d = pd.DataFrame(rows).set_index("range").sort_values("glacier")
+    fig, axs = plt.subplots(1, 3, figsize=(10, 5.4), sharey=True)
+    for ax, col, lab, c in ((axs[0], "glacier", "glacier loss in glacier cells,\ncm of water a year", "#4d2a7a"),
+                            (axs[1], "snow", "snow-cover days\nper decade", None),
+                            (axs[2], "warm", "warm-season warming,\n°C per decade", "#c2412c")):
+        cols = [("#2c5d8a" if x > 0 else "#c2412c") if c is None else c for x in d[col]]
+        cols = ["#d39b3a" if i == "Karakoram" else cc for i, cc in zip(d.index, cols)]
+        ax.barh(d.index, d[col], color=cols, height=.6); ax.axvline(0, color=INK, lw=.8)
+        ax.set_xlabel(lab, fontsize=13); ax.spines[["top", "right"]].set_visible(False); ax.set_facecolor(PAPER); ax.tick_params(labelsize=13)
+    fig.tight_layout(); fig.savefig(POST / "fig_karakoram.png", dpi=200); plt.close(fig)
+    k = d.loc["Karakoram"]; o = d.drop("Karakoram")
+    nb["kk_glacier"] = f"{k.glacier:.1f}"; nb["kk_glacier_others"] = f"{o.glacier.min():.1f} to {o.glacier.max():.1f}"
+    nb["kk_rank"] = str(int((d.glacier < k.glacier).sum()) + 1)
+    nb["kk_warm"] = f"{k.warm:.2f}"; nb["kk_snowfall"] = f"{-k.snowfall:.1f}"
+    d.round(2).to_csv(POST / "karakoram_table.csv")
+
+
 if __name__ == "__main__":
     nb = {}
-    for f in (snow, lakes, glofs, permafrost):
+    for f in (snow, lakes, glofs, permafrost, karakoram):
         f(nb); print("done", f.__name__, flush=True)
     (POST / "numbers.json").write_text(json.dumps(nb, indent=1), encoding="utf-8"); print(json.dumps(nb, indent=1))

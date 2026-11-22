@@ -42,3 +42,31 @@ first recorded version
 -\kicker{Snow · warmer and wetter}
 +\kicker{Snow · warmer, less of it falling}
 ```
+
+## 2026-11-22 06:11:36
+
+```diff
+--- before
++++ after
+@@ -37,0 +38,10 @@
++
++\slide{figure}{fig_karakoram.png}
++\kicker{Ice · the Karakoram anomaly}
++\title{Is the Karakoram different?}
++\alt{Three bar charts comparing the six ranges: glacier loss per 50-kilometre cell, largest in the Himalaya and second in the Karakoram; snow-cover days, rising only in the Karakoram; and warm-season warming, among the fastest in the Karakoram and Pamirs. The Karakoram's bars are highlighted in gold.}
++\source{Hugonnet et al. (2021) glacier change 2000–2019 per 0.5° cell; uib-snow-cover snow and ERA5-Land, 2001–2025}
++
++Since the 2000s scientists have described a Karakoram anomaly: glaciers there thinning little or even growing while those of the Himalaya shrink. Our snow data point that way, the only range gaining snow days, but not beyond chance. Spread over each 50-kilometre cell, Karakoram ice loss, {{kk_glacier}} centimetres a year, ranks second, because the range holds so much ice, not because each glacier thins fast.
++
++Its summers warm {{kk_warm}} °C a decade, among the fastest, and its share of snowfall falls {{kk_snowfall}} per cent: the cool, snowy conditions said to sustain the anomaly are weakening.
+```
+
+## 2026-11-22 06:11:58
+
+```diff
+--- before
++++ after
+@@ -45 +45 @@
+-Since the 2000s scientists have described a Karakoram anomaly: glaciers there thinning little or even growing while those of the Himalaya shrink. Our snow data point that way, the only range gaining snow days, but not beyond chance. Spread over each 50-kilometre cell, Karakoram ice loss, {{kk_glacier}} centimetres a year, ranks second, because the range holds so much ice, not because each glacier thins fast.
++Since the 2000s scientists have described a Karakoram anomaly: glaciers thinning little or growing while the Himalaya's shrink. Our snow data point that way, the only range gaining snow days, but not beyond chance. Spread over each 50-kilometre cell, Karakoram ice loss, {{kk_glacier}} centimetres a year, ranks second because the range holds more ice, not because each glacier thins faster.
+```

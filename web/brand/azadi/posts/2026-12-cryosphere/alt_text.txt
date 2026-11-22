@@ -6,12 +6,14 @@ Slide 2: Map of the six mountain ranges of the Third Pole coloured by the change
 
 Slide 3: Bar chart of the snow cover trend per range with 95 percent ranges, all crossing zero: the Karakoram positive, the other five negative.
 
-Slide 4: Map of glacial lakes across High Mountain Asia: blue dots for 10,342 lakes already present in 2008 and orange dots for 5,006 new lakes by 2017, concentrated along the Himalaya, south-east Tibet, the Karakoram, Hindu Kush and Tian Shan.
+Slide 4: Three bar charts comparing the six ranges: glacier loss per 50-kilometre cell, largest in the Himalaya and second in the Karakoram; snow-cover days, rising only in the Karakoram; and warm-season warming, among the fastest in the Karakoram and Pamirs. The Karakoram's bars are highlighted in gold.
 
-Slide 5: Map of recorded glacial lake outburst floods in High Mountain Asia coloured by period: grey before 1990, orange 1990 to 2009 and dark red 2010 to 2025, clustered in the Karakoram around Gilgit, in inner Tibet, the Tian Shan near Bishkek and the Himalaya.
+Slide 5: Map of glacial lakes across High Mountain Asia: blue dots for 10,342 lakes already present in 2008 and orange dots for 5,006 new lakes by 2017, concentrated along the Himalaya, south-east Tibet, the Karakoram, Hindu Kush and Tian Shan.
 
-Slide 6: Map of permafrost zones across the Third Pole: continuous permafrost in dark blue across the central Tibetan Plateau, the upper Tian Shan and the Pamirs, with discontinuous, sporadic and isolated permafrost in lighter blues around its edges and along the Himalaya and Karakoram.
+Slide 6: Map of recorded glacial lake outburst floods in High Mountain Asia coloured by period: grey before 1990, orange 1990 to 2009 and dark red 2010 to 2025, clustered in the Karakoram around Gilgit, in inner Tibet, the Tian Shan near Bishkek and the Himalaya.
 
-Slide 7: Text slide on reducing outburst flood risk: monitoring the largest and fastest-growing lakes by satellite, early-warning sensors and sirens downstream, lowering dangerous lakes, and keeping new building out of flood paths.
+Slide 7: Map of permafrost zones across the Third Pole: continuous permafrost in dark blue across the central Tibetan Plateau, the upper Tian Shan and the Pamirs, with discontinuous, sporadic and isolated permafrost in lighter blues around its edges and along the Himalaya and Karakoram.
 
-Slide 8: Text slide listing sources: MODIS snow cover, ERA5-Land, the Hi-MAG glacial lake inventory, the Glacial Lake Outburst Flood Database, and the Obu et al. permafrost map.
+Slide 8: Text slide on reducing outburst flood risk: monitoring the largest and fastest-growing lakes by satellite, early-warning sensors and sirens downstream, lowering dangerous lakes, and keeping new building out of flood paths.
+
+Slide 9: Text slide listing sources: MODIS snow cover, ERA5-Land, the Hi-MAG glacial lake inventory, the Glacial Lake Outburst Flood Database, and the Obu et al. permafrost map.
