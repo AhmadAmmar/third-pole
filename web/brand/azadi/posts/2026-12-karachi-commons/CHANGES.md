@@ -33,3 +33,101 @@ first recorded version
 -The dry beds of the Malir and Lyari rivers could become long public parks that carry floodwater in the monsoon and shade and cool the dense towns beside them, where trees now cover less than 2 per cent of built-up land. A city where one in eight people lives near fast transit needs free, frequent public transport, so that getting to work does not depend on owning a motorcycle.
 +The dry beds of the Malir and Lyari rivers could become public parks running through the city, that carry floodwater in the monsoon and shade and cool the dense towns beside them, where trees now cover less than 2 per cent of built-up land. A city where one in eight people lives near fast transit needs free, frequent public transport, so that getting to work does not depend on owning a motorcycle.
 ```
+
+## 2026-11-22 02:59:39
+
+```diff
+--- before
++++ after
+@@ -78,0 +79,55 @@
++\slide{number}{}
++\kicker{Housing · how much land}
++\number{{{retreat_land_compact}} km²}
++\unit{to rehouse the {{retreat_pop}} people in retreat blocks, built compact}
++\source{15,000 residents per km² gross (commons-city relocation); Bahria Town density from WorldPop, GHSL and WorldCover}
++\alt{Large number 8 square kilometres on dark blue: the land needed to rehouse 123,000 people from retreat blocks in compact mid-rise districts, against 26 to 48 square kilometres built like Bahria Town.}
++
++Built as compact mid-rise districts, at 15,000 residents per square kilometre including streets, parks, schools and workplaces, the {{retreat_pop}} people in the retreat blocks need about {{retreat_land_compact}} square kilometres. Built like Bahria Town, where {{dens_suburban}} people live on each square kilometre of built-up land, they would need {{retreat_land_suburban}}. Karachi today houses about {{dens_today}} people on each square kilometre of its built-up land.
++
++\slide{text}{}
++\kicker{Growth · the land it takes}
++\title{Sprawl would cover the hills}
++\alt{Text slide: if Karachi grows by 9.8 to 23.6 million people by 2050, compact districts would need 650 to 1,570 square kilometres, while suburbs like Bahria Town would need 2,000 to 9,100, four to eighteen times the city's built-up area today.}
++
++If Karachi grows by 1.5 to 3 per cent a year, it will hold {{pop_2050_lo_m}} to {{pop_2050_hi_m}} million people in 2050, {{add_2050_lo_m}} to {{add_2050_hi_m}} million more than now. Housed in compact districts, they would need {{land_compact_lo}} to {{land_compact_hi}} square kilometres. Housed in suburbs like Bahria Town, they would need {{land_suburban_lo}} to {{land_suburban_hi}}, several times the {{built_km2}} square kilometres the whole city covers today.
++
++That land is the Malir farms, the river floodplains and the Kirthar foothills, which feed, drain and cool the city. Suburban growth would also lengthen every trip, so the same households would burn more fuel; compact growth along rail keeps them within reach of work.
++
++\slide{text}{}
++\kicker{Water · enough, if shared}
++\title{The water exists; the pipes decide who gets it}
++\alt{Text slide: Karachi's 650 million gallons a day equal 129 litres per person per day before losses, enough for everyone; by 2050 it would fall to 90 litres without K-IV, or 181 with it.}
++
++The 650 million gallons a day that Karachi receives equal about {{water_lpd_now}} litres per person per day before losses, above the 100 litres the World Health Organization considers enough for drinking, cooking and washing. Households go without because of leaks, theft and the tanker market, not because the water does not exist.
++
++At 1.5 per cent growth the same supply would fall to {{water_lpd_2050_lo}} litres per person by 2050; with K-IV's full 650 million gallons it would be {{water_lpd_2050_lo_k4}}. Shared fairly, piped water is enough for a compact city; a sprawling one would need more pipe for each person and lose more on the way.
++
++\slide{figure}{fig_hospitals.png}
++\kicker{Health · within reach}
++\title{Where hospitals are missing}
++\alt{Map of Karachi's hospitals from OpenStreetMap, the people living more than 3 kilometres from one, mostly in Gadap, Bin Qasim and Keamari at the city's edges, and 12 proposed sites numbered by how many people each would bring within reach.}
++\source{OpenStreetMap hospitals; 2026 population; greedy maximal covering location model; commons-city analysis}
++
++Of {{n_hospitals}} hospitals mapped in OpenStreetMap, most are in the dense core, and {{hosp_gap_m}} million people, red, live more than 3 kilometres away, mostly in Gadap, Bin Qasim and Keamari. The {{hosp_sites}} numbered sites would bring {{hosp_sites_cover_k}} of them within reach; each was chosen, in turn, to reach the most people still left out, on ground that is not set to flood.
++
++Distance is only part of access: the map does not show beds, staff or cost, and a free public hospital matters more than a private one next door.
++
++\slide{text}{}
++\kicker{Method · why these sites}
++\title{How we chose where to build}
++\alt{Text slide explaining the site criteria: slope, flood depth, height above sea, heat, distance to rail, to empty schemes and to the existing city, weighted by pairwise comparison and tested by repeating the analysis 300 times with changed weights.}
++
++New districts were placed by seven measured criteria: gentle slope, no flooding in the 100-year flood, at least 5 metres above sea level, lower surface heat, distance to rail, to the empty schemes and to the existing city. Protected areas such as Kirthar National Park, wetlands, mangroves and land where people already live were excluded, so no one is displaced to make room.
++
++The weights come from comparing the criteria in pairs, the analytic hierarchy process, and we repeated the analysis 300 times with changed weights: the triangles on the map are sites that stay in the best 10 per cent in nearly every run.
++
++\slide{text}{}
++\kicker{Method · what we can show}
++\title{What the numbers prove, and what they do not}
++\alt{Text slide stating what the analysis shows quantitatively, land, water, carbon of construction, mangrove and tree planting, and what it cannot yet prove, such as staying within ecological limits, which needs a carbon budget and local limits for water and land.}
++
++The numbers show that compact growth needs a third to a sixth of the land of suburban growth, that today's water is enough if shared, and that the whole rescue plan, including {{trees_lo}} to {{trees_hi}} million street trees and {{mangrove_plant_lo}} to {{mangrove_plant_hi}} hectares of new mangrove, would emit {{plan_mt_lo}} to {{plan_mt_hi}} million tonnes of carbon dioxide in construction, spread over decades.
++
++They do not yet prove that the city would stay within ecological limits. That needs Karachi's fair share of a global carbon budget, the safe yield of its water sources and the land its ecosystems need, set by public agreement, and the plan tested against each.
++
+```
+
+## 2026-11-22 03:01:06
+
+```diff
+--- before
++++ after
+@@ -80 +80 @@
+-\kicker{Housing · how much land}
++\kicker{Housing · the land needed}
+@@ -93 +93 @@
+-If Karachi grows by 1.5 to 3 per cent a year, it will hold {{pop_2050_lo_m}} to {{pop_2050_hi_m}} million people in 2050, {{add_2050_lo_m}} to {{add_2050_hi_m}} million more than now. Housed in compact districts, they would need {{land_compact_lo}} to {{land_compact_hi}} square kilometres. Housed in suburbs like Bahria Town, they would need {{land_suburban_lo}} to {{land_suburban_hi}}, several times the {{built_km2}} square kilometres the whole city covers today.
++If Karachi grows by 1.5 to 3 per cent a year, it will hold {{pop_2050_lo_m}} to {{pop_2050_hi_m}} million people in 2050, {{add_2050_lo_m}} to {{add_2050_hi_m}} million more than now. Housed in compact districts, they would need {{land_compact_lo}} to {{land_compact_hi}} square kilometres. Housed in suburbs like Bahria Town, they would need {{land_suburban_lo}} to {{land_suburban_hi}}, four to eighteen times the {{built_km2}} square kilometres the whole city covers today.
+@@ -109 +109 @@
+-\alt{Map of Karachi's hospitals from OpenStreetMap, the people living more than 3 kilometres from one, mostly in Gadap, Bin Qasim and Keamari at the city's edges, and 12 proposed sites numbered by how many people each would bring within reach.}
++\alt{Map of Karachi's hospitals from OpenStreetMap, the people living more than 3 kilometres from one, mostly in Gadap, Bin Qasim and Keamari at the city's edges, and 12 proposed sites numbered by the number of people each would bring within reach.}
+@@ -112 +112 @@
+-Of {{n_hospitals}} hospitals mapped in OpenStreetMap, most are in the dense core, and {{hosp_gap_m}} million people, red, live more than 3 kilometres away, mostly in Gadap, Bin Qasim and Keamari. The {{hosp_sites}} numbered sites would bring {{hosp_sites_cover_k}} of them within reach; each was chosen, in turn, to reach the most people still left out, on ground that is not set to flood.
++Of {{n_hospitals}} hospitals mapped in OpenStreetMap cluster in the dense core, and {{hosp_gap_m}} million people, red, live more than 3 kilometres away, mostly in Gadap, Bin Qasim and Keamari. The {{hosp_sites}} numbered sites would bring {{hosp_sites_cover_k}} of them within reach; each was chosen, in turn, to reach the largest number of people still left out, on ground that is not set to flood.
+@@ -130 +130 @@
+-The numbers show that compact growth needs a third to a sixth of the land of suburban growth, that today's water is enough if shared, and that the whole rescue plan, including {{trees_lo}} to {{trees_hi}} million street trees and {{mangrove_plant_lo}} to {{mangrove_plant_hi}} hectares of new mangrove, would emit {{plan_mt_lo}} to {{plan_mt_hi}} million tonnes of carbon dioxide in construction, spread over decades.
++The numbers show that compact growth needs a third to a sixth of the land of suburban growth, that today's water is enough if shared, and that the whole rescue plan, including {{trees_lo}} to {{trees_hi}} million street trees and {{mangrove_plant_lo}} to {{mangrove_plant_hi}} hectares of new mangrove, would emit {{plan_mt_lo}} to {{plan_mt_hi}} million tonnes of carbon dioxide in construction, spread from 2026 to 2100.
+```
+
+## 2026-11-22 03:02:39
+
+```diff
+--- before
++++ after
+@@ -93 +93 @@
+-If Karachi grows by 1.5 to 3 per cent a year, it will hold {{pop_2050_lo_m}} to {{pop_2050_hi_m}} million people in 2050, {{add_2050_lo_m}} to {{add_2050_hi_m}} million more than now. Housed in compact districts, they would need {{land_compact_lo}} to {{land_compact_hi}} square kilometres. Housed in suburbs like Bahria Town, they would need {{land_suburban_lo}} to {{land_suburban_hi}}, four to eighteen times the {{built_km2}} square kilometres the whole city covers today.
++If Karachi grows by 1.5 to 3 per cent a year, it will hold {{pop_2050_lo_m}} to {{pop_2050_hi_m}} million people in 2050, {{add_2050_lo_m}} to {{add_2050_hi_m}} million more than now. Housed in compact districts, they would need {{land_compact_lo}} to {{land_compact_hi}} square kilometres. Housed in suburbs like Bahria Town, they would need about 2,000 to 9,100, four to eighteen times the {{built_km2}} square kilometres the whole city covers today.
+@@ -102 +102 @@
+-The 650 million gallons a day that Karachi receives equal about {{water_lpd_now}} litres per person per day before losses, above the 100 litres the World Health Organization considers enough for drinking, cooking and washing. Households go without because of leaks, theft and the tanker market, not because the water does not exist.
++The 650 million gallons a day that Karachi receives equal about {{water_lpd_now}} litres per person per day before losses, above the 50 to 100 litres the World Health Organization gives for basic drinking, cooking and washing. Households go without because of leaks, theft and the tanker market, not because the water does not exist.
+```

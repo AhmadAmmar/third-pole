@@ -288,3 +288,21 @@ first recorded version
 -The Red Line along University Road, under construction since 2022, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network following where people live and work, drawn in our Karachi analysis, would reach {{transit_plan_pct}}.
 +The Red Line along University Road, under construction since 2022, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network drawn around where people live and work would reach {{transit_plan_pct}}.
 ```
+
+## 2026-11-22 02:58:45
+
+```diff
+--- before
++++ after
+@@ -90,0 +91,10 @@
++\slide{figure}{fig_night.png}
++\kicker{Heat · day and night}
++\title{Cooler by day, hotter by night}
++\alt{Two maps of ground temperature over Karachi from MODIS, May to June 2019 to 2024. At 1:30 pm the built city is paler, cooler than the bare land around it; at 1:30 am the dense core from Saddar to North Karachi is the darkest, warmest area.}
++\source{MODIS land surface temperature, Terra and Aqua, May–June 2019–2024, 1 km; town boundaries HDX COD-AB}
++
++By day, bare rock and dry soil heat fastest, because they have no water to evaporate and no shade, while the sea breeze from the south-west cools the city: the built-up ground averages {{day_city}}°C against {{day_rural}}°C around it. This daytime reversal of the usual pattern is called an urban cool island, common in desert cities.
++
++At night the pattern flips. Concrete and brick release the heat they stored, and the dense core stays warmest, {{night_city}}°C against {{night_rural}}°C outside. Night heat is the danger in a heatwave, because bodies cannot recover, so trees, shade and paths for the sea breeze matter most in the densest towns.
++
+```

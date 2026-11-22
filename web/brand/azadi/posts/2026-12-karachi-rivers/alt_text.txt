@@ -1,0 +1,13 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled A city sorted by two rivers, introducing a post that reads Karachi's geography and political economy through the Lyari and Malir rivers.
+
+Slide 2: Map of Karachi with the Lyari and Malir rivers in thick blue flowing south-west to the sea, industry in brown along them (SITE, North Karachi, Korangi, Port Qasim), military land in olive (PAF Masroor, Malir Cantonment), arrows for water arriving from Keenjhar Lake and Hub Dam, sewage leaving at the river mouths and the sea breeze from the south-west, and a 10 km grid labelled in eastings and northings.
+
+Slide 3: Text slide explaining map coordinates: the arrow marks north, and the grid lines every 10 kilometres are eastings, counted eastward, and northings, counted northward from the equator, in the UTM system.
+
+Slide 4: Text slide explaining that Karachi's water arrives from Keenjhar Lake to the east and Hub Dam to the north-west, and its sewage and industrial waste flow down the rivers to the harbour and creeks where fishing communities live.
+
+Slide 5: Text slide explaining that industry was placed along the rivers to discharge into them, that informal settlements grew in the floodplains as the cheapest land near work, and that wealthy suburbs such as Clifton and DHA were built on land reclaimed from the sea.
+
+Slide 6: Text slide listing sources: OpenStreetMap rivers and land use, the UTM grid, and the water and sewage figures from the Sindh government and KWSC as reported by Dawn and Express Tribune.

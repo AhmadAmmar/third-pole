@@ -434,12 +434,234 @@ def futures(nb):
     nb["bahria_built_km2"] = f"{rsch.loc['Bahria Town Karachi', 'built_worldcover_km2']:.1f}"
 
 
+def rivers(nb):
+    """The city read through its rivers: the Lyari and Malir flow from the north-east hills to the sea in the south-west,
+    and the city's economy sorts itself along them. Industry and military land (OpenStreetMap landuse), water in
+    (Keenjhar Lake to the east, Hub Dam to the north-west), sewage out at the river mouths, the afternoon sea breeze
+    from the south-west, and a 10 km UTM grid labelled in eastings and northings to teach map coordinates."""
+    fig, ax, win = base((10, 6.0))
+    x0, y0, x1, y1 = win
+    lu = gpd.read_file(DEV / "commons-city/data/karachi/osm_landuse_econ.gpkg").to_crs(32642)
+    lu[lu.landuse == "industrial"].plot(ax=ax, color="#8c6f5a", alpha=.75, lw=0, zorder=3)
+    lu[lu.landuse == "military"].plot(ax=ax, color="#5f6b4e", alpha=.65, lw=0, zorder=3)
+    finish(ax, win, towns=False)
+    w = gpd.read_file(CC / "karachi_vectors.gpkg", layer="waterways").to_crs(32642)
+    w[w.name.fillna("").str.contains("Lyari|Malir|لیاری|ملیر", regex=True)].plot(ax=ax, color="#2f5d7c", lw=3.2, zorder=7)
+    # UTM grid in kilometres: eastings across, northings up
+    for e in range(int(x0 // 10000 + 1) * 10000, int(x1), 10000):
+        ax.axvline(e, color=STONE, lw=.5, alpha=.5, zorder=1)
+        ax.text(e, y1 - 400, f"E {e // 1000}", fontsize=10, ha="center", va="top", color=STONE, path_effects=HALO, zorder=12)
+    for n in range(int(y0 // 10000 + 1) * 10000, int(y1), 10000):
+        ax.axhline(n, color=STONE, lw=.5, alpha=.5, zorder=1)
+        ax.text(x1 - 300, n + 250, f"N {n // 1000:,}", fontsize=10, ha="right", color=STONE, path_effects=HALO, zorder=12)
+    # north arrow
+    ax.annotate("N", xy=(x1 - 3000, y1 - 3500), xytext=(x1 - 3000, y1 - 7500), ha="center", fontsize=16, weight="bold",
+                arrowprops=dict(arrowstyle="-|>", color=INK, lw=2), zorder=12)
+    def arrow(a, b, text, col, ha="center", dy=0):
+        (ax_, ay), (bx, by) = utm(*a), utm(*b)
+        ax.annotate("", xy=(bx, by), xytext=(ax_, ay), arrowprops=dict(arrowstyle="-|>", color=col, lw=2.6, mutation_scale=22), zorder=10)
+        ax.text(ax_, ay + dy, text, fontsize=12, color=col, ha=ha, path_effects=HALO, zorder=11)
+    arrow((67.43, 24.92), (67.35, 24.905), "water in: Keenjhar\nLake, 120 km east", "#2f5d7c", "right", 700)
+    arrow((66.90, 25.035), (66.94, 25.005), "water in: Hub Dam,\n20 km north-west", "#2f5d7c", "left", -2600)
+    arrow((66.985, 24.85), (66.965, 24.83), "sewage out", MADDER, "left", 300)
+    arrow((67.175, 24.825), (67.16, 24.80), "sewage out", MADDER, "left", 300)
+    arrow((67.13, 24.77), (67.17, 24.80), "sea breeze from the south-west", INDIGO, "left", -900)
+    for lon, lat, t in ((67.255, 24.935, "Malir River, flowing south-west"), (67.055, 24.93, "Lyari River")):
+        x, y = utm(lon, lat); ax.text(x, y, t, fontsize=12, color="#2f5d7c", style="italic", rotation=28, path_effects=HALO, zorder=11)
+    for lon, lat, t, ha in ((66.945, 24.895, "PAF Masroor", "center"), (67.136, 24.846, "Korangi\nIndustrial Area", "center"),
+                            (67.31, 24.815, "Port Qasim and\nSteel Mills", "center"), (66.99, 24.905, "SITE", "center"),
+                            (67.084, 24.964, "North Karachi\nIndustrial Area", "center"), (66.978, 24.824, "Karachi Port", "right"),
+                            (67.03, 24.815, "Clifton", "center"), (67.072, 24.785, "DHA Phase 8", "center"),
+                            (66.98, 24.863, "Machar Colony", "right"), (67.228, 24.816, "Rehri Goth", "center"),
+                            (67.09, 24.951, "Sohrab Goth", "left"), (67.22, 24.93, "Malir Cantonment", "center")):
+        x, y = utm(lon, lat); ax.text(x, y, t, fontsize=11, ha=ha, va="center", weight="bold", color=INK, path_effects=HALO, zorder=11)
+    for c, t in (("#8c6f5a", "industry (OpenStreetMap)"), ("#5f6b4e", "military land (OpenStreetMap)")):
+        ax.scatter([], [], marker="s", s=140, color=c, label=t)
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=12, ncol=2)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.08); fig.savefig(POST / "fig_rivers.png", dpi=220); plt.close(fig)
+    nb["industry_km2"] = f"{lu[lu.landuse == 'industrial'].area.sum() / 1e6:.0f}"
+    nb["military_km2"] = f"{lu[lu.landuse == 'military'].area.sum() / 1e6:.0f}"
+
+
+IMG = DEV / "commons-city/data/karachi/imagery"     # written by commons-city src/karachi/18_new_imagery.py
+
+
+def on_grid(mask100, t, shape):
+    """Sample a mask on the 100 m layer grid at the centres of another grid's pixels (transform t, shape)."""
+    with rasterio.open(CC / "layers_people.tif") as r:
+        b = r.bounds; H, W = r.shape
+    h, w = shape
+    xs = t[2] + (np.arange(w) + .5) * t[0]; ys = t[5] + (np.arange(h) + .5) * t[4]
+    rows = np.clip(((b.top - ys) / 100).astype(int), 0, H - 1); cols = np.clip(((xs - b.left) / 100).astype(int), 0, W - 1)
+    return mask100[rows][:, cols]
+
+
+def img(name):
+    d = np.load(IMG / f"{name}.npz"); t = d["transform"]
+    def ext(a):
+        h, w = a.shape; return (t[2], t[2] + w * t[0], t[5] + h * t[4], t[5])
+    return d, ext
+
+
+def water_quality(nb):
+    """Sentinel-2 turbidity (NDTI) over water, Nov 2024 - Feb 2025 median; higher = more suspended solids."""
+    d, ext = img("water_s2"); ndti, mndwi = d["ndti"], d["mndwi"]
+    fig, ax, win = base()
+    levels = [-.3, -.15, -.05, 0, .05, .15, .3]
+    cm, norm = ListedColormap(["#1f4e6b", "#3f7a93", "#88b3bf", "#d9c99a", "#b98a4c", "#7a4a22"]), BoundaryNorm(levels, 6)
+    ax.imshow(np.ma.masked_where(~(mndwi > 0) | np.isnan(ndti), ndti), extent=ext(ndti), cmap=cm, norm=norm, zorder=6,
+              interpolation="nearest")
+    finish(ax, win, towns=False); places(ax)
+    colorbar_below(fig, ax, cm, norm, levels, "water turbidity index (Sentinel-2, Nov 2024–Feb 2025): brown = murky, blue = clear")
+    save(fig, "fig_water.png")
+    from pyproj import Transformer as Tr
+    t = d["transform"]
+    def at(lon, lat, r=10):
+        x, y = utm(lon, lat); c, rr = int((x - t[2]) / t[0]), int((y - t[5]) / t[4])
+        w = ndti[rr - r:rr + r, c - r:c + r]; m = mndwi[rr - r:rr + r, c - r:c + r] > 0
+        return np.nanmedian(w[m])
+    nb["ndti_lyari"] = f"{at(66.965, 24.835):.2f}"; nb["ndti_malir"] = f"{at(67.16, 24.80):.2f}"
+    nb["ndti_open_sea"] = f"{at(66.92, 24.76):.2f}"; nb["n_s2"] = str(int(d["n_scenes"]))
+
+
+def mangrove_change(nb):
+    """Landsat dry-season NDVI > 0.3 on land no higher than 4 m (GLO-30) near the sea: 1989-93 against 2022-25."""
+    d, ext = img("mangrove_landsat"); n0, n1 = d["ndvi_1991"], d["ndvi_2023"]; t = d["transform"]
+    elev, b = band("layers_terrain.tif", "elev_glo30")
+    h, w = n1.shape
+    xs = t[2] + (np.arange(w) + .5) * t[0]; ys = t[5] + (np.arange(h) + .5) * t[4]
+    with rasterio.open(CC / "layers_terrain.tif") as r:
+        rows = np.clip(((r.bounds.top - ys) / 100).astype(int), 0, r.height - 1)
+        cols = np.clip(((xs - r.bounds.left) / 100).astype(int), 0, r.width - 1)
+    low = np.nan_to_num(elev[rows][:, cols], nan=99) <= 4
+    wc, _ = band("layers_landcover.tif", "mangrove")
+    target = np.nansum(wc) / (30 * 30 / 1e4)                    # WorldCover 2021 mangrove area, in 30 m pixels
+    ths = np.arange(.10, .41, .01)                                # NDVI threshold calibrated so 2023 matches WorldCover
+    th = ths[np.argmin([abs(((n1 > x) & low).sum() - target) for x in ths])]
+    nb["mg_ndvi_threshold"] = f"{th:.2f}"
+    m0, m1 = (n0 > th) & low, (n1 > th) & low
+    fig, ax, win = base()
+    e = ext(n1)
+    for arr, col, z in ((m0 & m1, MANGROVE, 6), (m1 & ~m0, "#8fbf6a", 7), (m0 & ~m1, MADDER, 8)):
+        ax.imshow(np.where(arr, 1, np.nan), extent=e, cmap=ListedColormap([col]), zorder=z, interpolation="nearest")
+    finish(ax, win, towns=False); places(ax)
+    for c, t_ in ((MANGROVE, "mangrove in both 1991 and 2023"), ("#8fbf6a", "gained since 1991"), (MADDER, "lost since 1991")):
+        ax.scatter([], [], marker="s", s=140, color=c, label=t_)
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=13, ncol=3)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.1); fig.savefig(POST / "fig_mangrove.png", dpi=220); plt.close(fig)
+    ha = 30 * 30 / 1e4
+    nb["mg_1991_ha"] = f"{m0.sum() * ha:,.0f}"; nb["mg_2023_ha"] = f"{m1.sum() * ha:,.0f}"
+    nb["mg_lost_ha"] = f"{(m0 & ~m1).sum() * ha:,.0f}"; nb["mg_gained_ha"] = f"{(m1 & ~m0).sum() * ha:,.0f}"
+    wc, _ = band("layers_landcover.tif", "mangrove")
+    nb["mg_worldcover_ha"] = f"{np.nansum(wc) * 1.0:,.0f}"      # fractions of 1 ha cells
+
+
+def flood2022(nb):
+    d, ext = img("flood_s1_2022"); f = d["flood"].astype(bool); ref = d["vv_ref"]
+    sea = np.isnan(ref) | (ref < -18)                                    # permanent water in the dry reference
+    f = f & ~sea & ~on_grid(sea_mask(), d["transform"], f.shape)    # also drop the coast layer's sea and water
+    fig, ax, win = base()
+    ax.imshow(np.where(f, 1, np.nan), extent=ext(f), cmap=ListedColormap(["#2f5d7c"]), zorder=6, interpolation="nearest")
+    finish(ax, win); places(ax)
+    ax.scatter([], [], marker="s", s=140, color="#2f5d7c", label="open water seen by radar after the 2022 monsoon rains, not there in April–June")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=12)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.08); fig.savefig(POST / "fig_flood.png", dpi=220); plt.close(fig)
+    nb["flood_km2"] = f"{f.sum() * 400 / 1e6:.0f}"
+
+
+def night_heat(nb):
+    day, b = band("layers_heat.tif", "lst_modis_day"); night, _ = band("layers_heat.tif", "lst_modis_night")
+    sea = sea_mask(); k = karachi_mask()
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4.1))
+    (x0, y0), (x1, y1) = utm(VIEW[0], VIEW[2]), utm(VIEW[1], VIEW[3])
+    for ax, a, lv, t in ((axs[0], day, [32, 35, 38, 41, 44, 48], "day, 1:30 pm"), (axs[1], night, [24, 25.5, 26, 26.5, 27, 29], "night, 1:30 am")):
+        cm, norm = ListedColormap(["#f1e3c0", "#e2b46a", "#cf8240", "#a8512a", "#6e2418"]), BoundaryNorm(lv, 5)
+        ax.imshow(np.ma.masked_where(sea | np.isnan(a), a), extent=(b.left, b.right, b.bottom, b.top), cmap=cm, norm=norm, interpolation="nearest")
+        ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect("equal"); ax.axis("off")
+        ax.set_title(f"ground temperature, {t}", fontsize=13)
+        cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cm), ax=ax, orientation="horizontal", fraction=.05, pad=.02, ticks=lv)
+        cb.outline.set_visible(False); cb.ax.tick_params(labelsize=11); cb.set_label("°C, May–June 2019–2024 (MODIS)", fontsize=11)
+        t_ = gpd.read_file(CC / "karachi_vectors.gpkg", layer="towns").to_crs(32642); t_.boundary.plot(ax=ax, color=INK, lw=.3, alpha=.5)
+    fig.subplots_adjust(left=0, right=1, top=.92, bottom=0, wspace=.02); fig.savefig(POST / "fig_night.png", dpi=220); plt.close(fig)
+    day[~np.isfinite(day) | (day < -50)] = np.nan; night[~np.isfinite(night) | (night < -50)] = np.nan
+    land = ~sea & np.isfinite(night) & np.isfinite(day)
+    city = land & k & (pop_now() > 50); rural = land & ~k
+    nb["day_city"], nb["day_rural"] = f"{np.nanmean(day[city]):.1f}", f"{np.nanmean(day[rural]):.1f}"
+    nb["night_city"], nb["night_rural"] = f"{np.nanmean(night[city]):.1f}", f"{np.nanmean(night[rural]):.1f}"
+
+
+def hospitals_map(nb):
+    """Hospitals (OSM), people more than 3 km from one (2026), and the 12 greedy maximal-coverage sites."""
+    a = np.load(DEV / "commons-city/data/karachi/hospital_access.npz")
+    dist, pop = a["dist_km"], a["pop"]; hxy = a["hospitals_xy"]
+    fig, ax, win = base()
+    _, b = band("layers_people.tif", "pop2020_ghsl")
+    ax.imshow(np.ma.masked_less(pop, 50), extent=(b.left, b.right, b.bottom, b.top), cmap=ListedColormap(["#e7d6b4"]), zorder=2, interpolation="nearest")
+    ax.imshow(np.where((dist > 3) & (pop > 20), 1, np.nan), extent=(b.left, b.right, b.bottom, b.top),
+              cmap=ListedColormap([MADDER]), zorder=3, interpolation="nearest")
+    ax.scatter(hxy[:, 0], hxy[:, 1], s=6, color=INK, alpha=.6, lw=0, zorder=7)
+    s = pd.read_csv(DEV / "commons-city/outputs/karachi/hospital_sites.csv")
+    for _, r in s.iterrows():
+        x, y = utm(r.lon, r.lat); ax.plot(x, y, "P", ms=13, mfc=MARIGOLD, mec=INK, mew=1.3, zorder=10)
+        ax.text(x + 600, y + 300, str(int(r["rank"])), fontsize=11, weight="bold", path_effects=HALO, zorder=11)
+    finish(ax, win); places(ax)
+    ax.scatter([], [], s=20, color=INK, label="hospital (OpenStreetMap)")
+    ax.scatter([], [], marker="s", s=120, color=MADDER, label="people more than 3 km from a hospital")
+    ax.scatter([], [], marker="P", s=150, color=MARIGOLD, edgecolor=INK, label="proposed site, by people newly in reach")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=12, ncol=2)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.14); fig.savefig(POST / "fig_hospitals.png", dpi=220); plt.close(fig)
+    nb["n_hospitals"] = f"{len(hxy):,}"
+
+
+def limits(nb):
+    """Land, water and carbon arithmetic for growth and retreat, compact against suburban, from commons-city outputs.
+
+    Densities (people per km2 of built-up land): today's city = 2026 people / WorldCover 2021 built-up area in Karachi;
+    compact new districts = 15,000 gross (07_relocation: mid-rise with streets, parks, schools and jobs inside);
+    suburban = Bahria Town Karachi as built (WorldPop 2020 and GHSL 2020 residents over WorldCover built area).
+    Growth to 2050: two stated scenarios, 1.5% and 3.0% a year from 2026 (the 2017-2023 census rate was 4.0%).
+    Water: 650 million imperial gallons a day supplied (Sindh government, 2025), 4.546 litres each, before losses.
+    Carbon: embodied emissions of the rescue plan (08_rescue_plan, all phases, low-high)."""
+    t = pd.read_csv(CC / "baseline_towns.csv"); k = t[t.karachi]
+    lc, _ = band("layers_landcover.tif", "built_wc"); km = karachi_mask()
+    built_km2 = np.nansum(lc[km]) * .01
+    now = CENSUS_2023 * GROWTH ** (YEAR_NOW - 2023)
+    r = pd.read_csv(CC / "reuse_schemes.csv").set_index("name").loc["Bahria Town Karachi"]
+    sub_hi, sub_lo = r.pop_worldpop / r.built_worldcover_km2, r.pop_ghsl / r.built_worldcover_km2
+    dens = {"today": now / built_km2, "compact": 15000.0, "suburban_hi": sub_hi, "suburban_lo": sub_lo}
+    nb["dens_today"] = f"{dens['today']:,.0f}"; nb["dens_suburban"] = f"{sub_lo:,.0f} to {sub_hi:,.0f}"
+    nb["built_km2"] = f"{built_km2:.0f}"
+    for g, tag in ((.015, "lo"), (.03, "hi")):
+        add = now * ((1 + g) ** (2050 - YEAR_NOW) - 1)
+        nb[f"add_2050_{tag}_m"] = f"{add / 1e6:.1f}"
+        nb[f"pop_2050_{tag}_m"] = f"{(now + add) / 1e6:.1f}"
+        nb[f"land_compact_{tag}"] = f"{add / dens['compact']:,.0f}"
+        nb[f"land_suburban_{tag}"] = f"{add / sub_hi:,.0f} to {add / sub_lo:,.0f}"
+    rp = float(nb["retreat_pop"].replace(",", ""))
+    nb["retreat_land_compact"] = f"{rp / 15000:.0f}"; nb["retreat_land_suburban"] = f"{rp / sub_hi:.0f} to {rp / sub_lo:.0f}"
+    lpd = 650e6 * 4.546
+    nb["water_lpd_now"] = f"{lpd / now:.0f}"
+    nb["water_lpd_2050_lo"] = f"{lpd / (now * 1.015 ** (2050 - YEAR_NOW)):.0f}"
+    nb["water_lpd_2050_lo_k4"] = f"{(lpd + 650e6 * 4.546) / (now * 1.015 ** (2050 - YEAR_NOW)):.0f}"
+    ph = pd.read_csv(CC / "rescue_plan_phases.csv")
+    nb["plan_mt_lo"], nb["plan_mt_hi"] = f"{ph.ktco2e_low.sum() / 1000:.1f}", f"{ph.ktco2e_high.sum() / 1000:.1f}"
+    it = pd.read_csv(CC / "rescue_plan_items.csv").set_index("item")
+    nb["trees_lo"], nb["trees_hi"] = f"{it.loc['street_tree', 'qty_low'] / 1e6:.1f}", f"{it.loc['street_tree', 'qty_high'] / 1e6:.1f}"
+    nb["mangrove_plant_lo"], nb["mangrove_plant_hi"] = f"{it.loc['mangrove', 'qty_low']:.0f}", f"{it.loc['mangrove', 'qty_high']:.0f}"
+    hs = pd.read_csv(DEV / "commons-city/outputs/karachi/hospital_sites.csv"); hg = pd.read_csv(CC / "hospital_gap.csv")
+    nb["hosp_gap_m"] = f"{hg.pop_gap.sum() / 1e6:.2f}"; nb["hosp_sites"] = str(len(hs))
+    nb["hosp_sites_cover_k"] = f"{hs.people_newly_within_3km.sum() / 1000:.0f},000"
+
+
 if __name__ == "__main__":
     nb = {}
-    for f in (people, heat, sea, sinking, transit, waste, dust, futures):
+    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, limits):
         f(nb); print("done", f.__name__)
     (POST / "numbers.json").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     print(json.dumps(nb, indent=1))
-    import shutil                                   # the vision post uses the same futures map and numbers
-    V = POST.parent / "2026-12-karachi-commons"; V.mkdir(exist_ok=True)
-    shutil.copy(POST / "fig_futures.png", V / "fig_futures.png"); shutil.copy(POST / "numbers.json", V / "numbers.json")
+    import shutil                                   # sister posts share figures and numbers with this one
+    for folder, figs in (("2026-12-karachi-commons", ["fig_futures.png", "fig_hospitals.png"]),
+                         ("2026-12-karachi-rivers", ["fig_rivers.png"])):
+        V = POST.parent / folder; V.mkdir(exist_ok=True)
+        for f in figs + ["numbers.json"]:
+            shutil.copy(POST / f, V / f)

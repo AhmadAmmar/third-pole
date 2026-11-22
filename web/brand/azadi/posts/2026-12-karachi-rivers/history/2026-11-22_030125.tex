@@ -1,0 +1,63 @@
+% azadi.asia post: reading Karachi through its rivers - geography, map reading and political economy (Karachi series).
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-karachi-rivers --watch
+% Figure and numbers: python build/post_karachi_figures.py (fig_rivers.png, OSM landuse via commons-city data).
+% Lines starting with % are notes and are not printed.
+
+\caption{
+Karachi is usually explained by its districts and its politics, rarely by its land. Two seasonal rivers, the Lyari and the Malir, run from the hills in the north-east to the sea in the south-west, and the city has sorted itself along them: industry and military land along their banks, wealthy suburbs on reclaimed land by the sea, informal settlements in their floodplains, and sewage flowing down them to the fishing villages at their mouths. This post teaches how to read that map, and what it says about who the city works for.
+}
+\keywords{Karachi, Lyari River, Malir River, map reading, cartography, UTM, easting, northing, political economy, industry, SITE, Korangi, sewage, fisherfolk, urban geography}
+\tags{Karachi, Maps, Geography, Rivers, Pakistan}
+
+\slide{cover}{}
+\kicker{Karachi · read by its rivers}
+\title{A city sorted by two rivers}
+\alt{Cover slide titled A city sorted by two rivers, introducing a post that reads Karachi's geography and political economy through the Lyari and Malir rivers.}
+
+Most maps of Karachi show its districts. This one shows its land: two rivers that are dry for most of the year, the Lyari and the Malir, run from the hills in the north-east to the Arabian Sea in the south-west, and almost everything about who lives where follows from them.
+
+First, how to read the map; then what it says about where the city's water comes from, where its waste goes, and who carries the cost.
+
+\slide{figure}{fig_rivers.png}
+\kicker{Map · the rivers and what lines them}
+\title{Upstream and downstream}
+\alt{Map of Karachi with the Lyari and Malir rivers in thick blue flowing south-west to the sea, industry in brown along them (SITE, North Karachi, Korangi, Port Qasim), military land in olive (PAF Masroor, Malir Cantonment), arrows for water arriving from Keenjhar Lake and Hub Dam, sewage leaving at the river mouths and the sea breeze from the south-west, and a 10 km grid labelled in eastings and northings.}
+\source{Rivers, industry and military land OpenStreetMap; coast and grid azadi.asia; UTM zone 42 North}
+
+The thick blue lines are the rivers, flowing from top right to bottom left. Brown is industry, {{industry_km2}} square kilometres of it, and olive is military land, {{military_km2}}. Water enters the city from the east and north-west; sewage leaves at the two river mouths, beside Machar Colony and the creeks near Rehri Goth.
+
+\slide{text}{}
+\kicker{Map reading · where is north}
+\title{How to read the grid}
+\alt{Text slide explaining map coordinates: the arrow marks north, and the grid lines every 10 kilometres are eastings, counted eastward, and northings, counted northward from the equator, in the UTM system.}
+
+The arrow marks north, the top of the map. The thin grid lines are 10 kilometres apart and give each point two numbers in the Universal Transverse Mercator system, which divides the Earth into zones 6 degrees wide; Karachi lies in zone 42 North. The easting, written E, counts kilometres eastward across the zone, and the northing, written N, counts kilometres north of the equator.
+
+So Saddar, at about E 309 and N 2,747, is 2,747 kilometres north of the equator. Moving one grid square right takes you 10 kilometres east; moving one square up takes you 10 kilometres north, inland and upstream.
+
+\slide{text}{}
+\kicker{Rivers · water in, waste out}
+\title{Water flows in from the edges, waste flows down to the poor}
+\alt{Text slide explaining that Karachi's water arrives from Keenjhar Lake to the east and Hub Dam to the north-west, and its sewage and industrial waste flow down the rivers to the harbour and creeks where fishing communities live.}
+
+Karachi's water does not come from its rivers. It arrives by canal and pipe from Keenjhar Lake on the Indus, 120 kilometres east, and from Hub Dam to the north-west, and is pumped across the city. What the rivers carry is the city's waste: about 425 million gallons of untreated sewage a day and effluent from the industrial areas built along their banks.
+
+Everything flows south-west, downhill, so the cost collects at the bottom of the map: in the harbour beside Machar Colony and in the creeks near Rehri Goth and Ibrahim Hyderi, where fishing communities live from water the rest of the city has used.
+
+\slide{text}{}
+\kicker{Rivers · who lives where}
+\title{Industry on the banks, wealth on the coast}
+\alt{Text slide explaining that industry was placed along the rivers to discharge into them, that informal settlements grew in the floodplains as the cheapest land near work, and that wealthy suburbs such as Clifton and DHA were built on land reclaimed from the sea.}
+
+Industry was laid out along the rivers so that factories could draw water and discharge waste: SITE on the Lyari since the 1940s, and Korangi on the Malir. Workers settled close by, often in the floodplains and along the storm drains, the cheapest land near work and the first to flood.
+
+The wealthiest neighbourhoods, Clifton and DHA, sit on the coast to the south, partly on land reclaimed from the sea, upwind in the sea breeze from the south-west and away from the river mouths. Land, water, air and risk are sorted together: the city's rivers show who it was built for.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: OpenStreetMap rivers and land use, the UTM grid, and the water and sewage figures from the Sindh government and KWSC as reported by Dawn and Express Tribune.}
+
+Rivers, industrial land and military land are from OpenStreetMap, measured on the UTM zone 42 North grid in which the map is drawn. Water supply and sewage figures are from the Sindh government and the Karachi Water and Sewerage Corporation, as reported by Dawn and Express Tribune in 2025 and 2026. Wind direction is the south-westerly sea breeze of Karachi's afternoons from March to October.
+
+The analysis and its code are open at github.com/AhmadAmmar.
