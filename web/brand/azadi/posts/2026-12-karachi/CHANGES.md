@@ -1,0 +1,202 @@
+
+## 2026-11-22 01:58:58
+
+first recorded version
+
+## 2026-11-22 01:59:46
+
+```diff
+--- before
++++ after
+@@ -5 +5 @@
+-% allow: most
++% allow: most, high
+@@ -36 +36 @@
+-The darkest areas hold more than 800 people per hectare, a block of 100 by 100 metres. The densest town, {{densest_town}}, averages {{densest_per_ha}} people per hectare of built-up land. The dense core runs from Saddar, the old centre near the port, north to North Karachi and west to Orangi, much of which began as informal settlements, called katchi abadis, built by migrants on government land without services.
++The darkest areas hold more than 800 people per hectare, a square of 100 by 100 metres; {{densest_town}} averages {{densest_per_ha}}. The dense core runs from Saddar, the old centre by the port, north to North Karachi and west to Orangi, which began as a katchi abadi, a settlement built without services on government land.
+@@ -38 +38 @@
+-The two blue lines are the Lyari and Malir rivers, which are dry for most of the year and carry the city's sewage and storm water to the sea.
++The blue lines are the Lyari and Malir rivers, dry for most of the year, which carry sewage and storm water to the sea.
+@@ -49 +49 @@
+-Households without piped water buy it from tankers, at many times the piped price, often filled from the same network. K-IV, a project to bring 650 million more gallons a day from Keenjhar, was proposed in the early 2000s; its first phase, 260 million gallons, is now due in December 2029.
++Households without piped water buy it from tankers, which are filled at hydrants supplied by the same network. K-IV, a project to bring 650 million more gallons a day from Keenjhar, was proposed in the early 2000s; its first phase, 260 million gallons, is now due in December 2029.
+@@ -57 +57 @@
+-The city's two official landfills, Gond Pass in the west and Jam Chakro in the north, shown as black squares, receive waste from transfer stations across the city. The Sindh Solid Waste Management Board estimates that Karachi produces about 14,800 tonnes of waste a day; between 8,500 and 13,000 tonnes are reported to reach the landfills, and the rest is dumped or burned in streets, open plots and drains.
++Karachi produces about 14,800 tonnes of waste a day, the Sindh Solid Waste Management Board estimates; 8,500 to 13,000 tonnes reach the two official landfills, Gond Pass and Jam Chakro, the black squares, and the rest is dumped or burned in streets, plots and drains.
+@@ -59 +59 @@
+-The three treatment plants, shown as yellow circles, were designed to treat more than 300 million gallons of sewage a day combined, but treat about 35. The Lyari and Malir rivers, shown in blue, carry the rest to the sea through the harbour and the creeks east of Korangi.
++The three sewage treatment plants, yellow, were designed for more than 300 million gallons a day but treat about 35. The Lyari and Malir rivers carry the rest to the sea.
+@@ -75 +75 @@
+-\alt{Text slide on Karachi's rain floods: 484 millimetres of rain fell in August 2020, the wettest August since 1931; storm drains blocked by waste and buildings overflowed, and about 7,500 families were later removed from homes along three drains, many still not rehoused.}
++\alt{Text slide on Karachi's rain floods: 484 millimetres of rain fell in August 2020, the wettest August since 1931; storm drains blocked by waste and buildings overflowed, and about 7,500 families were later removed from homes along three drains, most still waiting to be rehoused in 2023.}
+@@ -87 +87 @@
+-The map shows the temperature of the ground surface, not the air, on clear afternoons from April to June. The bare rocky hills and desert around the city, dark red, are hottest, above 48°C. Inside the city the ground averages {{lst_urban_mean}}°C, and about {{heat_pop45_today_m}} million people live where it exceeds 45°C; only {{tree_share_pct}}% of the built-up area has tree cover, by the European Space Agency's 2021 land-cover map.
++The map shows the temperature of the ground surface, not the air, from April to June. Bare hills around the city are hottest, above 48°C; inside the city the ground averages {{lst_urban_mean}}°C, {{heat_pop45_today_m}} million people live where it exceeds 45°C, and trees cover {{tree_share_pct}}% of built-up land.
+@@ -89 +89 @@
+-Heat is most dangerous when the air is also humid, because sweat cannot cool the body. In June 2015 a heatwave killed more than 1,200 people in Karachi. Climate models project that days when the wet-bulb temperature, which combines heat and humidity, reaches 31°C will rise from about {{wet_bulb_days_hist}} a year in 1995 to 2014 to about {{wet_bulb_days_2041}} a year in 2041 to 2060 under moderate emissions.
++Humid heat is deadliest, because sweat cannot cool the body: in June 2015 a heatwave killed more than 1,200 people here. Days with a wet-bulb temperature, a measure of heat and humidity together, of 31°C are projected to rise from about {{wet_bulb_days_hist}} a year in 1995–2014 to {{wet_bulb_days_2041}} in 2041–2060 under moderate emissions.
+@@ -97 +97 @@
+-The European Sentinel-1 satellites measure, by radar, how far the ground moves between passes. From January 2023 to January 2025, the dark red area around Korangi and Landhi, along the Malir River, sank by more than 10 millimetres a year, about four times the uncertainty of the measurement; {{sink_pop_gt10_k}} people live on the {{sink_km2_gt10}} square kilometres sinking that fast. Areas shown in cream moved by less than 5 millimetres a year, which these two years of data cannot distinguish from no movement.
++The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the dark red area around Korangi and Landhi, along the Malir River, sank by more than 10 millimetres a year, four times the measurement's uncertainty; {{sink_pop_gt10_k}} people live on these {{sink_km2_gt10}} square kilometres. Cream areas moved less than 5 millimetres a year, too little to detect in two years.
+@@ -99 +99 @@
+-The most common cause of such sinking is the pumping of groundwater, which compacts the clay layers it is drawn from; in Karachi, private boreholes and tanker filling points pump where piped water does not reach. This is an inference from the pattern, not yet tested with well records.
++Such sinking is usually caused by pumping groundwater, which compacts the clay it is drawn from. In Karachi that is likely, where boreholes replace piped water, but it is not yet tested with well records.
+@@ -104 +104 @@
+-\alt{Map of Karachi's coast. Dark blue shows land below high tide today, about 15 square kilometres, mostly creeks and mangroves; light blue shows land that would be below high tide in 2100 under high emissions with the land sinking 10 millimetres a year, about 327 square kilometres along the harbour, Korangi and the creeks.}
++\alt{Map of Karachi's coast. Dark blue shows land below high tide today, about 15 square kilometres, mostly creeks and mangroves; light blue shows land that would be below high tide in 2100 under the highest-emission scenario with the land sinking 10 millimetres a year, about 327 square kilometres along the harbour, Korangi and the creeks.}
+@@ -107 +107 @@
+-Dark blue shows land lying below the level of an ordinary high tide today and connected to the sea, about {{sea_today_km2}} square kilometres, mostly creeks and mangrove, shown green. Light blue shows where the sea would reach by 2100 if emissions stay high and the land sinks 10 millimetres a year, as parts of Korangi already do: about {{sea_2100_km2}} square kilometres, home to about {{sea_2100_pop}} people today. Under moderate emissions and no sinking the figure is {{sea_245_km2_sub0}} square kilometres.
++Dark blue is land below an ordinary high tide today and open to the sea, {{sea_today_km2}} square kilometres, mostly creeks and mangrove, in green. Light blue is where high tide would reach in 2100 under the IPCC's highest-emission scenario if the land sinks 10 millimetres a year, as parts of Korangi do: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people today. With moderate emissions and no sinking it is {{sea_245_km2_sub0}}.
+@@ -109 +109 @@
+-The model ignores sea walls and drains, so it shows where defences will be needed, not where flooding is certain. The mangroves along the coast reduce waves and storm surge, but the Sindh Forest Department reported that Karachi's mangroves shrank from about 2,000 to 1,800 hectares between 2010 and 2023, largely to land allotted for construction.
++The model ignores sea walls and drains, so it shows where defences are needed. Mangroves weaken waves and storm surge, yet Karachi's shrank from about 2,000 to 1,800 hectares from 2010 to 2023, the Sindh Forest Department reported, mostly to land allotted for building.
+@@ -117 +117 @@
+-Only two bus rapid transit (BRT) lines, with their own lanes, operate: the Green Line, opened in 2021, and the short Orange Line, opened in 2022, shown in red. About {{transit_today_pct}} of Karachi's people live within 800 metres, a ten-minute walk, of one of their stations. Everyone else depends on crowded minibuses, motorcycles and rickshaws, which add to traffic and air pollution.
++Only two bus rapid transit (BRT) lines, with their own lanes, operate, shown in red: the Green Line since 2021 and the short Orange Line since 2022. {{transit_today_pct}} of Karachi's people live within 800 metres, a ten-minute walk, of a station; the rest rely on minibuses, motorcycles and rickshaws, which add to traffic and air pollution.
+@@ -119 +119 @@
+-If the committed lines, shown dashed, including the revived Karachi Circular Railway, are built, that share would rise to about {{transit_committed_pct}}. A network designed to follow where people live and work, which we drew in our Karachi analysis, would reach about {{transit_plan_pct}}.
++Building the committed lines, dashed, including the revived Karachi Circular Railway, would raise that share to {{transit_committed_pct}}; a network following where people live and work, drawn in our Karachi analysis, would reach {{transit_plan_pct}}.
+```
+
+## 2026-11-22 02:00:33
+
+```diff
+--- before
++++ after
+@@ -22 +22 @@
+-\kicker{Karachi · one city, many problems}
++\kicker{Karachi · one city, eight problems}
+@@ -32 +32 @@
+-\title{Nineteen million people, packed tight}
++\title{Nineteen million people}
+@@ -99 +99 @@
+-Such sinking is usually caused by pumping groundwater, which compacts the clay it is drawn from. In Karachi that is likely, where boreholes replace piped water, but it is not yet tested with well records.
++Pumping groundwater compacts the clay it is drawn from and has caused such sinking in Jakarta, Mexico City and Lahore. It is the likely cause here, where boreholes replace piped water, but is not yet tested with well records.
+@@ -113 +113 @@
+-\title{Few people live near fast public transport}
++\title{One in eight lives near fast public transport}
+```
+
+## 2026-11-22 02:01:11
+
+```diff
+--- before
++++ after
+@@ -53 +53 @@
+-\title{Where the water comes from and the waste goes}
++\title{Water in, waste out}
+```
+
+## 2026-11-22 02:02:23
+
+```diff
+--- before
++++ after
+@@ -57 +57 @@
+-Karachi produces about 14,800 tonnes of waste a day, the Sindh Solid Waste Management Board estimates; 8,500 to 13,000 tonnes reach the two official landfills, Gond Pass and Jam Chakro, the black squares, and the rest is dumped or burned in streets, plots and drains.
++Karachi produces about 14,800 tonnes of waste a day, by the Sindh Solid Waste Management Board's estimate; 8,500 to 13,000 tonnes reach the two landfills, the black squares, and the rest is dumped or burned in streets and drains.
+```
+
+## 2026-11-22 02:03:22
+
+```diff
+--- before
++++ after
+@@ -83 +83 @@
+-\title{Bare ground and concrete store the heat}
++\title{Where the ground is hottest}
+@@ -93 +93 @@
+-\title{Parts of Karachi are sinking}
++\title{Where Karachi is sinking}
+@@ -97 +97 @@
+-The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the dark red area around Korangi and Landhi, along the Malir River, sank by more than 10 millimetres a year, four times the measurement's uncertainty; {{sink_pop_gt10_k}} people live on these {{sink_km2_gt10}} square kilometres. Cream areas moved less than 5 millimetres a year, too little to detect in two years.
++The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the dark red area around Korangi and Landhi, along the Malir River, sank more than 10 millimetres a year, four times the measurement error; {{sink_pop_gt10_k}} people live on these {{sink_km2_gt10}} square kilometres. Cream areas moved less than 5 millimetres a year, too little to detect.
+@@ -103 +103 @@
+-\title{The sea will reach further inland}
++\title{Where the sea will reach}
+@@ -107 +107 @@
+-Dark blue is land below an ordinary high tide today and open to the sea, {{sea_today_km2}} square kilometres, mostly creeks and mangrove, in green. Light blue is where high tide would reach in 2100 under the IPCC's highest-emission scenario if the land sinks 10 millimetres a year, as parts of Korangi do: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people today. With moderate emissions and no sinking it is {{sea_245_km2_sub0}}.
++Dark blue is land below an ordinary high tide today and open to the sea, {{sea_today_km2}} square kilometres, mostly creeks and mangrove, in green. Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario if the land sinks 10 millimetres a year, as parts of Korangi do: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. With moderate emissions and no sinking it is {{sea_245_km2_sub0}}.
+@@ -109 +109 @@
+-The model ignores sea walls and drains, so it shows where defences are needed. Mangroves weaken waves and storm surge, yet Karachi's shrank from about 2,000 to 1,800 hectares from 2010 to 2023, the Sindh Forest Department reported, mostly to land allotted for building.
++The model ignores sea walls and drains, so it shows where defences are needed. Mangroves weaken waves and surge, yet Karachi's shrank from 2,000 to 1,800 hectares in 2010–2023, mostly to land allotted for building (Sindh Forest Department).
+@@ -113 +113 @@
+-\title{One in eight lives near fast public transport}
++\title{Transit for one in eight}
+```
+
+## 2026-11-22 02:03:51
+
+```diff
+--- before
++++ after
+@@ -97 +97 @@
+-The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the dark red area around Korangi and Landhi, along the Malir River, sank more than 10 millimetres a year, four times the measurement error; {{sink_pop_gt10_k}} people live on these {{sink_km2_gt10}} square kilometres. Cream areas moved less than 5 millimetres a year, too little to detect.
++The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the dark red area around Korangi and Landhi, along the Malir River, sank more than 10 millimetres a year, four times the measurement error; {{sink_pop_gt10_k}} people live on these {{sink_km2_gt10}} square kilometres.
+@@ -105 +105 @@
+-\source{Connected-bathtub model on the Copernicus GLO-30 and FABDEM terrain; IPCC AR6 sea level at the Karachi tide gauge; ESA WorldCover 2021; azadi.asia analysis}
++\source{Connected-bathtub model on the Copernicus GLO-30 and FABDEM terrain; IPCC AR6 sea level at the Karachi tide gauge; ESA WorldCover 2021; mangrove area Sindh Forest Department; azadi.asia analysis}
+@@ -109 +109 @@
+-The model ignores sea walls and drains, so it shows where defences are needed. Mangroves weaken waves and surge, yet Karachi's shrank from 2,000 to 1,800 hectares in 2010–2023, mostly to land allotted for building (Sindh Forest Department).
++The model ignores sea walls and drains, so it shows where defences are needed. Mangroves weaken waves and surge, yet Karachi's shrank from 2,000 to 1,800 hectares in 2010–2023, mostly to land allotted for building.
+```
+
+## 2026-11-22 02:04:07
+
+```diff
+--- before
++++ after
+@@ -105 +105 @@
+-\source{Connected-bathtub model on the Copernicus GLO-30 and FABDEM terrain; IPCC AR6 sea level at the Karachi tide gauge; ESA WorldCover 2021; mangrove area Sindh Forest Department; azadi.asia analysis}
++\source{Bathtub model on GLO-30 and FABDEM terrain; IPCC AR6 sea level, Karachi gauge; ESA WorldCover 2021; mangrove area Sindh Forest Department}
+```
+
+## 2026-11-22 02:04:28
+
+```diff
+--- before
++++ after
+@@ -107 +107 @@
+-Dark blue is land below an ordinary high tide today and open to the sea, {{sea_today_km2}} square kilometres, mostly creeks and mangrove, in green. Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario if the land sinks 10 millimetres a year, as parts of Korangi do: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. With moderate emissions and no sinking it is {{sea_245_km2_sub0}}.
++Dark blue is land below an ordinary high tide today, {{sea_today_km2}} square kilometres, mostly creeks and mangrove, in green. Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario with the land sinking 10 millimetres a year, as in Korangi: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. With moderate emissions and no sinking it is {{sea_245_km2_sub0}}.
+```
+
+## 2026-11-22 02:04:56
+
+```diff
+--- before
++++ after
+@@ -107 +107 @@
+-Dark blue is land below an ordinary high tide today, {{sea_today_km2}} square kilometres, mostly creeks and mangrove, in green. Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario with the land sinking 10 millimetres a year, as in Korangi: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. With moderate emissions and no sinking it is {{sea_245_km2_sub0}}.
++Dark blue lies below an ordinary high tide today: {{sea_today_km2}} square kilometres, mostly creeks and mangrove (green). Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario if land sinks 10 millimetres a year, as in Korangi: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. With moderate emissions and no sinking it is {{sea_245_km2_sub0}}.
+```
+
+## 2026-11-22 02:05:28
+
+```diff
+--- before
++++ after
+@@ -107 +107 @@
+-Dark blue lies below an ordinary high tide today: {{sea_today_km2}} square kilometres, mostly creeks and mangrove (green). Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario if land sinks 10 millimetres a year, as in Korangi: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. With moderate emissions and no sinking it is {{sea_245_km2_sub0}}.
++Dark blue lies below an ordinary high tide today: {{sea_today_km2}} square kilometres, mostly creeks and mangrove (green). Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario if land sinks 10 millimetres a year, as in Korangi: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. Without sinking, at moderate emissions: {{sea_245_km2_sub0}}.
+```
+
+## 2026-11-22 02:05:55
+
+```diff
+--- before
++++ after
+@@ -107 +107 @@
+-Dark blue lies below an ordinary high tide today: {{sea_today_km2}} square kilometres, mostly creeks and mangrove (green). Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario if land sinks 10 millimetres a year, as in Korangi: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. Without sinking, at moderate emissions: {{sea_245_km2_sub0}}.
++Dark blue lies below high tide today: {{sea_today_km2}} square kilometres, mostly creeks and mangrove (green). Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario if land sinks 10 millimetres a year, as in Korangi: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. Without sinking, at moderate emissions: {{sea_245_km2_sub0}}.
+```
+
+## 2026-11-22 02:08:28
+
+```diff
+--- before
++++ after
+@@ -135 +135 @@
+-The drains flood because waste and buildings block them, so the first fix is to collect every district's waste, including from katchi abadis, before it reaches a drain. Families living along the nullahs should be rehoused nearby before clearing, with title to the new homes, as the Supreme Court ordered in 2021, so that clearing the drains does not make the poorest pay for the city's flooding.
++The drains flood because waste and buildings block them, so the first fix is to collect every district's waste, including from katchi abadis, before it reaches a drain. Families living along the nullahs should be rehoused before clearing, as the Supreme Court ordered, so that clearing the drains does not make the poorest pay for the city's flooding.
+```
