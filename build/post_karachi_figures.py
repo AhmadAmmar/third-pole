@@ -654,15 +654,31 @@ HARBOUR = (66.92, 67.04, 24.80, 24.88)       # Lyari mouth, Machar Colony, the h
 KCREEK = (67.08, 67.26, 24.76, 24.85)        # Korangi Creek, Ibrahim Hyderi, Rehri Goth
 
 
+EXTRA_PLACES = {  # OpenStreetMap Nominatim, 2026-11-22: town centroids, or the named stop / road for villages and beaches
+    "Ibrahim Hyderi": (67.1359, 24.7975), "Sea View": (67.0605, 24.7722), "Keamari": (66.9841, 24.8219),
+    "Mauripur": (66.9115, 24.8796), "Manghopir": (67.0311, 24.9957), "Baldia": (66.9614, 24.9188),
+    "SITE": (67.0065, 24.9132), "Gulberg": (67.0652, 24.9382), "Mai Kolachi": (67.01, 24.839), "Kakri": (66.9993, 24.8563)}
+
+
 def name_places(ax, names, size=11):
     """Label OSM place nodes by name (first match), for zoomed maps."""
     import json as _j
     d = _j.load(open(Path.home() / "AppData/Local/Temp/claude/a37d9ee43acbb737/14ca0ab5-91c1-45ba-acb8-d861975d564a/scratchpad/k_places.json", encoding="utf-8"))
+    nm = lambda e: e["tags"].get("name:en") or e["tags"].get("name", "")
+    rank = {"suburb": 0, "quarter": 1, "neighbourhood": 2}
     for want in names:
-        e = next((e for e in d["elements"] if (e["tags"].get("name:en") or e["tags"].get("name", "")).startswith(want)), None)
-        if e:
-            x, y = utm(e["lon"], e["lat"]); ax.plot(x, y, "o", ms=4, color=INK, zorder=12)
-            ax.text(x + 150, y + 120, want, fontsize=size, path_effects=HALO, zorder=13)
+        # exact name first, then the largest place type, then the shortest name; the label is the full name used,
+        # never the search word ("Saddar" once matched a housing society in Gulshan, "Jamshed" was Jamshed Quarters)
+        squash = lambda t: t.lower().replace(" ", "").replace("-", "")
+        hits = ([e for e in d["elements"] if nm(e) == want] or [e for e in d["elements"] if squash(nm(e)) == squash(want)]
+                or [e for e in d["elements"] if nm(e).startswith(want + " ")])
+        if not hits and want in EXTRA_PLACES:                # Nominatim points for places with no OSM place node
+            lon, lat = EXTRA_PLACES[want]; hits = [{"lon": lon, "lat": lat, "tags": {"name": want, "place": "suburb"}}]
+        if not hits:
+            print(f"  place not found: {want}"); continue
+        e = min(hits, key=lambda e: (nm(e) != want, rank.get(e["tags"].get("place"), 3), len(nm(e))))
+        x, y = utm(e["lon"], e["lat"]); ax.plot(x, y, "o", ms=4, color=INK, zorder=12)
+        ax.text(x + 150, y + 120, nm(e), fontsize=size, path_effects=HALO, zorder=13)
 
 
 def streams_layers():
@@ -702,8 +718,8 @@ def choked(nb):
     ax.imshow(np.where(ch & (fb == 0), 1, np.nan), extent=ext, cmap=ListedColormap(["#2f5d7c"]), zorder=4, interpolation="nearest")
     ax.imshow(np.where(ch & (fb > 0), 1, np.nan), extent=ext, cmap=ListedColormap([MADDER]), zorder=5, interpolation="nearest")
     finish(ax, win, towns=False)
-    name_places(ax, ["Lyari Town", "Orangi Town", "Gulshan-e-Iqbal Block 13", "Liaquatabad", "Nazimabad", "SITE", "Sohrab Goth",
-                     "Gulberg", "Saddar", "Jamshed", "Manghopir", "Baldia", "Machar Colony", "New Karachi"])
+    name_places(ax, ["Lyari Town", "Orangi Town", "Gulshan-e-Iqbal Block 13", "Liaquatabad", "Nazimabad", "SITE", "Sohrab Goth", "Jamshed Quarters", "Saddar Bazaar",
+                     "Gulberg", "Manghopir", "Baldia", "Machar Colony"])
     for c, t in (("#2f5d7c", "natural stream, still open"), (MADDER, "natural stream, now under buildings"), ("#e7dcc6", "built up by 2020")):
         ax.scatter([], [], marker="s", s=130, color=c, label=t)
     ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=11, ncol=2)
