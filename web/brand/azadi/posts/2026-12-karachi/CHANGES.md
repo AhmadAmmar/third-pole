@@ -223,3 +223,68 @@ first recorded version
 -The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the ground under Mansehra Colony and Landhi Sector 21 sank about 15 millimetres a year, and under Gulistan-e-Malir, Shah Faisal Colony and Bagh-e-Korangi 11 to 15, along the Malir River; {{sink_pop_gt10_k}} people live where it sank more than 10.
 +The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the ground under Mansehra Colony and Landhi Sector 21 sank about 15 millimetres a year, and under Gulistan-e-Malir, Shah Faisal Colony and Bagh-e-Korangi 11 to 15; {{sink_pop_gt10_k}} people live where it sank more than 10.
 ```
+
+## 2026-11-22 02:26:58
+
+```diff
+--- before
++++ after
+@@ -14 +14 @@
+-Karachi is home to about {{pop_2020_m}} million people, and its problems are connected. It gets about half the water it needs, so households buy from tankers; most of its sewage reaches the sea untreated; its storm drains are blocked by waste and buildings, so heavy rain floods the city; and parts of the city sink by more than 10 millimetres a year while the sea rises.
++Karachi is home to about {{pop_now_m}} million people, and its problems are connected. It gets about half the water it needs, so households buy from tankers; most of its sewage reaches the sea untreated; its storm drains are blocked by waste and buildings, so heavy rain floods the city; and parts of the city sink by more than 10 millimetres a year while the sea rises.
+@@ -26 +26 @@
+-Karachi, Pakistan's largest city and only major port, holds about {{pop_2020_m}} million people by the Global Human Settlement Layer's 2020 estimate, and about {{pop_2030_m}} million by 2030. Each of its problems makes the others worse: water that is not piped is pumped from the ground, which makes the land sink; waste blocks the storm drains, so rain floods the streets; and sewage, untreated, flows into the creeks where mangroves once protected the coast.
++Karachi, Pakistan's largest city and only major port, counted {{census_2023_m}} million people in the 2023 census and, growing at the census rate of {{growth_pct}}% a year, holds about {{pop_now_m}} million in {{pop_year}}. Each of its problems makes the others worse: water that is not piped is pumped from the ground, which makes the land sink; waste blocks the storm drains, so rain floods the streets; and sewage, untreated, flows into the creeks where mangroves once protected the coast.
+@@ -32 +32 @@
+-\title{Nineteen million people}
++\title{{{pop_now_m}} million people}
+@@ -34 +34 @@
+-\source{GHSL population 2020 on a 100 m grid; town boundaries HDX COD-AB; azadi.asia analysis}
++\source{2023 census total grown to {{pop_year}}, spread by the GHSL 100 m pattern; town boundaries HDX COD-AB; azadi.asia}
+@@ -90,0 +91,10 @@
++\slide{figure}{fig_dust_map.png}
++\kicker{Air · dust}
++\title{Summer brings dust}
++\alt{Map of the UV aerosol index from Sentinel-5P for May to July 2019 to 2025 over Pakistan's south. The index is highest over the Balochistan coast near Gwadar, the Kirthar hills west of the Indus and Sindh, the sources of the dust that reaches Karachi.}
++\source{Sentinel-5P UV absorbing aerosol index and MODIS MAIAC aerosol optical depth, monthly means 2019–2025, 0.1° grid}
++
++Haze over Karachi, measured as aerosol optical depth, the share of sunlight blocked by particles, peaks in {{aod_peak_month}} at {{aod_peak}}, four times its {{aod_low_month}} low of {{aod_low}}. The bars of the index shown here, which rise for dust and smoke because they absorb ultraviolet light, peak in May to July, when hot winds lift dust from the bare Kirthar hills, the Balochistan coast and dry Sindh.
++
++Monsoon humidity also swells particles in July. Dust adds to the city's own pollution: nitrogen dioxide from traffic, the port and industry averages {{no2_karachi}} micromoles per square metre over Karachi, against {{no2_lahore}} over Lahore.
++
+@@ -115 +125 @@
+-\source{Lines OpenStreetMap and government plans; GHSL population 2020; azadi.asia analysis}
++\source{Lines OpenStreetMap and government plans; population census 2023 grown to {{pop_year}}; azadi.asia analysis}
+@@ -153 +163 @@
+-Population is from the Global Human Settlement Layer (2020) on a 100-metre grid, and town boundaries from the UN Humanitarian Data Exchange. Surface temperature is the Landsat 8 and 9 median for April to June 2019 to 2024; tree and mangrove cover from ESA WorldCover 2021; wet-bulb days from ten NASA NEX-GDDP-CMIP6 climate models. Ground movement is from Sentinel-1 radar, January 2023 to January 2025, processed with HyP3 and MintPy. Sea level combines IPCC AR6 projections at the Karachi tide gauge with Copernicus GLO-30 and FABDEM terrain. Landfills, rivers and transit lines are from OpenStreetMap.
++Population is the 2023 census total for Karachi Division, grown to {{pop_year}} at the 2017–2023 census rate and spread over a 100-metre grid by the Global Human Settlement Layer's pattern; censuses in Karachi are disputed as undercounts, so these are lower bounds; and town boundaries from the UN Humanitarian Data Exchange. Surface temperature is the Landsat 8 and 9 median for April to June 2019 to 2024; tree and mangrove cover from ESA WorldCover 2021; wet-bulb days from ten NASA NEX-GDDP-CMIP6 climate models. Ground movement is from Sentinel-1 radar, January 2023 to January 2025, processed with HyP3 and MintPy. Sea level combines IPCC AR6 projections at the Karachi tide gauge with Copernicus GLO-30 and FABDEM terrain. Landfills, rivers and transit lines are from OpenStreetMap.
+```
+
+## 2026-11-22 02:29:03
+
+```diff
+--- before
++++ after
+@@ -93 +93 @@
+-\title{Summer brings dust}
++\title{Dust from May to July}
+@@ -97 +97 @@
+-Haze over Karachi, measured as aerosol optical depth, the share of sunlight blocked by particles, peaks in {{aod_peak_month}} at {{aod_peak}}, four times its {{aod_low_month}} low of {{aod_low}}. The bars of the index shown here, which rise for dust and smoke because they absorb ultraviolet light, peak in May to July, when hot winds lift dust from the bare Kirthar hills, the Balochistan coast and dry Sindh.
++Haze over Karachi, the share of sunlight blocked by particles, peaks in {{aod_peak_month}} at {{aod_peak}}, four times its {{aod_low_month}} level of {{aod_low}}. The map shows where it comes from: an index that rises for dust, which absorbs ultraviolet light, is highest from May to July over the bare Kirthar hills, the Balochistan coast and dry Sindh, when hot winds lift it.
+@@ -99 +99 @@
+-Monsoon humidity also swells particles in July. Dust adds to the city's own pollution: nitrogen dioxide from traffic, the port and industry averages {{no2_karachi}} micromoles per square metre over Karachi, against {{no2_lahore}} over Lahore.
++The city adds its own: nitrogen dioxide from traffic, the port and industry averages {{no2_karachi}} micromoles per square metre over Karachi, against {{no2_lahore}} over Lahore.
+@@ -129 +129 @@
+-The Red Line along University Road, under construction since 2022 and repeatedly delayed, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network following where people live and work, drawn in our Karachi analysis, would reach {{transit_plan_pct}}.
++The Red Line along University Road, under construction since 2022, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network following where people live and work, drawn in our Karachi analysis, would reach {{transit_plan_pct}}.
+```
+
+## 2026-11-22 02:29:44
+
+```diff
+--- before
++++ after
+@@ -129 +129 @@
+-The Red Line along University Road, under construction since 2022, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network following where people live and work, drawn in our Karachi analysis, would reach {{transit_plan_pct}}.
++The Red Line along University Road, under construction since 2022, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network drawn around where people live and work would reach {{transit_plan_pct}}.
+```

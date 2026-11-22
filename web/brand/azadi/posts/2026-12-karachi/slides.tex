@@ -11,7 +11,7 @@
 %   mangroves (Karachi coast): about 2,000 ha in 2010 to 1,800 ha (Sindh Forest Department, Senate briefing, Dawn 2023)
 
 \caption{
-Karachi is home to about {{pop_2020_m}} million people, and its problems are connected. It gets about half the water it needs, so households buy from tankers; most of its sewage reaches the sea untreated; its storm drains are blocked by waste and buildings, so heavy rain floods the city; and parts of the city sink by more than 10 millimetres a year while the sea rises.
+Karachi is home to about {{pop_now_m}} million people, and its problems are connected. It gets about half the water it needs, so households buy from tankers; most of its sewage reaches the sea untreated; its storm drains are blocked by waste and buildings, so heavy rain floods the city; and parts of the city sink by more than 10 millimetres a year while the sea rises.
 
 This post maps each problem with satellite and government data and sets out what has been shown to work. It opens a series that will give each problem its own post.
 }
@@ -23,15 +23,15 @@ This post maps each problem with satellite and government data and sets out what
 \title{Karachi's problems are connected}
 \alt{Cover slide titled Karachi's problems are connected. Text introduces a series mapping Karachi's water, sewage, waste, flooding, heat, sinking land, sea level and transport problems and their fixes.}
 
-Karachi, Pakistan's largest city and only major port, holds about {{pop_2020_m}} million people by the Global Human Settlement Layer's 2020 estimate, and about {{pop_2030_m}} million by 2030. Each of its problems makes the others worse: water that is not piped is pumped from the ground, which makes the land sink; waste blocks the storm drains, so rain floods the streets; and sewage, untreated, flows into the creeks where mangroves once protected the coast.
+Karachi, Pakistan's largest city and only major port, counted {{census_2023_m}} million people in the 2023 census and, growing at the census rate of {{growth_pct}}% a year, holds about {{pop_now_m}} million in {{pop_year}}. Each of its problems makes the others worse: water that is not piped is pumped from the ground, which makes the land sink; waste blocks the storm drains, so rain floods the streets; and sewage, untreated, flows into the creeks where mangroves once protected the coast.
 
 This post maps each problem with satellite and government data, then sets out the fixes that the evidence supports. Each problem will get its own post in this series.
 
 \slide{figure}{fig_people.png}
 \kicker{Karachi · where people live}
-\title{Nineteen million people}
+\title{{{pop_now_m}} million people}
 \alt{Map of Karachi's population density in 2020. The densest areas, above 800 people per hectare, run from Saddar north through Liaquatabad to North Karachi and west to Orangi; Korangi and Malir form separate dense clusters to the east.}
-\source{GHSL population 2020 on a 100 m grid; town boundaries HDX COD-AB; azadi.asia analysis}
+\source{2023 census total grown to {{pop_year}}, spread by the GHSL 100 m pattern; town boundaries HDX COD-AB; azadi.asia}
 
 The darkest areas hold more than 800 people per hectare, a square of 100 by 100 metres; {{densest_town}} averages {{densest_per_ha}}. The dense core runs from Saddar, the old centre by the port, north to North Karachi and west to Orangi, which began as a katchi abadi, a settlement built without services on government land.
 
@@ -88,6 +88,16 @@ The map shows the temperature of the ground surface, not the air, from April to 
 
 Humid heat is deadliest, because sweat cannot cool the body: in June 2015 a heatwave killed more than 1,200 people here. Days with a wet-bulb temperature, a measure of heat and humidity together, of 31°C are projected to rise from about {{wet_bulb_days_hist}} a year in 1995–2014 to {{wet_bulb_days_2041}} in 2041–2060 under moderate emissions.
 
+\slide{figure}{fig_dust_map.png}
+\kicker{Air · dust}
+\title{Dust from May to July}
+\alt{Map of the UV aerosol index from Sentinel-5P for May to July 2019 to 2025 over Pakistan's south. The index is highest over the Balochistan coast near Gwadar, the Kirthar hills west of the Indus and Sindh, the sources of the dust that reaches Karachi.}
+\source{Sentinel-5P UV absorbing aerosol index and MODIS MAIAC aerosol optical depth, monthly means 2019–2025, 0.1° grid}
+
+Haze over Karachi, the share of sunlight blocked by particles, peaks in {{aod_peak_month}} at {{aod_peak}}, four times its {{aod_low_month}} level of {{aod_low}}. The map shows where it comes from: an index that rises for dust, which absorbs ultraviolet light, is highest from May to July over the bare Kirthar hills, the Balochistan coast and dry Sindh, when hot winds lift it.
+
+The city adds its own: nitrogen dioxide from traffic, the port and industry averages {{no2_karachi}} micromoles per square metre over Karachi, against {{no2_lahore}} over Lahore.
+
 \slide{figure}{fig_sinking.png}
 \kicker{Land · sinking}
 \title{Where Karachi is sinking}
@@ -112,11 +122,11 @@ The model ignores sea walls and drains, so it shows where defences are needed. M
 \kicker{Transport · getting to work}
 \title{Transit for one in eight}
 \alt{Map of Karachi's transit. Only the Green Line and a short Orange Line bus rapid transit operate, in red; dashed lines show committed and planned lines including the Karachi Circular Railway. Shading shows areas with more than 150 people per hectare.}
-\source{Lines OpenStreetMap and government plans; GHSL population 2020; azadi.asia analysis}
+\source{Lines OpenStreetMap and government plans; population census 2023 grown to {{pop_year}}; azadi.asia analysis}
 
 Only two bus rapid transit (BRT) lines, with their own lanes, operate, shown in red: the Green Line since 2021 and the short Orange Line since 2022. {{transit_today_pct}} of Karachi's people live within 800 metres, a ten-minute walk, of a station; the rest rely on minibuses, motorcycles and rickshaws, which add to traffic and air pollution.
 
-The Red Line along University Road, under construction since 2022 and repeatedly delayed, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network following where people live and work, drawn in our Karachi analysis, would reach {{transit_plan_pct}}.
+The Red Line along University Road, under construction since 2022, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network drawn around where people live and work would reach {{transit_plan_pct}}.
 
 \slide{text}{}
 \kicker{Fixes · water and sewage}
@@ -150,6 +160,6 @@ Where the land sinks, the government should measure groundwater levels and regis
 \title{Where these numbers come from}
 \alt{Text slide listing sources: GHSL population, Landsat surface temperature, Sentinel-1 radar, Copernicus terrain and IPCC sea level, ESA WorldCover, OpenStreetMap, and government figures for water, sewage, waste and mangroves reported by Dawn and Express Tribune.}
 
-Population is from the Global Human Settlement Layer (2020) on a 100-metre grid, and town boundaries from the UN Humanitarian Data Exchange. Surface temperature is the Landsat 8 and 9 median for April to June 2019 to 2024; tree and mangrove cover from ESA WorldCover 2021; wet-bulb days from ten NASA NEX-GDDP-CMIP6 climate models. Ground movement is from Sentinel-1 radar, January 2023 to January 2025, processed with HyP3 and MintPy. Sea level combines IPCC AR6 projections at the Karachi tide gauge with Copernicus GLO-30 and FABDEM terrain. Landfills, rivers and transit lines are from OpenStreetMap.
+Population is the 2023 census total for Karachi Division, grown to {{pop_year}} at the 2017–2023 census rate and spread over a 100-metre grid by the Global Human Settlement Layer's pattern; censuses in Karachi are disputed as undercounts, so these are lower bounds; and town boundaries from the UN Humanitarian Data Exchange. Surface temperature is the Landsat 8 and 9 median for April to June 2019 to 2024; tree and mangrove cover from ESA WorldCover 2021; wet-bulb days from ten NASA NEX-GDDP-CMIP6 climate models. Ground movement is from Sentinel-1 radar, January 2023 to January 2025, processed with HyP3 and MintPy. Sea level combines IPCC AR6 projections at the Karachi tide gauge with Copernicus GLO-30 and FABDEM terrain. Landfills, rivers and transit lines are from OpenStreetMap.
 
 Water, sewage, waste, flood and mangrove figures are government figures as reported by Dawn and Express Tribune from 2023 to 2026; where sources disagree we give the range. The Karachi analysis and its code are open at github.com/AhmadAmmar.

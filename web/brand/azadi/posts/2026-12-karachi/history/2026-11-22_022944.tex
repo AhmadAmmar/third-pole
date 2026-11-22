@@ -1,0 +1,165 @@
+% azadi.asia post: Karachi, its problems and their fixes (overview of the Karachi series).
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-karachi --watch
+% Figures and numbers: python build/post_karachi_figures.py (reads commons-city outputs/karachi).
+% Lines starting with % are notes and are not printed.
+% allow: most, high
+% Quoted figures and their sources (ranges where sources disagree):
+%   water: 650 MGD supplied vs 1,300 demand (Sindh CM, July 2025); KWSC 550 vs 1,200; K-IV phase I 260 MGD, now due Dec 2029 (Dawn, Tribune 2026)
+%   sewage: about 460 MGD generated, about 35 MGD treated (KWSC study, Express Tribune, Sept 2026); TP-I 100, TP-III 180 MGD design
+%   waste: about 14,800 tonnes a day (SSWMB, Dawn Dec 2025); 8,500-13,000 reach landfill (SSWMB-sourced)
+%   rain: 484 mm in August 2020, wettest August since 1931 (PMD); about 7,500 families removed along Gujjar, Orangi, Mehmoodabad nullahs (Dawn 2023)
+%   mangroves (Karachi coast): about 2,000 ha in 2010 to 1,800 ha (Sindh Forest Department, Senate briefing, Dawn 2023)
+
+\caption{
+Karachi is home to about {{pop_now_m}} million people, and its problems are connected. It gets about half the water it needs, so households buy from tankers; most of its sewage reaches the sea untreated; its storm drains are blocked by waste and buildings, so heavy rain floods the city; and parts of the city sink by more than 10 millimetres a year while the sea rises.
+
+This post maps each problem with satellite and government data and sets out what has been shown to work. It opens a series that will give each problem its own post.
+}
+\keywords{Karachi, Sindh, water crisis, K-IV, sewage, solid waste, urban flooding, nullahs, heatwave, mangroves, sea level rise, land subsidence, BRT, Karachi Circular Railway, urban planning}
+\tags{Karachi, Pakistan, ClimateJustice, UrbanPlanning, Water}
+
+\slide{cover}{}
+\kicker{Karachi · one city, eight problems}
+\title{Karachi's problems are connected}
+\alt{Cover slide titled Karachi's problems are connected. Text introduces a series mapping Karachi's water, sewage, waste, flooding, heat, sinking land, sea level and transport problems and their fixes.}
+
+Karachi, Pakistan's largest city and only major port, counted {{census_2023_m}} million people in the 2023 census and, growing at the census rate of {{growth_pct}}% a year, holds about {{pop_now_m}} million in {{pop_year}}. Each of its problems makes the others worse: water that is not piped is pumped from the ground, which makes the land sink; waste blocks the storm drains, so rain floods the streets; and sewage, untreated, flows into the creeks where mangroves once protected the coast.
+
+This post maps each problem with satellite and government data, then sets out the fixes that the evidence supports. Each problem will get its own post in this series.
+
+\slide{figure}{fig_people.png}
+\kicker{Karachi · where people live}
+\title{{{pop_now_m}} million people}
+\alt{Map of Karachi's population density in 2020. The densest areas, above 800 people per hectare, run from Saddar north through Liaquatabad to North Karachi and west to Orangi; Korangi and Malir form separate dense clusters to the east.}
+\source{2023 census total grown to {{pop_year}}, spread by the GHSL 100 m pattern; town boundaries HDX COD-AB; azadi.asia}
+
+The darkest areas hold more than 800 people per hectare, a square of 100 by 100 metres; {{densest_town}} averages {{densest_per_ha}}. The dense core runs from Saddar, the old centre by the port, north to North Karachi and west to Orangi, which began as a katchi abadi, a settlement built without services on government land.
+
+The blue lines are the Lyari and Malir rivers, dry for most of the year, which carry sewage and storm water to the sea.
+
+\slide{number}{}
+\kicker{Water · supply}
+\number{half}
+\unit{of the water Karachi needs reaches it by pipe}
+\source{Sindh Chief Minister to the federal water minister, July 2025; KWSC figures reported by Dawn and Express Tribune, 2025–2026}
+\alt{Large word half on dark blue: Karachi receives about 550 to 650 million gallons of water a day against a demand of 1,200 to 1,300, and the K-IV project to add more has been delayed to 2029.}
+
+Karachi's water utility, the Karachi Water and Sewerage Corporation (KWSC), receives about 550 to 650 million gallons a day, mostly by canal and pipeline from Keenjhar Lake, 120 kilometres east on the Indus, against a demand that it and the Sindh government put at 1,200 to 1,300 million gallons. Part of the piped water is also lost to leaking mains and illegal connections before it reaches homes.
+
+Households without piped water buy it from tankers, which are filled at hydrants supplied by the same network. K-IV, a project to bring 650 million more gallons a day from Keenjhar, was proposed in the early 2000s; its first phase, 260 million gallons, is now due in December 2029.
+
+\slide{figure}{fig_waste.png}
+\kicker{Water, sewage and waste · the network}
+\title{Water in, waste out}
+\alt{Map of Karachi showing its two official landfills, Gond Pass in the west and Jam Chakro in the north, three sewage treatment plants, TP-I at SITE, TP-II at Mehmoodabad and TP-III at Mauripur, the Lyari and Malir rivers reaching the sea, and an arrow to Keenjhar Lake, the main water source.}
+\source{Landfills and rivers OpenStreetMap; treatment plants placed at their neighbourhoods; GHSL built-up area; azadi.asia}
+
+Karachi produces about 14,800 tonnes of waste a day, by the Sindh Solid Waste Management Board's estimate; 8,500 to 13,000 tonnes reach the two landfills, the black squares, and the rest is dumped or burned in streets and drains.
+
+The three sewage treatment plants, yellow, were designed for more than 300 million gallons a day but treat about 35. The Lyari and Malir rivers carry the rest to the sea.
+
+\slide{number}{}
+\kicker{Sewage · the sea}
+\number{92%}
+\unit{of Karachi's sewage reaches the sea untreated}
+\source{KWSC study reported by Express Tribune, September 2026: about 460 million gallons a day generated, about 35 treated}
+\alt{Large number 92% on dark blue: about 425 of the 460 million gallons of sewage Karachi produces each day reach the Arabian Sea untreated.}
+
+Of about 460 million gallons of sewage that Karachi produces each day, about 35 million are treated, so about 425 million gallons, 92 per cent, flow untreated through open drains and the Lyari and Malir rivers into the harbour and the coastal creeks. The same drains carry street waste, so the sewage arrives with plastic.
+
+Untreated sewage lowers the oxygen in coastal water, harms fisheries on which coastal villages depend, and pollutes the beaches where Karachi's residents go to escape the heat. Phase I of TP-I is being built to treat 35 million gallons a day at first, rising to its design capacity of 100.
+
+\slide{text}{}
+\kicker{Floods · rain and drains}
+\title{Why rain floods Karachi}
+\alt{Text slide on Karachi's rain floods: 484 millimetres of rain fell in August 2020, the wettest August since 1931; storm drains blocked by waste and buildings overflowed, and about 7,500 families were later removed from homes along three drains, most still waiting to be rehoused in 2023.}
+
+In August 2020 the Pakistan Meteorological Department recorded 484 millimetres of rain in Karachi, the wettest August since records began in 1931, and streets and homes across the city flooded for days. Rain should drain through the nullahs, the open storm channels such as the Gujjar, Orangi and Mehmoodabad nullahs, but these are narrowed by houses built along and over them and choked by solid waste that is never collected, so they overflow in heavy rain.
+
+After the 2020 floods the Supreme Court ordered the drains cleared. Dawn reported that about 7,500 families were removed from homes along those three nullahs; the court also ordered that they be rehoused, but in 2023 most were still waiting. The people displaced were among the city's poorest, while the uncollected waste that also blocks the drains comes from the whole city.
+
+\slide{figure}{fig_heat.png}
+\kicker{Heat · the ground}
+\title{Where the ground is hottest}
+\alt{Map of ground surface temperature in Karachi, April to June 2019 to 2024. The bare rocky hills and desert around the city are hottest, above 48 degrees; inside the city, dense and industrial towns reach 44 to 46 degrees and the coast is coolest.}
+\source{Landsat 8 and 9 surface temperature, median of April to June 2019–2024; azadi.asia analysis}
+
+The map shows the temperature of the ground surface, not the air, from April to June. Bare hills around the city are hottest, above 48°C; inside the city the ground averages {{lst_urban_mean}}°C, {{heat_pop45_today_m}} million people live where it exceeds 45°C, and trees cover {{tree_share_pct}}% of built-up land.
+
+Humid heat is deadliest, because sweat cannot cool the body: in June 2015 a heatwave killed more than 1,200 people here. Days with a wet-bulb temperature, a measure of heat and humidity together, of 31°C are projected to rise from about {{wet_bulb_days_hist}} a year in 1995–2014 to {{wet_bulb_days_2041}} in 2041–2060 under moderate emissions.
+
+\slide{figure}{fig_dust_map.png}
+\kicker{Air · dust}
+\title{Dust from May to July}
+\alt{Map of the UV aerosol index from Sentinel-5P for May to July 2019 to 2025 over Pakistan's south. The index is highest over the Balochistan coast near Gwadar, the Kirthar hills west of the Indus and Sindh, the sources of the dust that reaches Karachi.}
+\source{Sentinel-5P UV absorbing aerosol index and MODIS MAIAC aerosol optical depth, monthly means 2019–2025, 0.1° grid}
+
+Haze over Karachi, the share of sunlight blocked by particles, peaks in {{aod_peak_month}} at {{aod_peak}}, four times its {{aod_low_month}} level of {{aod_low}}. The map shows where it comes from: an index that rises for dust, which absorbs ultraviolet light, is highest from May to July over the bare Kirthar hills, the Balochistan coast and dry Sindh, when hot winds lift it.
+
+The city adds its own: nitrogen dioxide from traffic, the port and industry averages {{no2_karachi}} micromoles per square metre over Karachi, against {{no2_lahore}} over Lahore.
+
+\slide{figure}{fig_sinking.png}
+\kicker{Land · sinking}
+\title{Where Karachi is sinking}
+\alt{Map of ground movement in Karachi from Sentinel-1 radar, 2023 to 2025. Korangi and Landhi in the east, near the Malir River, sink by more than 10 millimetres a year, up to 30 in places; most of the city shows no detectable change.}
+\source{Sentinel-1 radar interferometry, January 2023 to January 2025, processed with HyP3 and MintPy; relative to the Mulri hills west of Orangi; azadi.asia analysis}
+
+The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the ground under Mansehra Colony and Landhi Sector 21 sank about 15 millimetres a year, and under Gulistan-e-Malir, Shah Faisal Colony and Bagh-e-Korangi 11 to 15; {{sink_pop_gt10_k}} people live where it sank more than 10.
+
+Pumping groundwater compacts the clay it is drawn from and has caused such sinking in Jakarta, Mexico City and Lahore. It is the likely cause here, where boreholes replace piped water, but is not yet tested with well records.
+
+\slide{figure}{fig_sea.png}
+\kicker{Coast · the sea}
+\title{Where the sea will reach}
+\alt{Map of Karachi's coast. Dark blue shows land below high tide today, about 15 square kilometres, mostly creeks and mangroves; light blue shows land that would be below high tide in 2100 under the highest-emission scenario with the land sinking 10 millimetres a year, about 327 square kilometres along the harbour, Korangi and the creeks.}
+\source{Bathtub model on GLO-30 and FABDEM terrain; IPCC AR6 sea level, Karachi gauge; ESA WorldCover 2021; mangrove area Sindh Forest Department}
+
+Dark blue lies below high tide today: {{sea_today_km2}} square kilometres, mostly creeks and mangrove (green). Light blue is where it would reach in 2100 under the IPCC's highest-emission scenario if land sinks 10 millimetres a year, as in Korangi: {{sea_2100_km2}} square kilometres, home to {{sea_2100_pop}} people. Without sinking, at moderate emissions: {{sea_245_km2_sub0}}.
+
+The model ignores sea walls and drains, so it shows where defences are needed. Mangroves weaken waves and surge, yet Karachi's shrank from 2,000 to 1,800 hectares in 2010–2023, mostly to land allotted for building.
+
+\slide{figure}{fig_transit.png}
+\kicker{Transport · getting to work}
+\title{Transit for one in eight}
+\alt{Map of Karachi's transit. Only the Green Line and a short Orange Line bus rapid transit operate, in red; dashed lines show committed and planned lines including the Karachi Circular Railway. Shading shows areas with more than 150 people per hectare.}
+\source{Lines OpenStreetMap and government plans; population census 2023 grown to {{pop_year}}; azadi.asia analysis}
+
+Only two bus rapid transit (BRT) lines, with their own lanes, operate, shown in red: the Green Line since 2021 and the short Orange Line since 2022. {{transit_today_pct}} of Karachi's people live within 800 metres, a ten-minute walk, of a station; the rest rely on minibuses, motorcycles and rickshaws, which add to traffic and air pollution.
+
+The Red Line along University Road, under construction since 2022, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network drawn around where people live and work would reach {{transit_plan_pct}}.
+
+\slide{text}{}
+\kicker{Fixes · water and sewage}
+\title{Fix the pipes before adding water}
+\alt{Text slide on water and sewage fixes: reduce leakage and illegal connections, meter and regulate tankers, complete K-IV, and build neighbourhood sewers and treatment plants as the Orangi Pilot Project showed.}
+
+More water from Keenjhar will not reach homes while the network leaks and is tapped illegally. Measuring the water entering and leaving each district, repairing mains, and licensing and metering tanker filling points would recover part of the lost supply and show where it goes. K-IV's first phase should be finished and connected to the districts that receive least.
+
+For sewage, Orangi has shown a cheaper way. Since 1980 the Orangi Pilot Project has helped residents of each lane to build and pay for their own sewers, while the government builds the main drains; residents have built sewers to more than 100,000 homes this way. Treatment plants are useful only when sewers deliver sewage to them, so TP-I, TP-II and TP-III need trunk sewers finished and money for operation, not only construction.
+
+\slide{text}{}
+\kicker{Fixes · waste, drains and coast}
+\title{Collect the waste, keep the drains open, protect the coast}
+\alt{Text slide on fixes for waste, drains and coast: collect waste from every district so it does not block drains, rehouse families before clearing drains, protect and replant mangroves, and stop allotting coastal land.}
+
+The drains flood because waste and buildings block them, so the first fix is to collect every district's waste, including from katchi abadis, before it reaches a drain. Families living along the nullahs should be rehoused before clearing, as the Supreme Court ordered, so that clearing the drains does not make the poorest pay for the city's flooding.
+
+On the coast, the Sindh Forest Department and local communities have replanted mangroves across the Indus delta since the 2000s. Protecting Karachi's remaining mangroves from allotment for construction, and replanting along the creeks east of Korangi, would reduce storm surge where the land is sinking.
+
+\slide{text}{}
+\kicker{Fixes · heat, sinking and transport}
+\title{Shade the city, stop overpumping, move people}
+\alt{Text slide on fixes for heat, sinking and transport: extend the heat action plan and plant shade trees in dense towns; monitor groundwater pumping where land sinks; build the committed transit lines and connect them with feeder buses.}
+
+After the 2015 heatwave Karachi adopted a heat action plan, with warnings, cooling centres and hospital preparation. Planting shade trees and adding open space in the densest towns, where tree cover is lowest, would lower surface temperatures where most people live.
+
+Where the land sinks, the government should measure groundwater levels and register the boreholes and tanker filling points that pump there, and replace the pumped water with piped supply. For transport, finishing the committed BRT lines and the Circular Railway, with feeder buses to the stations, would give most residents a fast route to work and reduce traffic and its pollution.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: GHSL population, Landsat surface temperature, Sentinel-1 radar, Copernicus terrain and IPCC sea level, ESA WorldCover, OpenStreetMap, and government figures for water, sewage, waste and mangroves reported by Dawn and Express Tribune.}
+
+Population is the 2023 census total for Karachi Division, grown to {{pop_year}} at the 2017–2023 census rate and spread over a 100-metre grid by the Global Human Settlement Layer's pattern; censuses in Karachi are disputed as undercounts, so these are lower bounds; and town boundaries from the UN Humanitarian Data Exchange. Surface temperature is the Landsat 8 and 9 median for April to June 2019 to 2024; tree and mangrove cover from ESA WorldCover 2021; wet-bulb days from ten NASA NEX-GDDP-CMIP6 climate models. Ground movement is from Sentinel-1 radar, January 2023 to January 2025, processed with HyP3 and MintPy. Sea level combines IPCC AR6 projections at the Karachi tide gauge with Copernicus GLO-30 and FABDEM terrain. Landfills, rivers and transit lines are from OpenStreetMap.
+
+Water, sewage, waste, flood and mangrove figures are government figures as reported by Dawn and Express Tribune from 2023 to 2026; where sources disagree we give the range. The Karachi analysis and its code are open at github.com/AhmadAmmar.

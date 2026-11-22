@@ -1,0 +1,17 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Who the sea wall is for, introducing a post on which parts of Karachi to protect from the sea, where to retreat, and how to plan the city as a commons.
+
+Slide 2: Map of Karachi's coast. Red blocks, to retreat from by 2100, include the fishing villages of Rehri Goth and Baba Island and parts of Korangi; blue blocks, to protect, include DHA Phase 8, Korangi's D Area and Machar Colony; green shows mangroves to keep as commons; dashed outlines show mostly empty private housing schemes in the north-east; triangles mark the best sites to rebuild on.
+
+Slide 3: Text slide explaining that scoring land by property value protects wealthy reclaimed land and moves fishing villages, whose livelihood is the sea, and that the coast should instead be planned with the fishing communities who depend on it.
+
+Slide 4: Text slide proposing that Karachi's mangroves and creeks be held in common and managed by fishing communities, with no further land allotment on the coast, because mangroves protect the city from storm surge.
+
+Slide 5: Large number 79 square kilometres on dark blue: the area of Bahria Town Karachi, of which 4.8 square kilometres was built over in 2021, while families displaced from the coast and the nullahs wait for homes.
+
+Slide 6: Text slide proposing community land trusts and public housing on land above the 2100 flood levels, near rail, built with the communities who move, and keeping households together.
+
+Slide 7: Text slide proposing water as a public right with tanker markets replaced by piped supply, shade trees and parks along the rivers, and free, frequent public transport.
+
+Slide 8: Text slide listing sources: the commons-city triage of Karachi, ESA WorldCover, OpenStreetMap, the Sindh Forest Department, and court and news reports on Bahria Town and the nullah removals.
