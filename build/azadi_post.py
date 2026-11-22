@@ -11,6 +11,9 @@ numbers.json; lines starting with % are ignored.
 Post-level fields (anywhere outside a slide, before the first \slide): \caption{...} (the Instagram caption,
 paragraphs separated by blank lines) and \tags{one, two, three} (up to five; written as hashtags). Every build writes
 caption.txt from them and rebuilds all_slides.jpg, every slide on one page, whenever any slide changed.
+\keywords{a, b, c} (at most 15) adds a bracketed keyword line to the caption: Instagram search reads plain words, and
+posts carry at most five hashtags. lt{...} on each slide is its alt text (what the slide shows and its finding),
+collected into alt_text.txt; a build lists slides that have none.
 
 Outputs per slide NN: instagram/NN.png at 1080 x 1350 (Instagram portrait size: upload these), instagram/jpg/NN.jpg (same, JPEG),
 large/NN.png at 2160 x 2700 (web, print, talks) and svg/NN.svg (vector, editable). Old layout files (NN.png, NN_ig.*) are not used.
@@ -46,7 +49,13 @@ def parse(text, numbers):
         raise KeyError(f"numbers.json has no value for: {sorted(set(missing))}")
     head, *chunks = re.split(r"^\\slide", text, flags=re.M)
     meta = {}
-    c = re.search(r"\\caption\{(.*?)\}\s*(?=\\tags|\Z)", head, flags=re.S)
+    c = re.search(r"\\caption\{(.*?)\}\s*(?=\\tags|\\keywords|\Z)", head, flags=re.S)
+    kw = re.search(r"\\keywords\{([^}]*)\}", head)
+    if kw:
+        words = [x.strip() for x in kw.group(1).split(",") if x.strip()]
+        if len(words) > 15:
+            raise ValueError("keep keywords to 15 or fewer: long lists read as spam")
+        meta["keywords"] = words
     if c:
         meta["caption"] = "\n\n".join(" ".join(p.split()) for p in re.split(r"\n\s*\n", c.group(1)) if p.strip())
     t = re.search(r"\\tags\{([^}]*)\}", head)
@@ -60,7 +69,7 @@ def parse(text, numbers):
         m = re.match(r"\{(\w+)\}\{([^}]*)\}", chunk)
         s = {"type": m.group(1), "figure": m.group(2).strip()}
         body = chunk[m.end():]
-        for field in ("kicker", "title", "source", "number", "unit"):
+        for field in ("kicker", "title", "source", "number", "unit", "alt"):
             f = re.search(r"\\" + field + r"\{((?:[^{}]|\{[^{}]*\})*)\}", body)
             if f:
                 s[field] = f.group(1).strip(); body = body.replace(f.group(0), "")
@@ -203,7 +212,15 @@ def build(post, force=False, renderer=None):
     slides, meta = parse(tex.read_text(encoding="utf-8"), numbers)
     if meta:
         tags = " ".join("#" + t for t in meta.get("tags", []))
-        (post / "caption.txt").write_text(meta.get("caption", "") + "\n\n" + tags + "\n", encoding="utf-8")
+        kw = ("\n\n[" + ", ".join(meta["keywords"]) + "]") if meta.get("keywords") else ""
+        (post / "caption.txt").write_text(meta.get("caption", "") + kw + "\n\n" + tags + "\n", encoding="utf-8")
+    alts = [f"Slide {n}: {s['alt']}" for n, s in enumerate(slides, 1) if s.get("alt")]
+    missing_alt = [n for n, s in enumerate(slides, 1) if not s.get("alt")]
+    if alts:
+        (post / "alt_text.txt").write_text("Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.\n\n"
+                                           + "\n\n".join(alts) + "\n", encoding="utf-8")
+    if missing_alt:
+        print(f"  alt text missing for slides {missing_alt}")
     cache_f = post / ".render_cache.json"; cache = json.loads(cache_f.read_text()) if cache_f.exists() and not force else {}
     own = renderer is None; r = renderer; done = []
     for n, s in enumerate(slides, 1):

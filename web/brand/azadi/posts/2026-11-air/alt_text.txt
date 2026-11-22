@@ -1,0 +1,23 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Smog has no border, on cream paper with a faint map of South Asia. Text explains that one haze covers Lahore, Amritsar and Delhi from late October to January, across the India-Pakistan border.
+
+Slide 2: Map of northern Pakistan and India on 6 November 2026. Brown shading shows thick haze from Multan through Lahore, Delhi and Agra to Patna; black dots mark crop fires on both sides of the border near Lahore and Amritsar.
+
+Slide 3: Chart of PM2.5 by month in Lahore and Delhi. Pollution is lowest in July and rises to about 226 and 185 micrograms per cubic metre in November; pale bars show air ventilation falling to its lowest from November to January.
+
+Slide 4: Large number 3.7 on dark blue: breathing Lahore's air in 2026 carried the mortality risk of 3.7 cigarettes a day, and Delhi's 3.9; text also gives about 7.6 and 7.9 years of life expectancy lost over a lifetime.
+
+Slide 5: Line chart of satellite fire detections each harvest, 2003 to 2025. India's Punjab and Haryana peak at 35,295 in 2021 and fall to 5,934 in 2025; Pakistan's Punjab rises from about 1,900 to about 3,800 a season.
+
+Slide 6: Large number 61% on dark blue: the share of harvest-season fires in India's Punjab and Haryana that burn in November, up from 24% in 2003 to 2008, when ventilation of the air is lower.
+
+Slide 7: Text slide explaining why Punjab grows rice on pumped groundwater: about 600 millimetres of rain a year, half of what rice consumes, guaranteed government purchase of rice, and free electricity for farm pumps since 1997; Pakistan's Punjab pumps the same aquifer.
+
+Slide 8: Text slide on the 2008 and 2009 laws in Punjab and Haryana that forbid transplanting rice before June, delaying the harvest and holding crop burning in November; the shift had begun before the laws.
+
+Slide 9: Line chart of groundwater storage measured by the GRACE satellites, 2002 to 2025. India's Punjab, Haryana and Delhi fall by about 88 centimetres of water; Pakistan's Punjab falls more slowly but faster since 2018.
+
+Slide 10: Text slide on what would reduce the smog: shared air monitoring across the India-Pakistan border, payment for using straw instead of burning it, support for crops that need less water, and controls on year-round sources.
+
+Slide 11: Text slide listing sources and methods: NASA MODIS fires and aerosol, OpenAQ ground monitors, ERA5 weather, GRACE groundwater satellites, the 2009 groundwater laws, and open code on GitHub.
