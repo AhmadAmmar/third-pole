@@ -1,0 +1,19 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Land and water, moving, introducing six zoomed maps of change in Bangladesh: river erosion, the Sundarbans, the Rohingya camps, shrimp ponds, Cyclone Remal and arsenic.
+
+Slide 2: Map of the Padma and Jamuna confluence from Aricha and Goalundo to Mawa and the Padma Bridge: red where land in 1988 to 1992 had become river by 2021 to 2025, light green where river had become new sandbar land, blue where water stayed.
+
+Slide 3: Map of the Jamuna river at Sirajganj and the Bangabandhu Bridge: wide braided channels with red where the river cut into land and green where new chars formed, the river narrowed at the bridge.
+
+Slide 4: Map of the northern Sundarbans from Khulna and the Rampal power plant to Mongla port: the mangrove forest in green to the south, rivers in blue, and red patches where vegetation present around 1990 is gone, mostly north of the forest around Rampal and Mongla.
+
+Slide 5: Map of the Kutupalong and Balukhali camps near Ukhia at 10-metre resolution: a large red area where hills covered with vegetation in early 2016 had been cleared by 2025, surrounded by remaining green forest.
+
+Slide 6: Map of Shyamnagar, Ashashuni, Paikgacha and Koyra in Satkhira and Khulna: large gold areas that were dry land around 1990 and are open water now, the shrimp and crab ponds that replaced rice fields, with rivers in blue.
+
+Slide 7: Map of the coast from Mongla to Khepupara and Barguna after Cyclone Remal in late May 2024: dark blue areas of new flooding inland of the coast and along rivers, light blue water that was there before.
+
+Slide 8: Text slide on arsenic in Bangladesh's groundwater: a 1998 to 1999 national survey found 27 percent of shallow wells above the national limit, exposing about 35 million people.
+
+Slide 9: Text slide listing sources: Landsat, Sentinel-2, Sentinel-1 and ESA WorldCover via Microsoft Planetary Computer, the CEGIS erosion records, UNESCO and IUCN on Rampal, studies of the camps, and the DPHE and BGS arsenic survey.

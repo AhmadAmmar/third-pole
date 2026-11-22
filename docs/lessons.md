@@ -17,3 +17,9 @@
   signed keys (site_*) for tables and map labels and positive keys (sinks_*) for sentences that carry the direction.
 - Map labels: never print the search word; print the full name of the place actually matched (exact match first,
   then largest place type). "Saddar" once landed on a housing society in Gulshan, and "Jamshed" was Jamshed Quarters.
+
+## Sentinel-2 reflectance offset (2026-11-22)
+- Since 25 January 2022 (processing baseline 04.00) Sentinel-2 L2A digital numbers carry +1000. Subtract it before any
+  index (NDVI, NDTI, MNDWI) when the dates reach 2022 or later, or comparisons with older images show false change:
+  the Cox's Bazar camps first showed 12,050 ha of "cleared" vegetation; with the offset removed, 2,771 ha, matching
+  published estimates. Check every new change number against a published figure before writing it into a slide.
