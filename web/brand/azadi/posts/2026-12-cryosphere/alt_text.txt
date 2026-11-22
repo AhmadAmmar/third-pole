@@ -1,0 +1,17 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Where the ice is changing, introducing maps of snow, glacial lakes, outburst floods and permafrost across the Third Pole.
+
+Slide 2: Map of the six mountain ranges of the Third Pole coloured by the change in days of snow cover per decade from 2001 to 2025: the Karakoram gaining 3.9 days, the Tian Shan losing 4.0, the Himalaya 2.6, the Pamirs 2.5, the Hindu Kush 1.9 and the Tibetan Plateau 1.7.
+
+Slide 3: Bar chart of the snow cover trend per range with 95 percent ranges, all crossing zero: the Karakoram positive, the other five negative.
+
+Slide 4: Map of glacial lakes across High Mountain Asia: blue dots for 10,342 lakes already present in 2008 and orange dots for 5,006 new lakes by 2017, concentrated along the Himalaya, south-east Tibet, the Karakoram, Hindu Kush and Tian Shan.
+
+Slide 5: Map of recorded glacial lake outburst floods in High Mountain Asia coloured by period: grey before 1990, orange 1990 to 2009 and dark red 2010 to 2025, clustered in the Karakoram around Gilgit, in inner Tibet, the Tian Shan near Bishkek and the Himalaya.
+
+Slide 6: Map of permafrost zones across the Third Pole: continuous permafrost in dark blue across the central Tibetan Plateau, the upper Tian Shan and the Pamirs, with discontinuous, sporadic and isolated permafrost in lighter blues around its edges and along the Himalaya and Karakoram.
+
+Slide 7: Text slide on reducing outburst flood risk: monitoring the largest and fastest-growing lakes by satellite, early-warning sensors and sirens downstream, lowering dangerous lakes, and keeping new building out of flood paths.
+
+Slide 8: Text slide listing sources: MODIS snow cover, ERA5-Land, the Hi-MAG glacial lake inventory, the Glacial Lake Outburst Flood Database, and the Obu et al. permafrost map.

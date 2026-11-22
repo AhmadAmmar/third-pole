@@ -1,0 +1,34 @@
+
+## 2026-11-22 05:59:58
+
+first recorded version
+
+## 2026-11-22 06:00:33
+
+```diff
+--- before
++++ after
+@@ -5,0 +6 @@
++% allow: high
+@@ -8 +9 @@
+-The Third Pole, the mountains and plateau from the Hindu Kush to Tibet, holds more ice than anywhere outside the polar regions, and it is changing. Lakes are forming where glaciers melt, outburst floods from them are recorded more each decade, the frozen ground of the plateau is warming, and snow is falling as rain more often. This post maps each, and says plainly where the evidence is strong and where it is not.
++The Third Pole, the mountains and plateau from the Hindu Kush to Tibet, holds more ice than anywhere outside the polar regions, and it is changing. Lakes are forming where glaciers melt, outburst floods from them are recorded more each decade, the frozen ground of the plateau is warming, and a smaller share of precipitation falls as snow. This post maps each, and says plainly where the evidence is strong and where it is not.
+@@ -20 +21 @@
+-Satellites now record how each is changing. Some signals are clear, others are not yet distinguishable from year-to-year variation.
++Satellites now record how each is changing. Lakes and permafrost show clear signals; snow cover does not yet stand out from its swings between years.
+@@ -28 +29 @@
+-Numbers are days of snow cover gained or lost per decade. Five ranges lose snow, from {{snow_tp}} days on the Tibetan Plateau to {{snow_ts}} in the Tian Shan, and the Karakoram gains {{snow_k}}. None of these changes is large enough to separate from the swings between years over 25 years: if snow cover had not changed, changes this size would still appear by chance in at least {{snow_pmin}} of such records.
++Numbers are days of snow cover a decade. Five ranges lose snow, from {{snow_tp}} days on the Tibetan Plateau to {{snow_ts}} in the Tian Shan; the Karakoram gains {{snow_k}}. None stands out from the swings between years: with no real change, trends this size would still appear in at least {{snow_pmin}} of such records.
+@@ -36 +37 @@
+-Each bar's black line is its 95% range; all cross zero. Meanwhile the warm season warms by {{warm_lo}} to {{warm_hi}} °C a decade across the ranges, and outside the Tibetan Plateau the share of precipitation falling as snow drops by {{snowfall_lo}} to {{snowfall_hi}} per cent a decade. Snow cover has so far held while its foundations, cold and snowfall, weaken.
++Each bar's black line is its 95% range; all cross zero. Meanwhile the warm season warms by {{warm_lo}} to {{warm_hi}} °C a decade across the ranges, and outside the Tibetan Plateau the share of precipitation falling as snow drops by {{snowfall_lo}} to {{snowfall_hi}} per cent a decade. Snow cover has held from 2001 to 2025 while its foundations, cold and snowfall, weaken.
+@@ -52 +53 @@
+-The database records {{glof_n}} outburst floods in the region since 1833, {{glof_2010}} of them since 2010, against {{glof_pre1990}} before 1990; better satellite detection explains part of that rise. The Karakoram records {{glof_k}}, inner Tibet {{glof_it}} and the western Tian Shan {{glof_wts}}; {{glof_pk}} were in Pakistan. Most burst from ice-dammed lakes, {{glof_ice}}, which form and fail again as glaciers surge.
++The database records {{glof_n}} outburst floods in the region since 1833, {{glof_2010}} of them since 2010, against {{glof_pre1990}} before 1990; better satellite detection explains part of that rise. The Karakoram records {{glof_k}}, inner Tibet {{glof_it}} and the western Tian Shan {{glof_wts}}; {{glof_pk}} were in Pakistan. {{glof_ice}} burst from lakes dammed by ice, which form and fail again as glaciers surge.
+@@ -57 +58 @@
+-\alt{Map of permafrost zones across the Third Pole: continuous permafrost in dark blue covering most of the Tibetan Plateau and high Tian Shan and Pamirs, with discontinuous, sporadic and isolated permafrost in lighter blues around its edges and along the Himalaya and Karakoram.}
++\alt{Map of permafrost zones across the Third Pole: continuous permafrost in dark blue across the central Tibetan Plateau, the upper Tian Shan and the Pamirs, with discontinuous, sporadic and isolated permafrost in lighter blues around its edges and along the Himalaya and Karakoram.}
+@@ -67 +68 @@
+-Most outburst floods cannot be prevented, but their harm can. Satellites can track every lake each year and flag the fastest-growing; sensors and sirens on the most dangerous ones give villages below minutes to an hour of warning. Engineers have lowered some lakes, such as Imja Tsho in Nepal, by cutting outlet channels.
++An outburst flood cannot always be prevented, but its harm can be reduced. Satellites can track every lake each year and flag the fastest-growing; sensors and sirens on the largest lakes below unstable slopes give villages minutes to an hour of warning. Engineers lowered Imja Tsho in Nepal in 2016 by cutting an outlet channel.
+```
