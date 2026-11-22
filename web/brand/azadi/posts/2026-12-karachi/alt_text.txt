@@ -12,26 +12,30 @@ Slide 5: Large number 92% on dark blue: about 425 of the 460 million gallons of 
 
 Slide 6: Text slide on Karachi's rain floods: 484 millimetres of rain fell in August 2020, the wettest August since 1931; storm drains blocked by waste and buildings overflowed, and about 7,500 families were later removed from homes along three drains, most still waiting to be rehoused in 2023.
 
-Slide 7: Map of Karachi with open water detected by Sentinel-1 radar after the July and August 2022 monsoon rains: in the Malir riverbed, on salt pans near Hawkes Bay and on fields at the city's edge, with little detected in the built-up streets.
+Slide 7: Map of Karachi with radar-detected open water after the 2020, 2022 and 2025 monsoons, mostly on salt pans, riverbeds and fields, and triangles at places news reports named as flooded in 2020 and 2025: underpasses, junctions and roads in central Karachi, Saddar, Shahrah-e-Faisal, Malir and Landhi, most of them red where the ground sits below its surroundings.
 
-Slide 8: Map of ground surface temperature in Karachi, April to June 2019 to 2024. The bare rocky hills and desert around the city are hottest, above 48 degrees; inside the city, dense and industrial towns reach 44 to 46 degrees and the coast is coolest.
+Slide 8: Map of Karachi with open water detected by Sentinel-1 radar after the July and August 2022 monsoon rains: in the Malir riverbed, on salt pans near Hawkes Bay and on fields at the city's edge, with little detected in the built-up streets.
 
-Slide 9: Two maps of ground temperature over Karachi from MODIS, May to June 2019 to 2024. At 1:30 pm the built city is paler, cooler than the bare land around it; at 1:30 am the dense core from Saddar to North Karachi is the darkest, warmest area.
+Slide 9: Map of ground surface temperature in Karachi, April to June 2019 to 2024. The bare rocky hills and desert around the city are hottest, above 48 degrees; inside the city, dense and industrial towns reach 44 to 46 degrees and the coast is coolest.
 
-Slide 10: Map of the UV aerosol index from Sentinel-5P for May to July 2019 to 2025 over Pakistan's south. The index is highest over the Balochistan coast near Gwadar, the Kirthar hills west of the Indus and Sindh, the sources of the dust that reaches Karachi.
+Slide 10: Two maps of ground temperature over Karachi from MODIS, May to June 2019 to 2024. At 1:30 pm the built city is paler, cooler than the bare land around it; at 1:30 am the dense core from Saddar to North Karachi is the darkest, warmest area.
 
-Slide 11: Map of ground movement in Karachi from Sentinel-1 radar, 2023 to 2025. Korangi and Landhi in the east, near the Malir River, sink by more than 10 millimetres a year, up to 30 in places; most of the city shows no detectable change.
+Slide 11: Map of the UV aerosol index from Sentinel-5P for May to July 2019 to 2025 over Pakistan's south. The index is highest over the Balochistan coast near Gwadar, the Kirthar hills west of the Indus and Sindh, the sources of the dust that reaches Karachi.
 
-Slide 12: Map of Karachi showing ground motion only where the radar measurement passed a consistency test, with grey where it failed, mostly on tidal flats and creeks. Labels give rates: Mansehra Colony minus 16, Qayyumabad minus 10, Machar Colony minus 6, DHA Phase 8 minus 5 and Surjani Town Sector 5 minus 3 millimetres a year.
+Slide 12: Map of ground movement in Karachi from Sentinel-1 radar, 2023 to 2025. Korangi and Landhi in the east, near the Malir River, sink by more than 10 millimetres a year, up to 30 in places; most of the city shows no detectable change.
 
-Slide 13: Map of Karachi's coast. Dark blue shows land below high tide today, about 15 square kilometres, mostly creeks and mangroves; light blue shows land that would be below high tide in 2100 under the highest-emission scenario with the land sinking 10 millimetres a year, about 327 square kilometres along the harbour, Korangi and the creeks.
+Slide 13: Map of downscaled groundwater storage trends over Pakistan, 2002 to 2025, falling fastest in Punjab and around Quetta, with blocky patterns from the satellite data, and Karachi at the coast near the Indus mouth showing a small decline.
 
-Slide 14: Map of Karachi's transit. Only the Green Line and a short Orange Line bus rapid transit operate, in red; dashed lines show committed and planned lines including the Karachi Circular Railway. Shading shows areas with more than 150 people per hectare.
+Slide 14: Map of Karachi showing ground motion only where the radar measurement passed a consistency test, with grey where it failed, mostly on tidal flats and creeks. Labels give rates: Mansehra Colony minus 16, Qayyumabad minus 10, Machar Colony minus 6, DHA Phase 8 minus 5 and Surjani Town Sector 5 minus 3 millimetres a year.
 
-Slide 15: Text slide on water and sewage fixes: reduce leakage and illegal connections, meter and regulate tankers, complete K-IV, and build neighbourhood sewers and treatment plants as the Orangi Pilot Project showed.
+Slide 15: Map of Karachi's coast. Dark blue shows land below high tide today, about 15 square kilometres, mostly creeks and mangroves; light blue shows land that would be below high tide in 2100 under the highest-emission scenario with the land sinking 10 millimetres a year, about 327 square kilometres along the harbour, Korangi and the creeks.
 
-Slide 16: Text slide on fixes for waste, drains and coast: collect waste from every district so it does not block drains, rehouse families before clearing drains, protect and replant mangroves, and stop allotting coastal land.
+Slide 16: Map of Karachi's transit. Only the Green Line and a short Orange Line bus rapid transit operate, in red; dashed lines show committed and planned lines including the Karachi Circular Railway. Shading shows areas with more than 150 people per hectare.
 
-Slide 17: Text slide on fixes for heat, sinking and transport: extend the heat action plan and plant shade trees in dense towns; monitor groundwater pumping where land sinks; build the committed transit lines and connect them with feeder buses.
+Slide 17: Text slide on water and sewage fixes: reduce leakage and illegal connections, meter and regulate tankers, complete K-IV, and build neighbourhood sewers and treatment plants as the Orangi Pilot Project showed.
 
-Slide 18: Text slide listing sources: GHSL population, Landsat surface temperature, Sentinel-1 radar, Copernicus terrain and IPCC sea level, ESA WorldCover, OpenStreetMap, and government figures for water, sewage, waste and mangroves reported by Dawn and Express Tribune.
+Slide 18: Text slide on fixes for waste, drains and coast: collect waste from every district so it does not block drains, rehouse families before clearing drains, protect and replant mangroves, and stop allotting coastal land.
+
+Slide 19: Text slide on fixes for heat, sinking and transport: extend the heat action plan and plant shade trees in dense towns; monitor groundwater pumping where land sinks; build the committed transit lines and connect them with feeder buses.
+
+Slide 20: Text slide listing sources: GHSL population, Landsat surface temperature, Sentinel-1 radar, Copernicus terrain and IPCC sea level, ESA WorldCover, OpenStreetMap, and government figures for water, sewage, waste and mangroves reported by Dawn and Express Tribune.

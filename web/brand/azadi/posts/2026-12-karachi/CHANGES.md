@@ -385,3 +385,75 @@ first recorded version
 -A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where construction scrambled its signal. Ours, from image pairs 24 to 48 days apart, measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
 +A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where construction scrambled its signal. Ours, from image pairs 24 to 48 days apart, measures them: DHA Phase 8 sinks about {{sinks_dha_phase_8}} millimetres a year and Machar Colony {{sinks_machar_colony}}.
 ```
+
+## 2026-11-22 05:20:30
+
+```diff
+--- before
++++ after
+@@ -80,0 +81,10 @@
++\slide{figure}{fig_flood_history.png}
++\kicker{Floods · where the water stands}
++\title{Karachi floods in its low ground}
++\alt{Map of Karachi with radar-detected open water after the 2020, 2022 and 2025 monsoons, mostly on salt pans, riverbeds and fields, and triangles at places news reports named as flooded in 2020 and 2025: underpasses, junctions and roads in central Karachi, Saddar, Shahrah-e-Faisal, Malir and Landhi, most of them red where the ground sits below its surroundings.}
++\source{Sentinel-1 radar, three events; places reported by Dawn, Geo, Dunya, Express Tribune, ARY and OCHA, geocoded with OpenStreetMap; FABDEM terrain}
++
++News reports named underpasses, junctions and roads under water in August 2020 and August 2025, from Liaquatabad and Nazimabad to Saddar, Shahrah-e-Faisal, Malir and Landhi. Of {{fr_n}} we could locate, {{fr_low}} sit below the ground within a kilometre around them, against half of places chosen at random: water runs to the low points and stays where drains are blocked.
++
++Radar, which sees floods through cloud, found {{flood_s1_2020_km2}}, {{flood_s1_2022_km2}} and {{flood_s1_2025_km2}} square kilometres of new open water in the three events, on salt pans, riverbeds and fields; it cannot see water between buildings.
++
+@@ -130,0 +141,10 @@
++\slide{figure}{fig_groundwater_region.png}
++\kicker{Water · under the ground}
++\title{What we know about the groundwater}
++\alt{Map of downscaled groundwater storage trends over Pakistan, 2002 to 2025, falling fastest in Punjab and around Quetta, with blocky patterns from the satellite data, and Karachi at the coast near the Indus mouth showing a small decline.}
++\source{GRACE and GRACE-FO, downscaled to 0.1° (south-asia-groundwater); no public well records for Karachi}
++
++The GRACE satellites weigh the water underground; downscaled, they suggest Karachi's store fell by about {{gw_karachi}} centimetres of water a year since 2002, with a range of {{gw_karachi_lo}} to {{gw_karachi_hi}}. For Sindh as a whole the trend, {{gw_sindh}}, cannot be told apart from zero, and the blocks on the map show the satellites' coarse grid.
++
++Karachi publishes no groundwater-level records. The clearest evidence of pumping is the sinking ground around Korangi and Landhi, where boreholes and tanker hydrants draw water the pipes do not deliver.
++
+```
+
+## 2026-11-22 05:21:45
+
+```diff
+--- before
++++ after
+@@ -5 +5 @@
+-% allow: most, high
++% allow: low, most, high
+@@ -83 +83 @@
+-\title{Karachi floods in its low ground}
++\title{Where water stands}
+@@ -87,3 +87,3 @@
+-News reports named underpasses, junctions and roads under water in August 2020 and August 2025, from Liaquatabad and Nazimabad to Saddar, Shahrah-e-Faisal, Malir and Landhi. Of {{fr_n}} we could locate, {{fr_low}} sit below the ground within a kilometre around them, against half of places chosen at random: water runs to the low points and stays where drains are blocked.
+-
+-Radar, which sees floods through cloud, found {{flood_s1_2020_km2}}, {{flood_s1_2022_km2}} and {{flood_s1_2025_km2}} square kilometres of new open water in the three events, on salt pans, riverbeds and fields; it cannot see water between buildings.
++Triangles are places news reports named flooded in 2020 and 2025, from Liaquatabad to Saddar, Shahrah-e-Faisal and Malir. Of {{fr_n}}, {{fr_low}} sit below the ground around them, red, against half of random places: water runs to low points and stays where drains are blocked.
++
++Blue is open water radar saw after three monsoons, on salt pans, riverbeds and fields; radar cannot see water between buildings.
+@@ -143 +143 @@
+-\title{What we know about the groundwater}
++\title{The water underground}
+@@ -147,3 +147,3 @@
+-The GRACE satellites weigh the water underground; downscaled, they suggest Karachi's store fell by about {{gw_karachi}} centimetres of water a year since 2002, with a range of {{gw_karachi_lo}} to {{gw_karachi_hi}}. For Sindh as a whole the trend, {{gw_sindh}}, cannot be told apart from zero, and the blocks on the map show the satellites' coarse grid.
+-
+-Karachi publishes no groundwater-level records. The clearest evidence of pumping is the sinking ground around Korangi and Landhi, where boreholes and tanker hydrants draw water the pipes do not deliver.
++The GRACE satellites weigh water underground; downscaled, they put Karachi's change since 2002 at about {{gw_karachi}} centimetres of water a year (range {{gw_karachi_lo}} to {{gw_karachi_hi}}). For Sindh the trend cannot be told from zero; the blocks show the satellites' coarse grid.
++
++Karachi publishes no well records. The clearest sign of pumping is the sinking ground of Korangi and Landhi, where boreholes and tanker hydrants draw what the pipes do not deliver.
+```
+
+## 2026-11-22 05:22:15
+
+```diff
+--- before
++++ after
+@@ -85 +85 @@
+-\source{Sentinel-1 radar, three events; places reported by Dawn, Geo, Dunya, Express Tribune, ARY and OCHA, geocoded with OpenStreetMap; FABDEM terrain}
++\source{Sentinel-1 radar; places from Dawn, Geo, Dunya, Express Tribune, ARY, OCHA; FABDEM terrain}
+@@ -145 +145 @@
+-\source{GRACE and GRACE-FO, downscaled to 0.1° (south-asia-groundwater); no public well records for Karachi}
++\source{GRACE and GRACE-FO downscaled to 0.1° (south-asia-groundwater)}
+```

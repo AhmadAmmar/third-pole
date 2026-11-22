@@ -836,6 +836,68 @@ def bahria_vision(nb):
     nb["n_sites"] = str(len(rs)); nb["site_residents"] = f"{rs.residents_at_15k.iloc[0]:,.0f}"
 
 
+def flood_history(nb):
+    """Three monsoon events seen by Sentinel-1 radar (new open water, sea excluded) and the places news reports named
+    as flooded in 2020 and 2025, marked by whether they sit below the ground around them (FABDEM, 1.1 km window)."""
+    from scipy import ndimage
+    fig, ax, win = base((10, 6.0))
+    for name, col, z in (("flood_s1_2020", "#7fa7c9", 5), ("flood_s1_2022", "#2c5d8a", 6), ("flood_s1_2025", "#16324f", 7)):
+        try:
+            d, ext = img(name)
+        except FileNotFoundError:
+            continue
+        f = d["flood"].astype(bool) & ~on_grid(sea_mask(), d["transform"], d["flood"].shape)
+        ax.imshow(np.where(f, 1, np.nan), extent=ext(f), cmap=ListedColormap([col]), zorder=z, interpolation="nearest")
+        nb[name + "_km2"] = f"{f.sum() * 400 / 1e6:.0f}"
+    z, b = band("layers_terrain.tif", "elev_fabdem"); zf = np.nan_to_num(z, nan=np.nanmean(z))
+    rel = zf - ndimage.uniform_filter(zf, 11)
+    g = pd.read_csv(CC / "flood_reports.csv").dropna(subset=["lon"]).drop_duplicates("query")
+    low = []
+    for _, q in g.iterrows():
+        x, y = utm(q.lon, q.lat); c, r = int((x - b.left) / 100), int((b.top - y) / 100)
+        low.append(rel[r, c] < 0)
+        ax.plot(x, y, "v" if q.event == 2025 else "^", ms=11, mfc=MADDER if rel[r, c] < 0 else PAPER, mec=INK, mew=1.4, zorder=12)
+    finish(ax, win); places(ax)
+    for c, t in (("#7fa7c9", "radar: open water, August 2020"), ("#2c5d8a", "July–August 2022"), ("#16324f", "August 2025")):
+        ax.scatter([], [], marker="s", s=130, color=c, label=t)
+    ax.plot([], [], "^", ms=10, mfc=MADDER, mec=INK, ls="", label="reported flooded 2020, on low ground")
+    ax.plot([], [], "v", ms=10, mfc=MADDER, mec=INK, ls="", label="reported flooded 2025, on low ground")
+    ax.plot([], [], "v", ms=10, mfc=PAPER, mec=INK, ls="", label="reported flooded, not on low ground")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=11, ncol=2)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.17); fig.savefig(POST / "fig_flood_history.png", dpi=220); plt.close(fig)
+    nb["fr_n"] = str(len(low)); nb["fr_low"] = str(int(sum(low))); nb["fr_low_pct"] = f"{np.mean(low) * 100:.0f}%"
+
+
+def groundwater_region(nb):
+    """Downscaled groundwater storage trend (south-asia-groundwater 10_downscale.py, 0.1 degree), Pakistan and the
+    lower Indus, with Karachi marked; a model estimate where GRACE itself cannot resolve Sindh."""
+    import xarray as xr
+    d = xr.open_dataset(DEV / "south-asia-groundwater/data/processed/gwsa_trend_0p1.nc")["gwsa_trend_whole"]
+    d = d.sel(lon=slice(60.5, 78), lat=slice(37.5, 23.0))
+    fig, ax = plt.subplots(figsize=(10, 7.4))
+    levels = [-4, -2, -1, -.5, 0, .5, 2]
+    cm, norm = ListedColormap(["#5a2116", "#9a3b32", "#cf7a4a", "#ecc08c", "#cfdbe0", "#7fa7c9"]), BoundaryNorm(levels, 6)
+    ax.imshow(d.values, extent=(60.5, 78, 23.0, 37.5), cmap=cm, norm=norm, interpolation="nearest", aspect=1 / np.cos(np.deg2rad(30)))
+    land = gpd.read_file(DEV / "shared-geodata/data/natural_earth/ne_50m_land.geojson").cx[55:85, 18:42]
+    land.boundary.plot(ax=ax, color=INK, lw=.8)
+    riv = gpd.read_file(DEV / "shared-geodata/data/natural_earth/ne_50m_rivers_lake_centerlines.geojson")
+    riv[riv.name.isin(["Indus", "Sutlej", "Chenab", "Jhelum", "Ravi"])].plot(ax=ax, color="#2f5d7c", lw=1.4)
+    for n, (x, y) in {"Karachi": (67.01, 24.86), "Hyderabad": (68.37, 25.39), "Sukkur": (68.86, 27.7), "Lahore": (74.35, 31.55),
+                      "Multan": (71.47, 30.2), "Quetta": (67.0, 30.18), "Delhi": (77.21, 28.63)}.items():
+        ax.plot(x, y, "o", ms=7, mfc=PAPER, mec=INK, mew=1.5); ax.text(x + .2, y + .15, n, fontsize=14, path_effects=HALO)
+    ax.set_xlim(60.5, 78); ax.set_ylim(23.0, 37.5); ax.axis("off")
+    cax = ax.inset_axes([.50, .90, .46, .035])
+    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cm), cax=cax, orientation="horizontal", ticks=levels)
+    cb.outline.set_visible(False); cb.ax.tick_params(labelsize=13)
+    cax.set_title("groundwater change, cm of water a year, 2002–2025 (downscaled GRACE)", fontsize=12.5, loc="left")
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=0); fig.savefig(POST / "fig_groundwater_region.png", dpi=220); plt.close(fig)
+    k = d.sel(lon=slice(66.8, 67.5), lat=slice(25.2, 24.7))
+    nb["gw_karachi"] = f"{float(k.mean()):.1f}"; nb["gw_karachi_lo"] = f"{float(k.min()):.1f}"; nb["gw_karachi_hi"] = f"{float(k.max()):.1f}"
+    t = pd.read_csv(DEV / "south-asia-groundwater/outputs/units_trends.csv")
+    s = t[(t.unit == "Sindh") & (t.period.str.startswith("whole"))].iloc[0]
+    nb["gw_sindh"], nb["gw_sindh_lo"], nb["gw_sindh_hi"] = f"{s.trend_cm_yr:.1f}", f"{s.lo95:.1f}", f"{s.hi95:.1f}"
+
+
 def limits(nb):
     """Land, water and carbon arithmetic for growth and retreat, compact against suburban, from commons-city outputs.
 
@@ -878,7 +940,7 @@ def limits(nb):
 
 if __name__ == "__main__":
     nb = {}
-    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, history, choked, south_coast, water_zoom, bahria_today, bahria_vision, limits):
+    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, history, choked, south_coast, water_zoom, bahria_today, bahria_vision, flood_history, groundwater_region, limits):
         f(nb); print("done", f.__name__)
     (POST / "numbers.json").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     print(json.dumps(nb, indent=1))

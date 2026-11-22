@@ -135,3 +135,13 @@ first recorded version
 -\alt{Zoomed map of central Karachi from Orangi and Sohrab Goth to Lyari and Machar Colony. Natural stream channels traced from the terrain are blue where still open and red where buildings now cover them, through Orangi, Nazimabad, Liaquatabad, Gulshan-e-Iqbal and Jamshed.}
 +\alt{Zoomed map of central Karachi from Orangi and Sohrab Goth to Lyari and Machar Colony. Natural stream channels traced from the terrain are blue where still open and red where buildings now cover them, through Orangi, Nazimabad, Liaquatabad, Gulshan-e-Iqbal and Jamshed Quarters.}
 ```
+
+## 2026-11-22 05:20:55
+
+```diff
+--- before
++++ after
+@@ -54 +54 @@
+-The old drainage is still visible to anyone who knows where to look. The nullahs follow it, so a nullah near your street is a stream that was once open. A street that floods first in the monsoon may sit on a buried channel; on the map, check whether your block sits on a red line.
++The old drainage is still visible to anyone who knows where to look. The nullahs follow it, so a nullah near your street is a stream that was once open. Floods follow the land's shape: of 23 places reported flooded in 2020 and 2025, 17 sit on ground lower than around them, so a street lower than its neighbours floods first.
+```
