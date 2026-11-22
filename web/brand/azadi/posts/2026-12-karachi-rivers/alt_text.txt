@@ -4,10 +4,20 @@ Slide 1: Cover slide titled A city sorted by two rivers, introducing a post that
 
 Slide 2: Map of Karachi with the Lyari and Malir rivers in thick blue flowing south-west to the sea, industry in brown along them (SITE, North Karachi, Korangi, Port Qasim), military land in olive (PAF Masroor, Malir Cantonment), arrows for water arriving from Keenjhar Lake and Hub Dam, sewage leaving at the river mouths and the sea breeze from the south-west, and a 10 km grid labelled in eastings and northings.
 
-Slide 3: Text slide explaining map coordinates: the arrow marks north, and the grid lines every 10 kilometres are eastings, counted eastward, and northings, counted northward from the equator, in the UTM system.
+Slide 3: Map of Karachi coloured by when each area was first built: dark red by 1975 around the port, Saddar, Lyari and along both rivers; lighter shades for 1975 to 2020 spreading north to North Karachi and Orangi and east to Korangi and Malir; blue lines show natural streams.
 
-Slide 4: Text slide explaining that Karachi's water arrives from Keenjhar Lake to the east and Hub Dam to the north-west, and its sewage and industrial waste flow down the rivers to the harbour and creeks where fishing communities live.
+Slide 4: Zoomed map of central Karachi from Orangi and Sohrab Goth to Lyari and Machar Colony. Natural stream channels traced from the terrain are blue where still open and red where buildings now cover them, through Orangi, Nazimabad, Liaquatabad, Gulshan-e-Iqbal and Jamshed.
 
-Slide 5: Text slide explaining that industry was placed along the rivers to discharge into them, that informal settlements grew in the floodplains as the cheapest land near work, and that wealthy suburbs such as Clifton and DHA were built on land reclaimed from the sea.
+Slide 5: Text slide explaining how to see Karachi's buried streams today: in the line of the nullahs, in streets that flood first, in the names of old villages called goths, and in the dry beds of the Lyari and Malir.
 
-Slide 6: Text slide listing sources: OpenStreetMap rivers and land use, the UTM grid, and the water and sewage figures from the Sindh government and KWSC as reported by Dawn and Express Tribune.
+Slide 6: Text slide explaining map coordinates: the arrow marks north, and the grid lines every 10 kilometres are eastings, counted eastward, and northings, counted northward from the equator, in the UTM system.
+
+Slide 7: Text slide explaining that Karachi's water arrives from Keenjhar Lake to the east and Hub Dam to the north-west, and its sewage and industrial waste flow down the rivers to the harbour and creeks where fishing communities live.
+
+Slide 8: Zoomed map of Karachi harbour from Machar Colony and Lyari to Manora and Old Clifton, showing water turbidity from Sentinel-2: lighter, murkier water in the inner harbour and backwaters near Machar Colony, clearer blue water toward the open sea.
+
+Slide 9: Zoomed map of Korangi Creek from Bhittai Colony to Ibrahim Hyderi and Rehri Goth, showing water turbidity from Sentinel-2 across the creek channels and mangrove waters south of Korangi and Landhi.
+
+Slide 10: Text slide explaining that industry was placed along the rivers to discharge into them, that informal settlements grew in the floodplains as the cheapest land near work, and that wealthy suburbs such as Clifton and DHA were built on land reclaimed from the sea.
+
+Slide 11: Text slide listing sources: OpenStreetMap rivers and land use, the UTM grid, and the water and sewage figures from the Sindh government and KWSC as reported by Dawn and Express Tribune.

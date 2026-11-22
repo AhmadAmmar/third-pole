@@ -4,26 +4,28 @@ Slide 1: Cover slide titled Who the sea wall is for, introducing a post on which
 
 Slide 2: Map of Karachi's coast. Red blocks, to retreat from by 2100, include the fishing villages of Rehri Goth and Baba Island and parts of Korangi; blue blocks, to protect, include DHA Phase 8, Korangi's D Area and Machar Colony; green shows mangroves to keep as commons; dashed outlines show mostly empty private housing schemes in the north-east; triangles mark the best sites to rebuild on.
 
-Slide 3: Text slide explaining that scoring land by property value protects wealthy reclaimed land and moves fishing villages, whose livelihood is the sea, and that the coast should instead be planned with the fishing communities who depend on it.
+Slide 3: Zoomed map of southern Karachi from Clifton to DHA Phase 8 and Korangi Creek: mangroves in green in Gizri and Korangi creeks, orange where sea or creek in 1991 had become land by 2023 along the beaches, and ground sinking around Bhittai Colony, Qayyumabad and DHA Phase 8.
 
-Slide 4: Text slide proposing that Karachi's mangroves and creeks be held in common and managed by fishing communities, with no further land allotment on the coast, because mangroves protect the city from storm surge.
+Slide 4: Text slide explaining that scoring land by property value protects wealthy reclaimed land and moves fishing villages, whose livelihood is the sea, and that the coast should instead be planned with the fishing communities who depend on it.
 
-Slide 5: Large number 79 square kilometres on dark blue: the area of Bahria Town Karachi, of which 4.8 square kilometres was built over in 2021, while families displaced from the coast and the nullahs wait for homes.
+Slide 5: Text slide proposing that Karachi's mangroves and creeks be held in common and managed by fishing communities, with no further land allotment on the coast, because mangroves protect the city from storm surge.
 
-Slide 6: Text slide proposing community land trusts and public housing on land above the 2100 flood levels, near rail, built with the communities who move, and keeping households together.
+Slide 6: Large number 79 square kilometres on dark blue: the area of Bahria Town Karachi, of which 4.8 square kilometres was built over in 2021, while families displaced from the coast and the nullahs wait for homes.
 
-Slide 7: Text slide proposing water as a public right with tanker markets replaced by piped supply, shade trees and parks along the rivers, and free, frequent public transport.
+Slide 7: Text slide proposing community land trusts and public housing on land above the 2100 flood levels, near rail, built with the communities who move, and keeping households together.
 
-Slide 8: Large number 8 square kilometres on dark blue: the land needed to rehouse 123,000 people from retreat blocks in compact mid-rise districts, against 26 to 48 square kilometres built like Bahria Town.
+Slide 8: Text slide proposing water as a public right with tanker markets replaced by piped supply, shade trees and parks along the rivers, and free, frequent public transport.
 
-Slide 9: Text slide: if Karachi grows by 9.8 to 23.6 million people by 2050, compact districts would need 650 to 1,570 square kilometres, while suburbs like Bahria Town would need 2,000 to 9,100, four to eighteen times the city's built-up area today.
+Slide 9: Large number 8 square kilometres on dark blue: the land needed to rehouse 123,000 people from retreat blocks in compact mid-rise districts, against 26 to 48 square kilometres built like Bahria Town.
 
-Slide 10: Text slide: Karachi's 650 million gallons a day equal 129 litres per person per day before losses, enough for everyone; by 2050 it would fall to 90 litres without K-IV, or 181 with it.
+Slide 10: Text slide: if Karachi grows by 9.8 to 23.6 million people by 2050, compact districts would need 650 to 1,570 square kilometres, while suburbs like Bahria Town would need 2,000 to 9,100, four to eighteen times the city's built-up area today.
 
-Slide 11: Map of Karachi's hospitals from OpenStreetMap, the people living more than 3 kilometres from one, mostly in Gadap, Bin Qasim and Keamari at the city's edges, and 12 proposed sites numbered by the number of people each would bring within reach.
+Slide 11: Text slide: Karachi's 650 million gallons a day equal 129 litres per person per day before losses, enough for everyone; by 2050 it would fall to 90 litres without K-IV, or 181 with it.
 
-Slide 12: Text slide explaining the site criteria: slope, flood depth, height above sea, heat, distance to rail, to empty schemes and to the existing city, weighted by pairwise comparison and tested by repeating the analysis 300 times with changed weights.
+Slide 12: Map of Karachi's hospitals from OpenStreetMap, the people living more than 3 kilometres from one, mostly in Gadap, Bin Qasim and Keamari at the city's edges, and 12 proposed sites numbered by the number of people each would bring within reach.
 
-Slide 13: Text slide stating what the analysis shows quantitatively, land, water, carbon of construction, mangrove and tree planting, and what it cannot yet prove, such as staying within ecological limits, which needs a carbon budget and local limits for water and land.
+Slide 13: Text slide explaining the site criteria: slope, flood depth, height above sea, heat, distance to rail, to empty schemes and to the existing city, weighted by pairwise comparison and tested by repeating the analysis 300 times with changed weights.
 
-Slide 14: Text slide listing sources: the commons-city triage of Karachi, ESA WorldCover, OpenStreetMap, the Sindh Forest Department, and court and news reports on Bahria Town and the nullah removals.
+Slide 14: Text slide stating what the analysis shows quantitatively, land, water, carbon of construction, mangrove and tree planting, and what it cannot yet prove, such as staying within ecological limits, which needs a carbon budget and local limits for water and land.
+
+Slide 15: Text slide listing sources: the commons-city triage of Karachi, ESA WorldCover, OpenStreetMap, the Sindh Forest Department, and court and news reports on Bahria Town and the nullah removals.

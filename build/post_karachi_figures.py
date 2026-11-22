@@ -87,10 +87,11 @@ def utm(lon, lat):
     return TO_UTM.transform(lon, lat)
 
 
-def base(figsize=(10, 5.0)):
+def base(figsize=(10, 5.0), view=None):
     """Axes over the city window with the sea, town boundaries, Karachi's two rivers and a 10 km scale bar."""
     fig, ax = plt.subplots(figsize=figsize)
-    (x0, y0), (x1, y1) = utm(VIEW[0], VIEW[2]), utm(VIEW[1], VIEW[3])
+    view = view or VIEW
+    (x0, y0), (x1, y1) = utm(view[0], view[2]), utm(view[1], view[3])
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect("equal"); ax.axis("off")
     sea, b = sea_mask(), band("exposure.tif", "sea")[1]
     ax.imshow(np.where(sea, np.nan, 1), extent=(b.left, b.right, b.bottom, b.top), cmap=ListedColormap([LAND]),
@@ -140,8 +141,9 @@ def finish(ax, win, towns=True, rivers=True, scale=True, roads=True):
         main_roads(ax, win)
     if scale:
         sx, sy = x0 + .04 * (x1 - x0), y0 + .05 * (y1 - y0)
-        ax.plot([sx, sx + 10000], [sy, sy], color=INK, lw=3, solid_capstyle="butt", zorder=9)
-        ax.text(sx + 5000, sy + .015 * (y1 - y0), "10 km", ha="center", fontsize=13, zorder=9)
+        km = next(k for k in (10, 5, 2, 1, .5) if k * 1000 <= (x1 - x0) / 5)      # about a fifth of the map width
+        ax.plot([sx, sx + km * 1000], [sy, sy], color=INK, lw=3, solid_capstyle="butt", zorder=9)
+        ax.text(sx + km * 500, sy + .015 * (y1 - y0), f"{km:g} km", ha="center", fontsize=13, zorder=9, path_effects=HALO)
 
 
 def label(ax, lon, lat, text, dx=0, dy=0, size=14, dot=True, ha="left", color=INK, style="normal"):
@@ -283,16 +285,24 @@ def transit(nb):
     ex = gpd.read_file(CC / "karachi_transit.gpkg", layer="existing_committed").to_crs(32642)
     namecol = next(c for c in ("line", "name") if c in ex.columns)
     stat = next((c for c in ("status",) if c in ex.columns), None)
+    LINES = {  # line: (colour, solid if operating, legend text) - each line in its own colour, cased in ink
+        "Green Line BRT": ("#2e7d32", "Green Line bus (BRT), operating since 2021"),
+        "Orange Line BRT": ("#e07b00", "Orange Line bus, operating since 2022"),
+        "Red Line BRT": ("#b3261e", "Red Line bus, under construction"),
+        "Yellow Line BRT": ("#f2c200", "Yellow Line bus, planned for 2028"),
+        "KCR": ("#24324a", "Karachi Circular Railway, revival proposed"),
+        "ML-1": ("#8a7f70", "Main Line 1 railway, upgrade planned")}
     for _, r in ex.iterrows():
+        col, lab = LINES.get(r[namecol], (INDIGO, r[namecol]))
         op = stat and str(r[stat]).startswith("operating")
-        gpd.GeoSeries([r.geometry]).plot(ax=ax, color=MADDER if op else INDIGO, lw=4 if op else 2.2,
-                                         linestyle="-" if op else (0, (4, 2)), zorder=7)
+        g = gpd.GeoSeries([r.geometry])
+        g.plot(ax=ax, color=INK, lw=6.2 if op else 4.6, zorder=7)                     # dark casing so yellow shows on beige
+        g.plot(ax=ax, color=col, lw=4.4 if op else 3.0, linestyle="-" if op else (0, (3, 1.5)), zorder=8)
+        ax.plot([], [], color=col, lw=4, ls="-" if op else (0, (3, 1.5)), label=lab)
     finish(ax, win, rivers=False); places(ax)
-    ax.plot([], [], color=MADDER, lw=4, label="operating: Green and Orange Line buses (BRT)")
-    ax.plot([], [], color=INDIGO, lw=2.2, ls=(0, (4, 2)), label="committed or planned: other BRT lines, Karachi Circular Railway")
     ax.scatter([], [], marker="s", s=150, color="#e2c89c", label="more than 150 people per hectare")
-    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=13)
-    fig.subplots_adjust(left=0, right=1, top=1, bottom=.2); fig.savefig(POST / "fig_transit.png", dpi=220); plt.close(fig)
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=11.5, ncol=2)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.27); fig.savefig(POST / "fig_transit.png", dpi=220); plt.close(fig)
     c = pd.read_csv(CC / "transit_coverage.csv")
     g = lambda n: c[(c.network.str.startswith(n)) & (c.year == 2020)].iloc[0]
     nb["transit_today_pct"] = f"{g('today').rapid_800 * 100:.0f}%"
@@ -638,6 +648,106 @@ def insar_check(nb):
         nb["site_" + q.site.lower().replace(" ", "_").replace("-", "_")] = f"{q.vel_reliable_mmyr:.0f}"
 
 
+CENTRE = (66.96, 67.16, 24.83, 24.98)        # old city, Lyari, SITE, Gulshan: where streams were built over
+SOUTH = (66.98, 67.16, 24.76, 24.86)         # Clifton, DHA Phase 8, Gizri Creek, Korangi Creek mouth
+HARBOUR = (66.92, 67.04, 24.80, 24.88)       # Lyari mouth, Machar Colony, the harbour, Manora
+KCREEK = (67.08, 67.26, 24.76, 24.85)        # Korangi Creek, Ibrahim Hyderi, Rehri Goth
+
+
+def name_places(ax, names, size=11):
+    """Label OSM place nodes by name (first match), for zoomed maps."""
+    import json as _j
+    d = _j.load(open(Path.home() / "AppData/Local/Temp/claude/a37d9ee43acbb737/14ca0ab5-91c1-45ba-acb8-d861975d564a/scratchpad/k_places.json", encoding="utf-8"))
+    for want in names:
+        e = next((e for e in d["elements"] if (e["tags"].get("name:en") or e["tags"].get("name", "")).startswith(want)), None)
+        if e:
+            x, y = utm(e["lon"], e["lat"]); ax.plot(x, y, "o", ms=4, color=INK, zorder=12)
+            ax.text(x + 150, y + 120, want, fontsize=size, path_effects=HALO, zorder=13)
+
+
+def streams_layers():
+    d = np.load(DEV / "commons-city/data/karachi/streams_history.npz"); t = d["transform"]
+    h, w = d["cls"].shape
+    return d, (t[2], t[2] + w * t[0], t[5] + h * t[4], t[5])
+
+
+def history(nb):
+    """When each part of Karachi was first built (GHSL 1975-2020) over its natural streams (D8 on GLO-30)."""
+    d, ext = streams_layers()
+    fig, ax, win = base((10, 5.6))
+    fb = d["first_built"].astype(float); fb[fb == 0] = np.nan
+    yrs = [1975, 1990, 2000, 2010, 2020]
+    cm = ListedColormap(["#5a2116", "#9a3b32", "#cf7a4a", "#e2b46a", "#efdcae"]); norm = BoundaryNorm([1970, 1980, 1995, 2005, 2015, 2025], 5)
+    ax.imshow(fb, extent=ext, cmap=cm, norm=norm, zorder=2, interpolation="nearest")
+    ch = d["cls"]
+    for c, lw in ((2, .8), (3, 1.8)):
+        ax.imshow(np.where(ch == c, 1, np.nan), extent=ext, cmap=ListedColormap(["#2f5d7c"]), zorder=4, interpolation="nearest")
+    finish(ax, win, towns=False, roads=False); places(ax)
+    for c, t in zip(cm.colors, ["built by 1975", "1975–1990", "1990–2000", "2000–2010", "2010–2020"]):
+        ax.scatter([], [], marker="s", s=130, color=c, label=t)
+    ax.scatter([], [], marker="s", s=130, color="#2f5d7c", label="natural streams (draining > 10 km²)")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=12, ncol=3)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.16); fig.savefig(POST / "fig_history.png", dpi=220); plt.close(fig)
+    sb = pd.read_csv(CC / "streams_built.csv"); a = sb[sb["class"] == "all"].set_index("year")
+    nb["city_km2_1975"], nb["city_km2_2020"] = f"{a.loc[1975, 'city_km2']:.0f}", f"{a.loc[2020, 'city_km2']:.0f}"
+    nb["stream_built_km_1975"], nb["stream_built_km_2020"] = f"{a.loc[1975, 'built_km']:.0f}", f"{a.loc[2020, 'built_km']:.0f}"
+
+
+def choked(nb):
+    """Central Karachi zoomed: stream channels open (blue) or built over (red) by 2020, named localities."""
+    d, ext = streams_layers()
+    fig, ax, win = base((10, 6.4), CENTRE)
+    ch = d["cls"] >= 1; fb = d["first_built"]
+    ax.imshow(np.where(fb > 0, 1, np.nan), extent=ext, cmap=ListedColormap(["#e7dcc6"]), zorder=2, interpolation="nearest")
+    ax.imshow(np.where(ch & (fb == 0), 1, np.nan), extent=ext, cmap=ListedColormap(["#2f5d7c"]), zorder=4, interpolation="nearest")
+    ax.imshow(np.where(ch & (fb > 0), 1, np.nan), extent=ext, cmap=ListedColormap([MADDER]), zorder=5, interpolation="nearest")
+    finish(ax, win, towns=False)
+    name_places(ax, ["Lyari Town", "Orangi Town", "Gulshan-e-Iqbal Block 13", "Liaquatabad", "Nazimabad", "SITE", "Sohrab Goth",
+                     "Gulberg", "Saddar", "Jamshed", "Manghopir", "Baldia", "Machar Colony", "New Karachi"])
+    for c, t in (("#2f5d7c", "natural stream, still open"), (MADDER, "natural stream, now under buildings"), ("#e7dcc6", "built up by 2020")):
+        ax.scatter([], [], marker="s", s=130, color=c, label=t)
+    ax.legend(loc="upper left", bbox_to_anchor=(0, -.01), frameon=False, fontsize=11, ncol=2)
+    fig.subplots_adjust(left=0, right=1, top=1, bottom=.1); fig.savefig(POST / "fig_choked.png", dpi=220); plt.close(fig)
+
+
+def south_coast(nb):
+    """Southern coast zoomed: mangroves (WorldCover 2021), new land since 1991 (Landsat: NDVI < 0 water in 1989-93,
+    > 0.05 land in 2022-25), sinking where reliable (InSAR), named places."""
+    fig, ax, win = base((10, 5.6), SOUTH)
+    m, ext = img("mangrove_landsat"); n0, n1 = m["ndvi_1991"], m["ndvi_2023"]
+    new = (n0 < 0) & (n1 > .05) & ~on_grid(sea_mask(), m["transform"], n0.shape)
+    with rasterio.open(CC / "insar_reliability.tif") as r:
+        vr = r.read(3); b = r.bounds
+    levels = [-30, -15, -10, -5, 5, 15]
+    cm, norm = ListedColormap(["#5a2116", "#9a3b32", "#cf7a4a", "#efe8d6", "#9fb6c4"]), BoundaryNorm(levels, 5)
+    ax.imshow(np.ma.masked_invalid(vr), extent=(b.left, b.right, b.bottom, b.top), cmap=cm, norm=norm, zorder=2, alpha=.85, interpolation="nearest")
+    ax.imshow(np.where(new, 1, np.nan), extent=ext(n0), cmap=ListedColormap(["#d39b3a"]), zorder=6, alpha=.75, interpolation="nearest")
+    wc, bb = band("layers_landcover.tif", "mangrove")
+    ax.imshow(np.where(wc > .3, 1, np.nan), extent=(bb.left, bb.right, bb.bottom, bb.top), cmap=ListedColormap([MANGROVE]), zorder=7, interpolation="nearest")
+    finish(ax, win, towns=False)
+    name_places(ax, ["DHA Phase 8", "Clifton", "Gizri", "Old Clifton", "Defence", "Qayyumabad", "Bhittai Colony", "Ibrahim Hyderi", "Sea View", "Mai Kolachi"])
+    for c, t in ((MANGROVE, "mangroves, 2021"), ("#d39b3a", "sea or creek in 1991, land by 2023")):
+        ax.scatter([], [], marker="s", s=130, color=c, label=t)
+    ax.legend(loc="upper right", frameon=True, facecolor=PAPER, edgecolor="none", fontsize=12).set_zorder(14)
+    colorbar_below(fig, ax, cm, norm, levels, "ground motion where reliable, mm a year, 2023–2025 (Sentinel-1)")
+    save(fig, "fig_south_coast.png")
+    nb["new_land_ha"] = f"{new.sum() * .09:,.0f}"
+
+
+def water_zoom(nb):
+    """Turbidity zoomed on the two outfalls, so neighbourhoods can find their own shore."""
+    d, ext = img("water_s2"); ndti, mndwi = d["ndti"], d["mndwi"]
+    levels = [-.3, -.15, -.05, 0, .05, .15, .3]
+    cm, norm = ListedColormap(["#1f4e6b", "#3f7a93", "#88b3bf", "#d9c99a", "#b98a4c", "#7a4a22"]), BoundaryNorm(levels, 6)
+    for name, view, labs in (("fig_water_lyari.png", HARBOUR, ["Machar Colony", "Lyari Town", "Keamari", "Manora", "Mauripur", "Kakri", "Chakiwara", "Old Clifton"]),
+                             ("fig_water_korangi.png", KCREEK, ["Ibrahim Hyderi", "Rehri Goth", "Bhittai Colony", "Korangi", "Landhi", "Lath Basti", "Chashma Goth"])):
+        fig, ax, win = base((10, 5.6), view)
+        ax.imshow(np.ma.masked_where(~(mndwi > 0) | np.isnan(ndti), ndti), extent=ext(ndti), cmap=cm, norm=norm, zorder=6, interpolation="nearest")
+        finish(ax, win, towns=False); name_places(ax, labs, 12)
+        colorbar_below(fig, ax, cm, norm, levels, "water turbidity (Sentinel-2, Nov 2024–Feb 2025): brown = murky, blue = clear")
+        save(fig, name)
+
+
 def limits(nb):
     """Land, water and carbon arithmetic for growth and retreat, compact against suburban, from commons-city outputs.
 
@@ -680,13 +790,13 @@ def limits(nb):
 
 if __name__ == "__main__":
     nb = {}
-    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, limits):
+    for f in (people, heat, sea, sinking, transit, waste, dust, futures, rivers, water_quality, mangrove_change, flood2022, night_heat, hospitals_map, insar_check, history, choked, south_coast, water_zoom, limits):
         f(nb); print("done", f.__name__)
     (POST / "numbers.json").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     print(json.dumps(nb, indent=1))
     import shutil                                   # sister posts share figures and numbers with this one
-    for folder, figs in (("2026-12-karachi-commons", ["fig_futures.png", "fig_hospitals.png"]),
-                         ("2026-12-karachi-rivers", ["fig_rivers.png"])):
+    for folder, figs in (("2026-12-karachi-commons", ["fig_futures.png", "fig_hospitals.png", "fig_south_coast.png"]),
+                         ("2026-12-karachi-rivers", ["fig_rivers.png", "fig_history.png", "fig_choked.png"])):
         V = POST.parent / folder; V.mkdir(exist_ok=True)
         for f in figs + ["numbers.json"]:
             shutil.copy(POST / f, V / f)

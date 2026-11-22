@@ -131,3 +131,30 @@ first recorded version
 -The 650 million gallons a day that Karachi receives equal about {{water_lpd_now}} litres per person per day before losses, above the 100 litres the World Health Organization considers enough for drinking, cooking and washing. Households go without because of leaks, theft and the tanker market, not because the water does not exist.
 +The 650 million gallons a day that Karachi receives equal about {{water_lpd_now}} litres per person per day before losses, above the 50 to 100 litres the World Health Organization gives for basic drinking, cooking and washing. Households go without because of leaks, theft and the tanker market, not because the water does not exist.
 ```
+
+## 2026-11-22 04:09:38
+
+```diff
+--- before
++++ after
+@@ -30,0 +31,10 @@
++
++\slide{figure}{fig_south_coast.png}
++\kicker{The coast · DHA, the creek and the courts}
++\title{Land taken from the sea}
++\alt{Zoomed map of southern Karachi from Clifton to DHA Phase 8 and Korangi Creek: mangroves in green in Gizri and Korangi creeks, orange where sea or creek in 1991 had become land by 2023 along the beaches, and ground sinking around Bhittai Colony, Qayyumabad and DHA Phase 8.}
++\source{Landsat 1989–93 and 2022–25; ESA WorldCover 2021; Sentinel-1 2023–25; court orders as reported by Dawn and Express Tribune}
++
++Orange is sea or creek in 1991 that was land by 2023, {{new_land_ha}} hectares in this view; green is mangrove; red is ground sinking up to 15 millimetres a year. DHA Phase 8 is built largely on land reclaimed from the sea and sinks about {{site_dha_phase_8}} millimetres a year.
++
++The Sindh High Court called the beach a public trust in 2007, heard a 2014 petition against building on about 490 acres of Gizri Creek mangroves, and in October 2021 stopped DHA from reclaiming more land from the sea.
+```
+
+## 2026-11-22 04:11:13
+
+```diff
+--- before
++++ after
+@@ -4,0 +5 @@
++% allow: high
+```
