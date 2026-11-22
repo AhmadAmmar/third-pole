@@ -1,0 +1,21 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Dhaka between four rivers, introducing maps of Dhaka's density, heat, river pollution, wetland loss, flooding, groundwater and air, and their fixes.
+
+Slide 2: Map of Dhaka's population density in 2020 at 100-metre resolution, darkest above 1,500 people per hectare in Old Dhaka, Mohammadpur, Mirpur and around Korail, with rivers in blue.
+
+Slide 3: Map of Dhaka comparing open water in the dry seasons of 1989 to 1993 and 2021 to 2025: red where water has gone, mostly in the east around Badda, Beraid and Demra and in the west along the Turag; blue where it remains.
+
+Slide 4: Zoomed map of Dhaka's eastern fringe from Badda to Beraid and Demra along the Balu river, with large red areas of former wetland now built on or filled for housing projects, and remaining water in blue.
+
+Slide 5: Text slide on Dhaka's rivers: the Buriganga, Turag, Balu and Shitalakshya receive the city's sewage and factory effluent; the tanneries moved from Hazaribagh to Savar in 2017; satellites cannot measure this kind of pollution.
+
+Slide 6: Map of Dhaka's ground surface temperature from March to May 2020 to 2025 at 30-metre resolution: hottest above 43 degrees in the dense centre, Tejgaon's industrial area and Mirpur, coolest over the rivers, lakes and remaining wetlands.
+
+Slide 7: Map of open water detected by Sentinel-1 radar after the heavy rain of late August 2024, mostly on former wetlands at the city's eastern and western edges, with permanent rivers in light blue.
+
+Slide 8: Text slide on Dhaka's groundwater: the city draws its water mainly from wells, and the water table has fallen from about 25 metres below ground in 1996 to about 75 metres in 2023.
+
+Slide 9: Text slide on Dhaka's air pollution: brick kilns around the city, traffic, construction dust and burning, with estimates of the kilns' share ranging from 13 to nearly 60 percent.
+
+Slide 10: Text slide listing sources: GHSL, Landsat, Sentinel-2, Sentinel-1, ESA WorldCover, OpenStreetMap, the 2022 census, BWDB groundwater records and published studies of wetlands and air.

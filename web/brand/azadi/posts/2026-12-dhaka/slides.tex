@@ -1,0 +1,106 @@
+% azadi.asia post: Dhaka, its problems and their fixes, zoomed (cities series).
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-dhaka --watch
+% Figures and numbers: python build/post_dhaka_figures.py (layers: commons-city src/dhaka/01_layers.py).
+% Lines starting with % are notes and are not printed.
+% Quoted figures: census 2022 (BBS via Prothom Alo): DNCC 5,979,537, DSCC 4,299,345; DSCC 39,406 per km2 (TBS);
+%   slum population in Dhaka 884,000 (BBS slum census via TBS). Groundwater: BWDB 25 m (1996) to 75 m (2023) depth
+%   (Daily Star, TBS); 0.6-2.4 m/yr across the city (MDPI Sustainability 2022). Wetlands: about 69% lost 1990-2020
+%   (World Development Sustainability 2024); 12 of 56 canals remain (Dialogue Earth). Brick kilns: 389 in RAJUK area
+%   and about 600 within 20 km (Daily Star); share of PM2.5 estimated from 13% to nearly 60% by different studies.
+
+\caption{
+Dhaka holds more than ten million people in its two city corporations, in one of the densest built areas on Earth, between four rivers. Its wetlands have been filled, its rivers carry the waste of its factories, its groundwater falls metres every year, and brick kilns and traffic fill its air with fine particles from November to March. This post maps each problem, zoomed to the neighbourhoods where it is worst, and sets out what would fix it.
+}
+\keywords{Dhaka, Bangladesh, Buriganga, wetlands, waterlogging, groundwater, brick kilns, air pollution, heat, Old Dhaka, Hazaribagh, Korail, urban planning, rivers, climate justice}
+\tags{Dhaka, Bangladesh, ClimateJustice, Rivers, UrbanPlanning}
+
+\slide{cover}{}
+\kicker{Dhaka · one city, four rivers}
+\title{Dhaka between four rivers}
+\alt{Cover slide titled Dhaka between four rivers, introducing maps of Dhaka's density, heat, river pollution, wetland loss, flooding, groundwater and air, and their fixes.}
+
+Dhaka grew on raised land between four rivers, the Buriganga, Turag, Balu and Shitalakshya, with wetlands and canals that held the monsoon rain. The 2022 census counted 10.3 million people in its two city corporations, and Greater Dhaka holds twice that.
+
+Each map that follows is zoomed to where one problem is worst, at the finest resolution the free satellite data allow, so that residents can find their own neighbourhood.
+
+\slide{figure}{fig_density.png}
+\kicker{People · where they live}
+\title{One of the densest cities}
+\alt{Map of Dhaka's population density in 2020 at 100-metre resolution, darkest above 1,500 people per hectare in Old Dhaka, Mohammadpur, Mirpur and around Korail, with rivers in blue.}
+\source{GHSL population 2020, 100 m; ESA WorldCover water; census 2022 (BBS)}
+
+The darkest blocks hold more than 1,500 people per hectare, a square of 100 by 100 metres, and the densest 1% more than {{p99_ha}}: in Old Dhaka, Mirpur, Mohammadpur and Jatrabari. Dhaka South City Corporation averages 39,406 people per square kilometre. About 884,000 people live in the city's slums, among them Korail beside Gulshan's lake, where rents take a large share of household income.
+
+\slide{figure}{fig_wetlands.png}
+\kicker{Water · lost wetlands}
+\title{The wetlands that were filled}
+\alt{Map of Dhaka comparing open water in the dry seasons of 1989 to 1993 and 2021 to 2025: red where water has gone, mostly in the east around Badda, Beraid and Demra and in the west along the Turag; blue where it remains.}
+\source{Landsat 5 (1989–93) and 8/9 (2021–25), dry-season median water index, 30 m}
+
+Red is open water in the dry seasons of 1989–93 gone by 2021–25: {{water_lost_ha}} hectares, {{water_lost_pct}} of the water then. A 2024 study put the loss from 1990 to 2020 at about 69%; of 56 canals that crossed the city, 12 remain.
+
+The wetlands held the monsoon rain; with them filled, streets flood after storms.
+
+\slide{figure}{fig_wetlands_east.png}
+\kicker{Water · the eastern fringe}
+\title{Filling the east}
+\alt{Zoomed map of Dhaka's eastern fringe from Badda to Beraid and Demra along the Balu river, with large red areas of former wetland now built on or filled for housing projects, and remaining water in blue.}
+\source{Landsat 1989–93 and 2021–25, 30 m; OpenStreetMap places}
+
+The eastern fringe, between Badda, Beraid and Demra along the Balu river, was Dhaka's largest wetland and its flood basin. The red here is former wetland, filled and built on since the early 1990s, on land that floods.
+
+Keeping what remains as retention ponds, and banning further filling, would keep this basin working for the whole city.
+
+\slide{text}{}
+\kicker{Water · the rivers}
+\title{Rivers that carry the city's waste}
+\alt{Text slide on Dhaka's rivers: the Buriganga, Turag, Balu and Shitalakshya receive the city's sewage and factory effluent; the tanneries moved from Hazaribagh to Savar in 2017; satellites cannot measure this kind of pollution.}
+
+The Buriganga along Old Dhaka, the Turag past Mirpur and the Balu past the eastern fringe receive the city's untreated sewage and the effluent of dyeing, washing and other factories. Until 2017 the tanneries of Hazaribagh drained into the Buriganga; they were moved to an estate at Savar, where they now drain into the Dhaleshwari.
+
+Their pollution darkens water and strips its oxygen, which satellite colour cannot measure; it needs water sampling, not a map.
+
+\slide{figure}{fig_heat.png}
+\kicker{Heat · the ground}
+\title{Where Dhaka is hottest}
+\alt{Map of Dhaka's ground surface temperature from March to May 2020 to 2025 at 30-metre resolution: hottest above 43 degrees in the dense centre, Tejgaon's industrial area and Mirpur, coolest over the rivers, lakes and remaining wetlands.}
+\source{Landsat 8 and 9 surface temperature, March–May 2020–2025 median, 30 m}
+
+From March to May, before the monsoon, the ground in the dense centre, Tejgaon's industrial area and Mirpur reaches {{lst_p90}} °C and more, while rivers, lakes and wetlands stay near {{lst_p10}}. The same 2024 study found that land surface temperature rose by 3.4 to 9.4 °C where wetlands were filled between 1990 and 2020.
+
+Every wetland kept is a place that cools its neighbourhood.
+
+\slide{figure}{fig_flood.png}
+\kicker{Floods · August 2024}
+\title{After the rain}
+\alt{Map of open water detected by Sentinel-1 radar after the heavy rain of late August 2024, mostly on former wetlands at the city's eastern and western edges, with permanent rivers in light blue.}
+\source{Sentinel-1 radar, 10 m: 20 August–10 September 2024 against January–March 2024}
+
+Radar sees through cloud, so it mapped the water left by the heavy rain of late August 2024: {{flood_km2}} square kilometres of new open water, mostly on the eastern and western fringes where wetlands are being filled. Radar cannot see water standing between buildings, so the waterlogging of streets in the centre does not appear.
+
+\slide{text}{}
+\kicker{Water · under the ground}
+\title{The water table falls metres a year}
+\alt{Text slide on Dhaka's groundwater: the city draws its water mainly from wells, and the water table has fallen from about 25 metres below ground in 1996 to about 75 metres in 2023.}
+
+Dhaka draws its drinking water mainly from deep wells. The Bangladesh Water Development Board measured the water table at about 25 metres below ground in 1996, 45 in 2005 and 75 in 2023; a 2022 study found it falling 0.6 to 2.4 metres a year across the city, fastest in the centre.
+
+Treating river water for supply, as new plants at Saidabad and Padma do, and recharging rain into the ground would slow the fall.
+
+\slide{text}{}
+\kicker{Air · brick and traffic}
+\title{The air of the brick fields}
+\alt{Text slide on Dhaka's air pollution: brick kilns around the city, traffic, construction dust and burning, with estimates of the kilns' share ranging from 13 to nearly 60 percent.}
+
+Around Dhaka, 389 brick kilns operate inside the capital's planning area and about 600 more within 20 kilometres, firing coal and wood through the dry season from November to April. Studies disagree on their share of the city's fine particles, from 13% to nearly 60%, alongside traffic, construction dust and burning.
+
+Hollow concrete blocks and modern kilns would cut the kilns' smoke; trains and buses would cut traffic.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: GHSL, Landsat, Sentinel-2, Sentinel-1, ESA WorldCover, OpenStreetMap, the 2022 census, BWDB groundwater records and published studies of wetlands and air.}
+
+Population is GHSL 2020 at 100 metres and the 2022 census; heat is Landsat 8 and 9 surface temperature; wetlands compare Landsat dry-season water in 1989–93 and 2021–25; flooding is Sentinel-1 radar; water bodies are ESA WorldCover. Groundwater, wetland, canal and kiln figures are from the Bangladesh Water Development Board and studies reported by the Daily Star, Dhaka Tribune and Dialogue Earth.
+
+Code: github.com/AhmadAmmar.
