@@ -1,0 +1,85 @@
+% azadi.asia post: the Astore road - where it is dangerous and what would make it safer (mountain roads series).
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-astore --watch
+% Figures and numbers: python build/post_astore_figures.py (kkh-hazard src/50_astore.py).
+% Lines starting with % are notes and are not printed.
+% allow: high, low
+
+\caption{
+The road from the Karakoram Highway to Astore and on to Chillum and the Deosai plains is the only way in and out for the valley's people. It runs for 105 kilometres through a gorge below Nanga Parbat, under slopes steeper than a staircase, beside a river fed by glacial lakes, across active faults. This post scores every 100 metres of it for rockfall, floods, river erosion, glacial lake floods and earthquakes, maps the stretches that score highest, and sets out what would make each stretch safer.
+}
+\keywords{Astore, Gilgit-Baltistan, Nanga Parbat, Karakoram Highway, landslides, rockfall, GLOF, glacial lakes, floods, earthquakes, mountain roads, Deosai, Chillum, hazard mapping, Pakistan}
+\tags{Astore, GilgitBaltistan, MountainRoads, Hazards, Pakistan}
+
+\slide{cover}{}
+\kicker{Mountains · the Astore road}
+\title{A road below Nanga Parbat}
+\alt{Cover slide titled A road below Nanga Parbat, introducing a hazard map of the Astore road from the Karakoram Highway to Astore, Gorikot and Chillum.}
+
+The Astore road leaves the Karakoram Highway near Raikot bridge, climbs the gorge of the Astore river past the eastern flank of Nanga Parbat, the world's ninth-highest mountain, and continues past Astore and Gorikot to Chillum below the Deosai plateau. Rockfalls, floods and landslides cut it repeatedly.
+
+We scored each of its {{sm_segments}} hundred-metre segments for five hazards from open satellite data.
+
+\slide{figure}{fig_astore_overview.png}
+\kicker{Map · the whole road}
+\title{Where the road is dangerous}
+\alt{Map of the Astore road on a shaded relief of the mountains, coloured from green (low hazard) to dark red (high), with numbered hotspots 1 to 5 in the gorge between the Karakoram Highway and Astore, a dashed red active fault crossing the road there, earthquake circles, and blue glacial lakes.}
+\source{GLO-30 terrain; GEM and HimaTibetMap faults; USGS M4+ since 1973; Hi-MAG lakes}
+
+Red is dangerous, green is safer. The worst {{sm_hot_km}} kilometres lie in the gorge between the Karakoram Highway and Astore, where the road is cut into slopes steeper than 35° and an active fault, dashed red, crosses it. Above Gorikot the valley opens and the hazard falls.
+
+{{sm_quakes_m4_25km_max}} earthquakes of magnitude 4 or more have struck within 25 kilometres of the road since 1973.
+
+\slide{figure}{fig_profile.png}
+\kicker{Profile · kilometre by kilometre}
+\title{Five hazards along the road}
+\alt{Line chart of four hazard scores along the 105 kilometres of the road: rockfall high between kilometres 7 and 47 and again near 60 to 90; glacial lake flood peaks between 30 and 45 and 65 to 90; flood and erosion in short spikes where side streams and the river meet the road.}
+\source{kkh-hazard: every 100 m segment, smoothed over 500 m}
+
+Rockfall and landslides, red, dominate the gorge from kilometre 7 to 47. Glacial lake floods, purple, peak where the road runs low beside the river downstream of the {{sm_lakes_upstream}} lakes whose flood paths reach it. Flood and debris flows, blue, and bank erosion, gold, are short and sharp: the side streams and river bends where a single storm can take the road.
+
+\slide{figure}{fig_hotspot_1.png}
+\kicker{Hotspot 1 · km {{h1_from_km}}–{{h1_to_km}}}
+\title{Low beside the river}
+\alt{Zoomed map at kilometre 36 of the Astore road, about 10 kilometres before Astore town: the road coloured red and orange along the river bank below steep slopes shaded red, with side streams in blue joining the river.}
+\source{GLO-30 terrain, 30 m; streams from flow accumulation; kkh-hazard scores}
+
+{{h1_near}} lies {{h1_km_from_town}} kilometres up the road. Here the road runs on a bench just above the river where the flood paths of upstream glacial lakes converge, under slopes steeper than 35°.
+
+Measure: {{h1_measure}}; raise the road where the bench allows.
+
+\slide{figure}{fig_hotspot_2.png}
+\kicker{Hotspot 2 · km {{h2_from_km}}–{{h2_to_km}}}
+\title{Under the cliffs}
+\alt{Zoomed map at kilometre 42 of the Astore road, about 4 kilometres before Astore: the road squeezed between the river and steep slopes shaded red, with dark red segments where rockfall scores highest.}
+\source{GLO-30 terrain, 30 m; kkh-hazard scores}
+
+{{h2_km_from_town}} kilometres before {{h2_near}}, the road is cut into cliffs that drop straight to the river, with almost no space between them.
+
+Measure: {{h2_measure}}. Where cliffs and the river leave no room to move the road, a short tunnel through the spur is the lasting fix.
+
+\slide{text}{}
+\kicker{Measures · stretch by stretch}
+\title{What would make it safer}
+\alt{Text slide listing measures by hazard: rockfall fences, bolting and galleries; bigger culverts and raised road for floods; revetments and spurs for erosion; lake monitoring and sirens for glacial lake floods; and tunnels where cliffs leave no room.}
+
+Rockfall: catch fences and rock bolting on every stretch above 35°, and covered galleries on the worst runs in the gorge. Floods and debris: larger culverts and bridge openings at each side stream, and debris basins above them. Erosion: gabion revetments and river spurs at the bends near Gorikot. Glacial lakes: monitoring of the larger lakes upstream, with sirens in the villages below.
+
+Where cliffs meet the river, as near hotspot 2, a short tunnel would remove the hazard instead of managing it.
+
+\slide{text}{}
+\kicker{Method · what this can and cannot show}
+\title{How the road was scored}
+\alt{Text slide explaining the method: terrain slope, relief and curvature for rockfall, height above the river and stream power for floods and erosion, flood paths from glacial lakes, and distance to faults and earthquake counts, each scored 0 to 1, with the limits of the method.}
+
+Each 100 metres was scored 0 to 1 for rockfall (slope and relief), floods (height above the river and side-stream crossings), erosion (distance to the main river), glacial lake floods (upstream lake area and how low the road sits) and earthquakes (distance to faults); hotspots are the top tenth.
+
+This is screening from 30-metre terrain. It does not include past landslides, which no complete record covers, or ground motion, which needs radar; field survey must confirm every hotspot.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: OpenStreetMap road, Copernicus GLO-30 terrain, GEM and HimaTibetMap faults, USGS earthquakes, the Hi-MAG glacial lake inventory and the Glacial Lake Outburst Flood Database.}
+
+The road and its 100-metre segments are from OpenStreetMap; terrain, slope, flow and height above drainage are from Copernicus GLO-30 at 30 metres; faults from the GEM Global Active Faults and HimaTibetMap databases; earthquakes from the USGS catalogue since 1973; glacial lakes from the Hi-MAG 2017 inventory; past outbursts from the Glacial Lake Outburst Flood Database.
+
+The analysis is open at github.com/AhmadAmmar/kkh-hazard.

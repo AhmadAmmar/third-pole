@@ -1,0 +1,17 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled A road below Nanga Parbat, introducing a hazard map of the Astore road from the Karakoram Highway to Astore, Gorikot and Chillum.
+
+Slide 2: Map of the Astore road on a shaded relief of the mountains, coloured from green (low hazard) to dark red (high), with numbered hotspots 1 to 5 in the gorge between the Karakoram Highway and Astore, a dashed red active fault crossing the road there, earthquake circles, and blue glacial lakes.
+
+Slide 3: Line chart of four hazard scores along the 105 kilometres of the road: rockfall high between kilometres 7 and 47 and again near 60 to 90; glacial lake flood peaks between 30 and 45 and 65 to 90; flood and erosion in short spikes where side streams and the river meet the road.
+
+Slide 4: Zoomed map at kilometre 36 of the Astore road, about 10 kilometres before Astore town: the road coloured red and orange along the river bank below steep slopes shaded red, with side streams in blue joining the river.
+
+Slide 5: Zoomed map at kilometre 42 of the Astore road, about 4 kilometres before Astore: the road squeezed between the river and steep slopes shaded red, with dark red segments where rockfall scores highest.
+
+Slide 6: Text slide listing measures by hazard: rockfall fences, bolting and galleries; bigger culverts and raised road for floods; revetments and spurs for erosion; lake monitoring and sirens for glacial lake floods; and tunnels where cliffs leave no room.
+
+Slide 7: Text slide explaining the method: terrain slope, relief and curvature for rockfall, height above the river and stream power for floods and erosion, flood paths from glacial lakes, and distance to faults and earthquake counts, each scored 0 to 1, with the limits of the method.
+
+Slide 8: Text slide listing sources: OpenStreetMap road, Copernicus GLO-30 terrain, GEM and HimaTibetMap faults, USGS earthquakes, the Hi-MAG glacial lake inventory and the Glacial Lake Outburst Flood Database.
