@@ -344,3 +344,13 @@ first recorded version
 -Each radar measurement was checked by closing loops: the change from date A to B plus B to C must equal A to C. Where a loop failed, in grey, the satellite lost track of the ground, mostly on tidal flats and creeks; {{insar_reliable_pct}} of the area passed, including every neighbourhood named here.
 +Each radar measurement was checked by closing loops: the change from date A to B plus B to C must equal A to C. Where a loop failed, in grey, mostly on tidal flats and creeks, the satellite lost track; {{insar_reliable_pct}} of the area passed, with every place named here.
 ```
+
+## 2026-11-22 03:59:51
+
+```diff
+--- before
++++ after
+@@ -129 +129 @@
+-A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where fast construction scrambled its signal. Ours, built from image pairs 24 to 48 days apart at 80-metre resolution, measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
++A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where construction scrambled its signal. Ours, from image pairs 24 to 48 days apart, measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
+```
