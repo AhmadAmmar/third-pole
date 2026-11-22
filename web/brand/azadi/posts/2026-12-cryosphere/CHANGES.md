@@ -70,3 +70,13 @@ first recorded version
 -Since the 2000s scientists have described a Karakoram anomaly: glaciers there thinning little or even growing while those of the Himalaya shrink. Our snow data point that way, the only range gaining snow days, but not beyond chance. Spread over each 50-kilometre cell, Karakoram ice loss, {{kk_glacier}} centimetres a year, ranks second, because the range holds so much ice, not because each glacier thins fast.
 +Since the 2000s scientists have described a Karakoram anomaly: glaciers thinning little or growing while the Himalaya's shrink. Our snow data point that way, the only range gaining snow days, but not beyond chance. Spread over each 50-kilometre cell, Karakoram ice loss, {{kk_glacier}} centimetres a year, ranks second because the range holds more ice, not because each glacier thins faster.
 ```
+
+## 2026-11-22 06:12:18
+
+```diff
+--- before
++++ after
+@@ -43 +43 @@
+-\source{Hugonnet et al. (2021) glacier change 2000–2019 per 0.5° cell; uib-snow-cover snow and ERA5-Land, 2001–2025}
++\source{Hugonnet et al. (2021), 2000–2019, per 0.5° cell; uib-snow-cover, 2001–2025}
+```
