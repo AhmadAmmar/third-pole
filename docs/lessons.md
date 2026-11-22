@@ -11,3 +11,9 @@
 - Every iteration of slides.tex is kept: history/<time>.tex and a diff in CHANGES.md, written on each build.
 - Editing tooling: GNU sed treats \u, \n in replacements specially and Git Bash heredocs can collapse backslashes;
   edit .tex and Python strings containing backslashes with a proper editor (or a script file), not sed.
+
+## Numbers in prose (2026-11-22)
+- A signed value (velocity -15 mm/yr) dropped into "sinks about {{x}} mm a year" reads as a double negative. Keep
+  signed keys (site_*) for tables and map labels and positive keys (sinks_*) for sentences that carry the direction.
+- Map labels: never print the search word; print the full name of the place actually matched (exact match first,
+  then largest place type). "Saddar" once landed on a housing society in Gulshan, and "Jamshed" was Jamshed Quarters.

@@ -372,3 +372,16 @@ first recorded version
 +
 +It found almost none in the streets, where water stood for days. Buildings reflect radar back to the satellite and hide the water between them, so urban floods need other evidence: residents' reports, photographs and the buried streams on the next post's maps.
 ```
+
+## 2026-11-22 04:42:58
+
+```diff
+--- before
++++ after
+@@ -127 +127 @@
+-The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the ground under Mansehra Colony and Landhi Sector 21 sank about 15 millimetres a year, and under Gulistan-e-Malir, Shah Faisal Colony and Bagh-e-Korangi 11 to 15; {{sink_pop_gt10_k}} people live where it sank more than 10.
++The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the ground under Mansehra Colony and Landhi Sector 21 sank about {{sinks_mansehra_colony}} millimetres a year, and under Gulistan-e-Malir and Bagh-e-Korangi {{sinks_bagh_e_korangi}} to {{sinks_gulistan_e_malir}}; {{sink_pop_gt10_k}} people live where it sank more than 10.
+@@ -139 +139 @@
+-A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where construction scrambled its signal. Ours, from image pairs 24 to 48 days apart, measures them: DHA Phase 8 sinks about {{site_dha_phase_8}} millimetres a year and Machar Colony {{site_machar_colony}}.
++A 2023 study in Remote Sensing had to leave out DHA Phase 8 and Machar Colony, where construction scrambled its signal. Ours, from image pairs 24 to 48 days apart, measures them: DHA Phase 8 sinks about {{sinks_dha_phase_8}} millimetres a year and Machar Colony {{sinks_machar_colony}}.
+```

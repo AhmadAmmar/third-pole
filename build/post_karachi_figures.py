@@ -645,7 +645,9 @@ def insar_check(nb):
     with rasterio.open(CC / "insar_reliability.tif") as r:
         nb["insar_reliable_pct"] = f"{np.nanmean(r.read(2)) * 100:.0f}%"
     for _, q in s.iterrows():
-        nb["site_" + q.site.lower().replace(" ", "_").replace("-", "_")] = f"{q.vel_reliable_mmyr:.0f}"
+        key = q.site.lower().replace(" ", "_").replace("-", "_")
+        nb["site_" + key] = f"{q.vel_reliable_mmyr:.0f}"                 # signed, for tables and labels
+        nb["sinks_" + key] = f"{-q.vel_reliable_mmyr:.0f}"               # positive, for "sinks about N mm a year"
 
 
 CENTRE = (66.96, 67.16, 24.83, 24.98)        # old city, Lyari, SITE, Gulshan: where streams were built over

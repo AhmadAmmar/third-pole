@@ -158,3 +158,13 @@ first recorded version
 @@ -4,0 +5 @@
 +% allow: high
 ```
+
+## 2026-11-22 04:43:07
+
+```diff
+--- before
++++ after
+@@ -39 +39 @@
+-Orange is sea or creek in 1991 that was land by 2023, {{new_land_ha}} hectares in this view; green is mangrove; red is ground sinking up to 15 millimetres a year. DHA Phase 8 is built largely on land reclaimed from the sea and sinks about {{site_dha_phase_8}} millimetres a year.
++Orange is sea or creek in 1991 that was land by 2023, {{new_land_ha}} hectares in this view; green is mangrove; red is ground sinking up to 15 millimetres a year. DHA Phase 8 is built largely on land reclaimed from the sea and sinks about {{sinks_dha_phase_8}} millimetres a year.
+```
