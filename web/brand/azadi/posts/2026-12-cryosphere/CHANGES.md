@@ -32,3 +32,13 @@ first recorded version
 -Most outburst floods cannot be prevented, but their harm can. Satellites can track every lake each year and flag the fastest-growing; sensors and sirens on the most dangerous ones give villages below minutes to an hour of warning. Engineers have lowered some lakes, such as Imja Tsho in Nepal, by cutting outlet channels.
 +An outburst flood cannot always be prevented, but its harm can be reduced. Satellites can track every lake each year and flag the fastest-growing; sensors and sirens on the largest lakes below unstable slopes give villages minutes to an hour of warning. Engineers lowered Imja Tsho in Nepal in 2016 by cutting an outlet channel.
 ```
+
+## 2026-11-22 06:01:37
+
+```diff
+--- before
++++ after
+@@ -32 +32 @@
+-\kicker{Snow · warmer and wetter}
++\kicker{Snow · warmer, less of it falling}
+```

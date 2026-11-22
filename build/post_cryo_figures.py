@@ -82,7 +82,7 @@ def snow(nb):
     fig.tight_layout(); fig.savefig(POST / "fig_snow_bars.png", dpi=200); plt.close(fig)
     nb["snow_k"] = f"{s.loc['Karakoram', 'sen_days_decade']:+.1f}"; nb["snow_h"] = f"{s.loc['Himalaya', 'sen_days_decade']:+.1f}"
     nb["snow_ts"] = f"{s.loc['Tian Shan', 'sen_days_decade']:+.1f}"; nb["snow_tp"] = f"{s.loc['Tibetan Plateau', 'sen_days_decade']:+.1f}"
-    nb["snow_pmin"] = f"{s.mk_p.min():.2f}"
+    nb["snow_pmin"] = f"{s.mk_p.min() * 100:.0f}%"
     nb["warm_lo"], nb["warm_hi"] = f"{s.warm_t_C_decade.min():.1f}", f"{s.warm_t_C_decade.max():.1f}"
     sf = s.drop("Tibetan Plateau").snowfall_pct_decade
     nb["snowfall_lo"], nb["snowfall_hi"] = f"{-sf.max():.1f}", f"{-sf.min():.1f}"
