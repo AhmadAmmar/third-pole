@@ -200,3 +200,26 @@ first recorded version
 -The drains flood because waste and buildings block them, so the first fix is to collect every district's waste, including from katchi abadis, before it reaches a drain. Families living along the nullahs should be rehoused nearby before clearing, with title to the new homes, as the Supreme Court ordered in 2021, so that clearing the drains does not make the poorest pay for the city's flooding.
 +The drains flood because waste and buildings block them, so the first fix is to collect every district's waste, including from katchi abadis, before it reaches a drain. Families living along the nullahs should be rehoused before clearing, as the Supreme Court ordered, so that clearing the drains does not make the poorest pay for the city's flooding.
 ```
+
+## 2026-11-22 02:17:32
+
+```diff
+--- before
++++ after
+@@ -97 +97 @@
+-The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the dark red area around Korangi and Landhi, along the Malir River, sank more than 10 millimetres a year, four times the measurement error; {{sink_pop_gt10_k}} people live on these {{sink_km2_gt10}} square kilometres.
++The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the ground under Mansehra Colony and Landhi Sector 21 sank about 15 millimetres a year, and under Gulistan-e-Malir, Shah Faisal Colony and Bagh-e-Korangi 11 to 15, along the Malir River; {{sink_pop_gt10_k}} people live where it sank more than 10.
+@@ -119 +119 @@
+-Building the committed lines, dashed, including the revived Karachi Circular Railway, would raise that share to {{transit_committed_pct}}; a network following where people live and work, drawn in our Karachi analysis, would reach {{transit_plan_pct}}.
++The Red Line along University Road, under construction since 2022 and repeatedly delayed, the Yellow Line, due in 2028, and the proposed revival of the Circular Railway, dashed, would raise that share to {{transit_committed_pct}}; a network following where people live and work, drawn in our Karachi analysis, would reach {{transit_plan_pct}}.
+```
+
+## 2026-11-22 02:17:54
+
+```diff
+--- before
++++ after
+@@ -97 +97 @@
+-The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the ground under Mansehra Colony and Landhi Sector 21 sank about 15 millimetres a year, and under Gulistan-e-Malir, Shah Faisal Colony and Bagh-e-Korangi 11 to 15, along the Malir River; {{sink_pop_gt10_k}} people live where it sank more than 10.
++The Sentinel-1 radar satellites measure how far the ground moves between passes. From January 2023 to January 2025 the ground under Mansehra Colony and Landhi Sector 21 sank about 15 millimetres a year, and under Gulistan-e-Malir, Shah Faisal Colony and Bagh-e-Korangi 11 to 15; {{sink_pop_gt10_k}} people live where it sank more than 10.
+```

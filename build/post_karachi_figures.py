@@ -76,7 +76,32 @@ def base(figsize=(10, 5.0)):
     return fig, ax, (x0, y0, x1, y1)
 
 
-def finish(ax, win, towns=True, rivers=True, scale=True):
+ROADS = {  # OSM name pattern -> label; the label sits on the longest piece of the road inside the window
+    "Shahrah.e.Faisal": "Shahrah-e-Faisal", "^Korangi Road": "Korangi Road", "University Road": "University Road",
+    "Rashid Minhas": "Rashid Minhas Road", "National Highway": "National Highway", "Lyari Expressway": "Lyari Expressway",
+    "Super Highway|M-9|Motorway": "Super Highway (M-9)", "Northern Bypass": "Northern Bypass",
+}
+
+
+def main_roads(ax, win):
+    """Trunk and primary roads as thin lines; the arteries in ROADS named along their longest segment."""
+    s = gpd.read_file(CC / "karachi_vectors.gpkg", layer="streets").to_crs(32642)
+    s = s[s.highway.isin(["motorway", "trunk", "primary"])]
+    s.plot(ax=ax, color="#8a7f70", lw=.9, alpha=.8, zorder=6)
+    x0, y0, x1, y1 = win
+    for pat, lab in ROADS.items():
+        r = s[s.name.fillna("").str.contains(pat, regex=True)].cx[x0:x1, y0:y1]
+        if r.empty:
+            continue
+        g = r.geometry.length.idxmax(); line = r.geometry[g]
+        p = line.interpolate(.3, normalized=True); q = line.interpolate(.35, normalized=True)
+        ang = np.degrees(np.arctan2(q.y - p.y, q.x - p.x))
+        ang = ang - 180 if ang > 90 else ang + 180 if ang < -90 else ang
+        ax.text(p.x, p.y, lab, fontsize=10.5, color="#5e5548", rotation=ang, rotation_mode="anchor", ha="center",
+                va="bottom", style="italic", path_effects=HALO, zorder=8)
+
+
+def finish(ax, win, towns=True, rivers=True, scale=True, roads=True):
     x0, y0, x1, y1 = win
     if towns:
         t = gpd.read_file(CC / "karachi_vectors.gpkg", layer="towns").to_crs(32642)
@@ -87,6 +112,8 @@ def finish(ax, win, towns=True, rivers=True, scale=True):
         if col:
             w = w[w[col].fillna("").str.contains("Lyari|Malir|لیاری|ملیر", regex=True)]
         w.plot(ax=ax, color="#4a6f8a", lw=1.3, zorder=6)
+    if roads:
+        main_roads(ax, win)
     if scale:
         sx, sy = x0 + .04 * (x1 - x0), y0 + .05 * (y1 - y0)
         ax.plot([sx, sx + 10000], [sy, sy], color=INK, lw=3, solid_capstyle="butt", zorder=9)
@@ -100,12 +127,13 @@ def label(ax, lon, lat, text, dx=0, dy=0, size=14, dot=True, ha="left", color=IN
     ax.text(x + dx, y + dy, text, fontsize=size, ha=ha, color=color, style=style, path_effects=HALO, zorder=11)
 
 
-def places(ax):
+def places(ax, skip=()):
     for lon, lat, t, ha, dx in ((67.03, 24.85, "Saddar", "left", 700), (67.13, 24.84, "Korangi", "left", 700),
                                 (66.99, 24.79, "Keamari", "right", -700), (67.20, 24.89, "Malir", "left", 700),
                                 (67.06, 24.97, "North Karachi", "left", 700), (66.97, 24.93, "Orangi", "right", -700)):
-        label(ax, lon, lat, t, dx=dx, ha=ha, size=13)
-    label(ax, 67.30, 24.77, "Arabian Sea", dot=False, size=15, color="#335a74", style="italic")
+        if t not in skip:
+            label(ax, lon, lat, t, dx=dx, ha=ha, size=13)
+    label(ax, 66.90, 24.805, "Arabian Sea", dot=False, size=15, color="#335a74", style="italic")
 
 
 def colorbar_below(fig, ax, cm, norm, ticks, text):
@@ -185,6 +213,12 @@ def sea(nb):
     nb["mangrove_km2_map"] = f"{np.nansum(np.where(mg > 0, mg, 0)) * .01:.0f}"
 
 
+SINKING_PLACES = (   # lon, lat, name, alignment, x and y offsets (m)
+    (67.187, 24.857, "Mansehra Colony", "left", 500, -900), (67.181, 24.869, "Gulistan-e-Malir", "left", 600, 250),
+    (67.172, 24.878, "Al Falah Society", "right", -500, 400), (67.152, 24.858, "Bagh-e-Korangi", "right", -500, -1000),
+    (67.081, 24.825, "Qayyumabad", "right", -500, 0), (67.108, 24.811, "Bhittai Colony", "left", 500, -500))
+
+
 def sinking(nb):
     v, b = band("insar_velocity.tif", "vel_vertical_mmyr")
     fig, ax, win = base()
@@ -193,7 +227,10 @@ def sinking(nb):
     cm, norm = ListedColormap(cols), BoundaryNorm(levels, len(cols))
     ax.imshow(np.ma.masked_invalid(v), extent=(b.left, b.right, b.bottom, b.top), cmap=cm, norm=norm, zorder=2,
               interpolation="nearest")
-    finish(ax, win); places(ax)
+    finish(ax, win); places(ax, skip=("Korangi", "Saddar"))
+    for lon, lat, t, ha, dx, dy in SINKING_PLACES:         # OSM place nodes; median rate within 350 m in the slide text
+        x, y = utm(lon, lat); ax.plot(x, y, "o", ms=4.5, color=INK, zorder=10)
+        ax.text(x + dx, y + dy, t, fontsize=11, ha=ha, path_effects=HALO, zorder=11)
     colorbar_below(fig, ax, cm, norm, levels, "mm a year, 2023–2025 (Sentinel-1), relative to the Mulri hills; −5 to +5: no detectable change")
     save(fig, "fig_sinking.png")
     s = pd.read_csv(CC / "insar_towns.csv")
