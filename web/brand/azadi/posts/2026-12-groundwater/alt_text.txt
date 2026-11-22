@@ -1,0 +1,17 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled The water we cannot see, introducing satellite maps of groundwater loss across South Asia and the Third Pole.
+
+Slide 2: Map of South Asia's regions coloured by groundwater change 2002 to 2025: darkest loss in Indian Punjab, Haryana and Delhi at minus 3.4 centimetres of water a year, then Uttar Pradesh minus 2.1 and Rajasthan minus 1.5; smaller losses in Pakistan's Punjab, Afghanistan, Nepal, Bihar and Bengal; gains in Gujarat and Maharashtra; hatched regions too small to resolve.
+
+Slide 3: Bar chart of groundwater change by region in cubic kilometres a year, 2002 to 2025: the largest losses in Uttar Pradesh and Uttarakhand, Rajasthan, Afghanistan, Northeast India, Indian Punjab and Pakistan's Punjab, in red; gains in Maharashtra and Qinghai in blue; uncertain changes in grey.
+
+Slide 4: Three maps of groundwater change for 2002 to 2009, 2010 to 2017 and 2018 to 2025: loss under Indian Punjab easing from dark red to orange, Pakistan's Punjab easing then darkening again after 2018, and central and western India turning blue with gains after 2018.
+
+Slide 5: Map of glacier ice loss 2000 to 2019 over the Hindu Kush, Karakoram, Himalaya and Tibetan Plateau in 50-kilometre cells, darkest along the Himalaya from Himachal to Bhutan and in south-east Tibet, with towns Gilgit, Leh, Kathmandu, Lhasa and Thimphu marked.
+
+Slide 6: Text slide linking groundwater pumping to land subsidence in Lahore and Karachi measured by radar satellites.
+
+Slide 7: Text slide on solutions: crops that need less water, metered and priced electricity for pumps with protection for small farmers, recharge from floods and canals, and public monitoring of wells.
+
+Slide 8: Text slide listing sources: GRACE and GRACE-FO mascons from JPL, CSR and GFZ, ERA5-Land and GLDAS land models, Hugonnet glacier change, and Sentinel-1 radar for subsidence, with code on GitHub.

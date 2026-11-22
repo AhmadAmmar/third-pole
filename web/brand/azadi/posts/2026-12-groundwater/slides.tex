@@ -1,0 +1,83 @@
+% azadi.asia post: groundwater of South Asia and the Third Pole from GRACE (water series).
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-groundwater --watch
+% Figures and numbers: python build/post_groundwater_figures.py (south-asia-groundwater outputs).
+% Lines starting with % are notes and are not printed.
+% Lahore InSAR (south-asia-groundwater lahore_insar.csv, earlier run): bowl of 152 km2 sinking > 10 mm/yr, peak about 58 mm/yr.
+
+\caption{
+Under the plains of north India and Pakistan, water is being pumped out faster than rain and rivers put it back. Satellites that weigh the Earth's water show nine regions losing groundwater beyond doubt, about {{gw_loss_km3}} cubic kilometres a year, while the glaciers above them melt. This post maps where, how fast, and what has changed since 2002.
+}
+\keywords{groundwater, GRACE, Third Pole, Indus, Ganges, Punjab, Haryana, Uttar Pradesh, Rajasthan, glaciers, Himalaya, Karakoram, aquifer, irrigation, water crisis}
+\tags{Groundwater, ThirdPole, SouthAsia, Water, ClimateJustice}
+
+\slide{cover}{}
+\kicker{Water · under the plains}
+\title{The water we cannot see}
+\alt{Cover slide titled The water we cannot see, introducing satellite maps of groundwater loss across South Asia and the Third Pole.}
+
+Farms and cities across South Asia run on groundwater pumped from wells, and nobody measures all of it. Since 2002 two pairs of satellites, GRACE and GRACE-FO, have weighed the water on and under the ground by measuring tiny changes in Earth's gravity.
+
+Removing soil moisture, snow and melting glaciers from that weight leaves the groundwater. This post maps it, region by region.
+
+\slide{figure}{fig_gw_units.png}
+\kicker{Groundwater · 2002 to 2025}
+\title{Falling under the plains}
+\alt{Map of South Asia's regions coloured by groundwater change 2002 to 2025: darkest loss in Indian Punjab, Haryana and Delhi at minus 3.4 centimetres of water a year, then Uttar Pradesh minus 2.1 and Rajasthan minus 1.5; smaller losses in Pakistan's Punjab, Afghanistan, Nepal, Bihar and Bengal; gains in Gujarat and Maharashtra; hatched regions too small to resolve.}
+\source{GRACE/GRACE-FO (JPL, CSR, GFZ) minus ERA5-Land and GLDAS stores; glaciers removed (Hugonnet et al. 2021)}
+
+Numbers are centimetres of water a year over each region. Under Indian Punjab, Haryana and Delhi the store falls by {{gw_ipun}} centimetres a year, under Uttar Pradesh {{gw_up}} and Rajasthan {{gw_raj}}: the wheat and rice belt pumps more than the monsoon returns. Pakistan's Punjab loses {{gw_ppun}}.
+
+Hatched regions are too small for the satellites to resolve alone.
+
+\slide{figure}{fig_gw_volumes.png}
+\kicker{Groundwater · the volume}
+\title{Cubic kilometres a year}
+\alt{Bar chart of groundwater change by region in cubic kilometres a year, 2002 to 2025: the largest losses in Uttar Pradesh and Uttarakhand, Rajasthan, Afghanistan, Northeast India, Indian Punjab and Pakistan's Punjab, in red; gains in Maharashtra and Qinghai in blue; uncertain changes in grey.}
+\source{south-asia-groundwater regional trends with 95% uncertainty; volume = trend × region area}
+
+Large regions lose large volumes even at slow rates. Uttar Pradesh loses {{gw_up_km3}} cubic kilometres a year, Rajasthan {{gw_raj_km3}}, Afghanistan {{gw_afg_km3}} and Indian Punjab {{gw_ipun_km3}}; together, the {{gw_loss_units}} regions losing beyond the uncertainty lose about {{gw_loss_km3}} cubic kilometres of water a year.
+
+\slide{figure}{fig_gw_periods.png}
+\kicker{Groundwater · what changed}
+\title{Slower in India, faster again in Pakistan}
+\alt{Three maps of groundwater change for 2002 to 2009, 2010 to 2017 and 2018 to 2025: loss under Indian Punjab easing from dark red to orange, Pakistan's Punjab easing then darkening again after 2018, and central and western India turning blue with gains after 2018.}
+\source{GRACE 2002–2017, GRACE-FO 2018–2025; same colour classes in every panel}
+
+Under Indian Punjab and Haryana the loss slowed from {{ipun_0209}} centimetres a year in 2002–2009 to {{ipun_1017}} and {{ipun_18}}, in the years after rules delayed rice planting. In Pakistan's Punjab it eased from {{ppun_0209}} to {{ppun_1017}}, then quickened to {{ppun_18}} after 2018. Wetter monsoons after 2018 refilled aquifers in Gujarat and central India.
+
+\slide{figure}{fig_gw_glaciers.png}
+\kicker{Ice · counted out first}
+\title{Melting ice, counted apart}
+\alt{Map of glacier ice loss 2000 to 2019 over the Hindu Kush, Karakoram, Himalaya and Tibetan Plateau in 50-kilometre cells, darkest along the Himalaya from Himachal to Bhutan and in south-east Tibet, with towns Gilgit, Leh, Kathmandu, Lhasa and Thimphu marked.}
+\source{Hugonnet et al. (2021), glacier elevation change 2000–2019, as water: 850 kg per cubic metre}
+
+The satellites weigh all water, so melting glaciers would look like groundwater loss. Their loss, measured from repeated elevation maps, is removed first; it is heaviest along the Himalaya and in south-east Tibet, lighter in the Karakoram.
+
+Melt feeds the rivers for now; as glaciers shrink, the June to September meltwater that helps recharge the plains will fall.
+
+\slide{text}{}
+\kicker{Groundwater · cities}
+\title{When pumping makes the ground sink}
+\alt{Text slide linking groundwater pumping to land subsidence in Lahore and Karachi measured by radar satellites.}
+
+Where wells draw water from clay layers, the clay compacts and the ground sinks. Radar satellites show it in Lahore, where a bowl of 152 square kilometres sinks faster than 10 millimetres a year, up to about 58, and in Karachi's Korangi and Landhi, up to 15.
+
+Sinking cannot be undone: the compacted clay will not hold water again, and the land it lowers floods more easily.
+
+\slide{text}{}
+\kicker{Groundwater · what would help}
+\title{Recharge more, pump less}
+\alt{Text slide on solutions: crops that need less water, metered and priced electricity for pumps with protection for small farmers, recharge from floods and canals, and public monitoring of wells.}
+
+The loss is driven by irrigation for rice and wheat. Guaranteed prices for crops that need less water, such as millets, pulses and maize, would let farmers switch without losing income. Free electricity for pumps encourages pumping; supplying it in fixed daily hours limits it while keeping farming affordable for small farmers.
+
+Floodwater and canal water can be led into the ground through recharge wells and ponds. And wells should be measured in public, in Pakistan as in India, so that losses are seen before the ground sinks.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: GRACE and GRACE-FO mascons from JPL, CSR and GFZ, ERA5-Land and GLDAS land models, Hugonnet glacier change, and Sentinel-1 radar for subsidence, with code on GitHub.}
+
+Groundwater is the ensemble of three GRACE and GRACE-FO solutions (JPL, CSR, GFZ), April 2002 to the latest month, minus soil moisture, snow and canopy water from ERA5-Land and GLDAS and minus glacier loss from Hugonnet and colleagues (2021). Trends are fitted by period, with a step allowed across the 2017–2018 gap between missions; regions smaller than the satellites resolve are hatched.
+
+Subsidence is from Sentinel-1 radar processed with HyP3 and MintPy. The code is open at github.com/AhmadAmmar/south-asia-groundwater.
