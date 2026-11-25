@@ -83,3 +83,20 @@ free account; **request** needs an application. Not all have been tested from he
 3. AERONET and US embassy PM2.5 against Sentinel-5P and MODIS in the smog work.
 4. WGMS field mass balance and Hugonnet 2021 against GRACE Karakoram loss.
 5. India-WRIS and IGRAC wells against GRACE groundwater loss in Punjab and Haryana.
+
+## 4. ICIMOD and COP31 resources (added 2026-11-25)
+- HI-WISE assessment, "Water, Ice, Society, and Ecosystems in the Hindu Kush Himalaya" (2023): up to 80% of glacier
+  volume lost by 2100 on current emissions; 67% of ecoregions and 39% of four biodiversity hotspots outside protected areas.
+- HKH Snow Update 2026: snow persistence 27% below normal, Nov 2025 to Mar 2026, fourth year running.
+- HKH Glacier Outlook 2026 (lib.icimod.org/records/fk7f9-2ha88); ICIMOD Annual Report 2025 (lib.icimod.org/records/at7wn-bbz57);
+  ICIMOD submission to SB64 (glacier area -12%, ice reserve -9%, 1990-2020).
+- ICIMOD COP31 press releases (12 Nov 2026 dialogue): ice loss doubled since 2000; about 10% of Central/Eastern Himalaya
+  glacier mass left at 3 C vs 35% at 1.5 C.
+- ICIMOD Regional Database System, rds.icimod.org; library, lib.icimod.org (open PDFs).
+- COP31 outcome: Carbon Brief "COP31: key outcomes"; UN DESA; lobby counts from Kick Big Polluters Out.
+
+## 5. New open layers downloaded (shared-geodata)
+- Global Dam Watch v1.0 (figshare 25988293, CC BY 4.0): data/global/gdw. Lacks most dams built or planned after 2020;
+  FHReD future-dam list has no direct download.
+- GBIF snow leopard records (383 worldwide, 206 in the region): data/third_pole/species.
+- Still missing: WDPA protected areas (China's not public), Hansen forest loss tiles, NASA landslide catalogue (404).
