@@ -218,3 +218,29 @@ first recorded version
 -COP31 outcomes from Carbon Brief, CNN and UN DESA, 22–23 November 2026; the mountains agenda from ICIMOD, Outlook India and the Inquirer. Lobby counts from Kick Big Polluters Out; data centres and carbon capture from the IEA; offsets from West et al., Science, 2023; Pakistan's floods from its 2022 post-disaster needs assessment. Maps from the GLOF database v4.2, Global Dam Watch v1.0 and our own analyses.
 +The outcome of COP31 is taken from Carbon Brief, UN DESA and CNN, 22–23 November 2026, and the mountains agenda from ICIMOD, Outlook India and the Inquirer. Counts of industry representatives come from Kick Big Polluters Out; figures on data centres and carbon capture from the International Energy Agency; the evaluation of offsets from West and others, Science, 2023; and Pakistan's flood costs from its 2022 post-disaster needs assessment. The maps use the GLOF database version 4.2, Global Dam Watch version 1.0 and our own analyses.
 ```
+
+## 2026-11-25 19:31:25
+
+```diff
+--- before
++++ after
+@@ -16 +16 @@
+-% allow: most, high, many, worst, further
++% allow: most, high, many, worst, further, long, large
+@@ -51 +51 @@
+-In October 2023 a flood from South Lhonak Lake in Sikkim destroyed the 1,200-megawatt Teesta-III dam at Chungthang, and in August 2024 a flood buried much of Thame, a Sherpa village below Everest.
++In October 2023 a flood from South Lhonak Lake in Sikkim destroyed the 1,200-megawatt Teesta-III dam at Chungthang, and in August 2024 a flood buried a large part of Thame, a Sherpa village below Everest.
+@@ -85 +85 @@
+-A net zero target allows a company or country to keep emitting as long as it promises to remove an equal amount of carbon dioxide later, often through methods that do not yet work at scale. Carbon capture plants worldwide store about 50 million tonnes of carbon dioxide a year, according to the International Energy Agency, which is roughly 0.1% of the emissions from energy.
++A net zero target allows a company or country to keep emitting as long as it promises to remove an equal amount of carbon dioxide later, using methods that have not yet been shown to work at the scale required. Carbon capture plants worldwide store about 50 million tonnes of carbon dioxide a year, according to the International Energy Agency, which is roughly 0.1% of the emissions from energy.
+```
+
+## 2026-11-25 19:33:25
+
+```diff
+--- before
++++ after
+@@ -27 +27 @@
+-\urdu{کوپ 31 اور تیسرا قطب}
++\urdu{کوپ ۳۱ اور تیسرا قطب}
+```
