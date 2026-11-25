@@ -204,14 +204,14 @@ def render_svg4(s, n, of, post):
     if dark:
         bg, fg, mu = "#000000", "#ffffff", "#b8b8b8"
     name = s.get("title", s.get("number", str(n)))
-    if s["type"] == "number":
+    if s["type"] == "number" and not dark:
         bg, fg, mu = V4["num_bg"], V4["num_fg"], "#b9c2cc"
     chrome = chrome4(n, of, fg, mu)
     if s["type"] == "cover":
         a, y = heading4(s, 300, 84, fg, mu, max_lines=3)
         body = chrome + a + text_block(y + 60, s["paragraphs"], fg, H - 160, name)
     elif s["type"] == "number":
-        num = f'<text x="{X0 - 6}" y="400" font-family="{k.SANS}" font-weight="600" font-size="210" fill="{fg}">{k.esc(s["number"])}</text>'
+        num = f'<text x="{X0 - 6}" y="400" font-family="{k.SANS}" font-weight="600" font-size="210" fill="{"#e0453a" if dark else fg}">{k.esc(s["number"])}</text>'
         u, yu = k.lines(X0, 500, s.get("unit", ""), 40, 40, k.SANS, fg, 1.2, 600)
         src_lines = k.wrap(s.get("source", ""), 92)
         src, _ = k.lines(X0, BOTTOM + 10 - 25 * (len(src_lines) - 1), s.get("source", ""), 92, 20, k.SANS, mu, 1.25)

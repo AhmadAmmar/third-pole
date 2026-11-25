@@ -70,3 +70,65 @@ first recorded version
 +
 +\slide{text}{}
 ```
+
+## 2026-11-25 21:08:12
+
+```diff
+--- before
++++ after
+@@ -99,0 +100,44 @@
++\slide{number}{}
++\kicker{Who gets what}
++\number{24–55%}
++\unit{of the new value a garment worker creates is paid back to them as wages; the rest, 45 to 76%, goes to the owner of the factory}
++\source{Our estimate; see the previous slide}
++\alt{Large red figure 24 to 55 percent: the share of the new value a Bangladeshi garment worker creates that is paid back as wages.}
++
++\slide{figure}{fig_share.png}
++\kicker{Contrasts}
++\title{The worker's share, measured four ways}
++\alt{Four horizontal bars: workers are paid 24 to 55 percent of the new value they create; all factory labour receives 12 percent of the export price; sewing wages are 2.3 to 3.3 percent of a basic T-shirt's factory price; and under 1 percent of a 29-euro T-shirt's shop price reaches the worker.}
++\source{Our estimate; Clean Clothes Campaign; cost sheets of four factories (2023)}
++
++Each bar compares the worker's pay with a different whole. Measured against the new value the worker creates in a year, the wage is 24 to 55%. Measured against the price the factory charges the buyer, which also includes fabric and machines, all factory labour together receives 12%, and the sewing of a basic T-shirt costs 2.3 to 3.3% of its price.
++
++Measured against the shop price in Europe, the worker receives under 1%. The further the garment travels from the factory, the smaller the worker's share becomes.
++
++\slide{text}{}
++\kicker{Is it theft?}
++\title{Exploitation without breaking the rules}
++\alt{Text slide explaining why, in Marx's analysis, surplus value is not theft in the legal sense: the employer pays for labour-power at its market value, and the surplus arises from using it longer than needed to reproduce the wage.}
++
++By the rules of the market, most of this is not theft. The employer pays the going price for the worker's capacity to work, and the law calls that a fair contract. Marx's point is that exploitation happens inside a fair exchange: the capacity to work creates more value in a day than it costs to keep, and the buyer keeps the difference.
++
++Theft in the ordinary sense happens as well, when wages and overtime go unpaid or factories close without paying, as in the Ashulia strikes of September 2024. But even a factory that pays every taka on time takes surplus value. Ending outright theft is a demand for the law to be obeyed; ending exploitation means changing who owns and controls production.
++
++\slide{text}{}
++\kicker{Where it happens}
++\title{On the factory floor, then shared out}
++\alt{Text slide explaining that surplus value is created on the factory floor during the unpaid hours of the working day, and then divided among factory owners, foreign brands, landlords, banks, shippers and the state.}
++
++Exploitation happens in one place: on the production line in Ashulia, Gazipur, Narayanganj or Chattogram, during the hours after a worker has created the value of their wage. The surplus is created there, not in the shop or at the port.
++
++It is then divided. Brands that pay 13.76 euros a kilogram, less than half of the 29 euros they pay for Vietnamese clothing, take a large part through low prices; the factory owner keeps the rest as profit, and pays some of it to banks as interest, to landlords as rent and to the state as tax. Each of them lives on the same unpaid hours.
++
++\slide{text}{}
++\kicker{The rate of exploitation today}
++\title{82 to 314 taka for every 100 paid}
++\alt{Text slide on the rate of exploitation: for every 100 taka paid in wages, workers create between 82 and 314 taka of surplus value, and what the 2026 wage rise could change.}
++
++Marx measured exploitation as the ratio of surplus value to wages, called the rate of surplus value or rate of exploitation. On 2024–25 figures, for every 100 taka a Bangladeshi garment worker is paid, they create between 82 and 314 taka for their employer.
++
++If every wage rose by the 36% of the new minimum and output per worker stayed the same, the rate would fall to between 34 and 205 taka per 100. That is why employers answer wage rises with higher hourly targets: more output per worker restores the rate. A wage rise counts only if the pace of work does not rise with it.
++
+@@ -127,0 +172,9 @@
++\kicker{How and when it can change}
++\title{Three ways to lower the rate, one way to end it}
++\alt{Text slide on how the rate of exploitation can be reduced, by higher wages, a shorter working day and control over the pace of work, and when: the next wage review by 2029 and the end of duty-free access to Europe, and how it can be ended by changing ownership of production.}
++
++The rate falls when wages rise, when the working day becomes shorter without a cut in pay, and when workers control the pace of the line, so that the same pay is not bought with more output. Each has been won before: every rise in the minimum since 2006 followed a strike.
++
++The next moments are fixed. Under the 2026 amendment the minimum must be reviewed again by 2029, and Bangladesh's duty-free access to Europe ends after the transition that follows its graduation, when factory owners will press for lower costs. Lowering the rate is a matter of organisation; ending it requires that the factories be owned and run by the people who work in them.
++
++\slide{text}{}
+```

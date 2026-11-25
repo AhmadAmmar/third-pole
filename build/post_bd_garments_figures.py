@@ -83,3 +83,23 @@ ax.set_yticks([]); ax.spines[["top", "right", "left"]].set_visible(False); ax.se
 fig.subplots_adjust(left=.03, right=.97, top=.97, bottom=.2); save(fig, "fig_day.png")
 
 # 4. garment-belt map dropped: open place data showed offices, not factories (needs Open Supply Hub or Mapped in Bangladesh)
+
+# 5. who gets what: shares of value, with contrasts (each bar states its own whole)
+nv_lo, nv_hi = C["new_value_per_worker_lo_usd"], C["new_value_per_worker_hi_usd"]
+keep = (C["v_low_usd"] / nv_hi * 100, C["v_high_usd"] / nv_lo * 100)
+sew = C["wage_share_of_fob_tshirt_pct"]
+rows = [("of the new value they create,\nthe worker is paid", keep),
+        ("of the factory's export price goes\nto all factory labour", (I["wage_share_export_price"]["value"] * 100,) * 2),
+        ("of a basic T-shirt's factory price\npays for its sewing", tuple(sew)),
+        ("of a 29-euro T-shirt in a European\nshop reaches the worker", (I["worker_share_retail"]["value"] * 100,) * 2)]
+fig, ax = plt.subplots(figsize=(7.2, 4.6))
+for i, (lab, (a, b)) in enumerate(rows):
+    yy = len(rows) - 1 - i
+    ax.barh(yy, 100, color="#262626", height=.5)
+    ax.barh(yy, b, color=RED, height=.5, alpha=.45); ax.barh(yy, a, color=RED, height=.5)
+    txt = f"{a:.0f}–{b:.0f}%" if round(a) != round(b) else (f"{a:.0f}%" if a > 1 else "under 1%")
+    if sew[0] <= a <= sew[1] and a != b: txt = f"{a:.1f}–{b:.1f}%"
+    ax.text(max(b, 1) + 1.5, yy, txt, va="center", fontsize=15, weight="bold", color=INK)
+    ax.text(0, yy + .38, lab, va="bottom", fontsize=10, color=MU, linespacing=1.1)
+ax.set_xlim(0, 100); ax.set_ylim(-.45, len(rows) - .1); ax.axis("off")
+fig.subplots_adjust(left=.02, right=.98, top=.99, bottom=.01); save(fig, "fig_share.png")

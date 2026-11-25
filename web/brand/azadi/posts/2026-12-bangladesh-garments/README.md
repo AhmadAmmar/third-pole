@@ -12,7 +12,7 @@ Bangladesh, garment workers, RMG, minimum wage, wage board, Ashulia, Gazipur, Ra
 
 #Bangladesh #GarmentWorkers #MinimumWage #LabourRights #Marxism
 
-## Slides (15)
+## Slides (20)
 
 1. Who gains from Bangladesh's garment workers
 2. The garment minimum wage, 1986–2026
@@ -23,22 +23,29 @@ Bangladesh, garment workers, RMG, minimum wage, wage board, Ashulia, Gazipur, Ra
 7. Paid and unpaid hours in an eight-hour day
 8. How many hours buy the T-shirt
 9. The calculation behind the working day
-10. Factory owners, buyers and the price per kilogram
-11. Tazreen, Rana Plaza and the Accord
-12. The uprising and the factories
-13. Organising around production, not only wages
-14. The limits of the calculation
-15. Where these numbers come from
+10. The worker's share, measured four ways
+11. Exploitation without breaking the rules
+12. On the factory floor, then shared out
+13. 82 to 314 taka for every 100 paid
+14. Factory owners, buyers and the price per kilogram
+15. Tazreen, Rana Plaza and the Accord
+16. The uprising and the factories
+17. Three ways to lower the rate, one way to end it
+18. Organising around production, not only wages
+19. The limits of the calculation
+20. Where these numbers come from
 
 ## Figure sources
 
 - Cost sheets of four factories, Journal of Textile Science and Technology (2023); our estimate of sewing wages
 - Our estimate from EPB export data, BGMEA employment and cost sheets; see the next slide
+- Our estimate; Clean Clothes Campaign; cost sheets of four factories (2023)
+- Our estimate; see the previous slide
 - The Daily Star (wage history); AP, Washington Post and Business Recorder, 25 November 2026
 
 ## Files
 
-- Upload: `instagram/01.png` to `instagram/15.png` (1080 x 1350)
+- Upload: `instagram/01.png` to `instagram/21.png` (1080 x 1350)
 - Caption with keywords and hashtags: `caption.txt`
 - Alt text for each slide: `alt_text.txt`
 - Large versions (2160 x 2700): `large/`; editable vector slides: `svg/`
