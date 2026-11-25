@@ -12,20 +12,23 @@ Bangladesh, garment workers, RMG, minimum wage, wage board, Ashulia, Gazipur, Ra
 
 #Bangladesh #GarmentWorkers #MinimumWage #LabourRights #Marxism
 
-## Slides (12)
+## Slides (15)
 
 1. Who gains from Bangladesh's garment workers
 2. The garment minimum wage, 1986–2026
 3. Seventeen thousand taka, by four votes to two
-4. What a wage pays for
-5. Where a T-shirt's factory price goes
-6. Paid and unpaid hours in an eight-hour day
-7. The calculation behind the working day
-8. Factory owners, buyers and the price per kilogram
-9. Tazreen, Rana Plaza and the Accord
-10. The uprising and the factories
-11. Organising around production, not only wages
-12. Where these numbers come from
+4. Where the numbers come from, and three symbols
+5. What a wage pays for
+6. Where a T-shirt's factory price goes
+7. Paid and unpaid hours in an eight-hour day
+8. How many hours buy the T-shirt
+9. The calculation behind the working day
+10. Factory owners, buyers and the price per kilogram
+11. Tazreen, Rana Plaza and the Accord
+12. The uprising and the factories
+13. Organising around production, not only wages
+14. The limits of the calculation
+15. Where these numbers come from
 
 ## Figure sources
 
@@ -35,7 +38,7 @@ Bangladesh, garment workers, RMG, minimum wage, wage board, Ashulia, Gazipur, Ra
 
 ## Files
 
-- Upload: `instagram/01.png` to `instagram/12.png` (1080 x 1350)
+- Upload: `instagram/01.png` to `instagram/15.png` (1080 x 1350)
 - Caption with keywords and hashtags: `caption.txt`
 - Alt text for each slide: `alt_text.txt`
 - Large versions (2160 x 2700): `large/`; editable vector slides: `svg/`

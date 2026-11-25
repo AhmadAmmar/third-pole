@@ -200,6 +200,9 @@ def heading4(s, y0, size, fg, mu, max_lines=2):
 
 def render_svg4(s, n, of, post):
     bg, fg, mu = V4["bg"], V4["fg"], V4["mu"]
+    dark = r"\theme{dark}" in (post / "slides.tex").read_text(encoding="utf-8")   # Marxian-economics series: black, as the Sialkot deck
+    if dark:
+        bg, fg, mu = "#000000", "#ffffff", "#b8b8b8"
     name = s.get("title", s.get("number", str(n)))
     if s["type"] == "number":
         bg, fg, mu = V4["num_bg"], V4["num_fg"], "#b9c2cc"
@@ -215,7 +218,7 @@ def render_svg4(s, n, of, post):
         body = chrome + num + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30 - 25 * len(src_lines), name) + src
     elif s["type"] == "figure":
         a, y = heading4(s, 120, 52, fg, mu)
-        FULL = W
+        FULL = W - 96 if dark else W                       # dark theme: stay inside the white box outline
         fp = trim(post / s["figure"]); natural = fig_height(fp, FULL); legibility(fp, min(natural, 960), FULL)
         for cap in (960, 920, 880, 840, 800, 760, 720, 680, 640, 600, 560, 520, 480, 440, 400):
             fh = min(natural, cap)
@@ -229,7 +232,7 @@ def render_svg4(s, n, of, post):
         if fh < 600 and natural > 600:
             print(f"  layout, {s['figure']}: shrunk to {fh} px tall to make room for text; move a paragraph to a text slide", flush=True)
         w_img = FULL * min(1, fh / natural) if natural > fh else FULL
-        body = chrome + a + image(fp, (FULL - w_img) / 2, y - 10, w_img, fh) + src + txt
+        body = chrome + a + image(fp, (W - w_img) / 2, y - 10, w_img, fh) + src + txt
     elif s["type"] == "list":
         # a key or legend set as rows, not a paragraph: "12 [s] Muzaffarabad, 2019: what happened" per paragraph.
         # The circle colour matches the map (d disaster, s struggle, p project, n neutral).
@@ -255,6 +258,8 @@ def render_svg4(s, n, of, post):
     else:
         a, y = heading4(s, 150, 58, fg, mu)
         body = chrome + a + text_block(y + 30, s["paragraphs"], fg, BOTTOM + 40, name)
+    if dark:                                              # white box outline, as in the Sialkot deck
+        body = f'<rect x="28" y="28" width="{W - 56}" height="{H - 56}" fill="none" stroke="#ffffff" stroke-width="3"/>' + body
     return k.svg((W, H), body, bg, f"azadi.asia slide {n}")
 
 
