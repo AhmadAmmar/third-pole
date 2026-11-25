@@ -132,3 +132,54 @@ first recorded version
 +
 +\slide{text}{}
 ```
+
+## 2026-11-25 21:14:20
+
+```diff
+--- before
++++ after
+@@ -133 +133 @@
+-It is then divided. Brands that pay 13.76 euros a kilogram, less than half of the 29 euros they pay for Vietnamese clothing, take a large part through low prices; the factory owner keeps the rest as profit, and pays some of it to banks as interest, to landlords as rent and to the state as tax. Each of them lives on the same unpaid hours.
++It is then divided. Brands that pay 13.76 euros a kilogram, 7.4% less than a year earlier and less than half of the 29 euros they pay for Vietnamese clothing, take a large part through low prices; the factory owner keeps the rest as profit, and pays some of it to banks as interest, to landlords as rent and to the state as tax. Each of them lives on the same unpaid hours.
+@@ -145,9 +144,0 @@
+-\kicker{Where the value goes}
+-\title{Factory owners, buyers and the price per kilogram}
+-\alt{Text slide on how the value created in Bangladesh is divided between factory owners and foreign buyers, the falling price per kilogram paid in the European Union, and the comparison with Vietnam.}
+-
+-The surplus value created in Ashulia and Gazipur is divided between factory owners and the brands that buy their clothes. Buyers pay low prices and take the retail margin: workers receive under 1% of the price of a 29-euro T-shirt sold in Europe, according to the Clean Clothes Campaign, and about 12% of the factory's export price when all factory labour is counted.
+-
+-The price the European Union pays per kilogram of Bangladeshi clothing fell by 7.4% in 2026, to 13.76 euros, against 29 euros for clothing from Vietnam. When buyers pay less per garment, factory owners protect their share by pressing workers for faster lines and longer hours.
+-
+-\slide{text}{}
+@@ -198,8 +189,22 @@
+-\slide{text}{}
+-\kicker{Sources and methods}
+-\title{Where these numbers come from}
+-\alt{Text slide listing sources: the Export Promotion Bureau, BGMEA, The Daily Star, AP, Washington Post and Business Recorder, a 2023 cost-sheet study, the Clean Clothes Campaign, Eurostat, and the UN human rights office.}
+-
+-Exports are from the Export Promotion Bureau, via BSS News and bjournal.net; employment from the BGMEA (June 2024); the wage history from The Daily Star and the 2026 decision from AP, the Washington Post and Business Recorder. Factory costs are from a 2023 cost-sheet study in the Journal of Textile Science and Technology, price shares from the Clean Clothes Campaign and Public Eye, prices per kilogram from Eurostat, and the killings of 2024 from the UN human rights office. The calculations, with every assumption, are in our open code.
+-
+-Code: github.com/AhmadAmmar.
++\slide{list}{}
++\kicker{References}
++\title{References}
++\alt{Numbered list of references: Export Promotion Bureau, BGMEA, The Daily Star, AP and Washington Post, Business Recorder, Journal of Textile Science and Technology, Clean Clothes Campaign, Eurostat, UN human rights office, and the open code for the calculations.}
++
++1 [n] Export Promotion Bureau, 2025–26: garment exports, via BSS News and bjournal.net
++
++2 [n] BGMEA, 2024: garment workers and share of women
++
++3 [n] The Daily Star: minimum-wage history, 1986–2023
++
++4 [n] AP, Washington Post, Business Recorder, 2026: the wage board decision
++
++5 [n] Journal of Textile Science and Technology, 2023: T-shirt cost sheets
++
++6 [n] Clean Clothes Campaign, Public Eye: workers' share of retail prices
++
++7 [n] Eurostat, 2026: EU import prices per kilogram
++
++8 [n] UN Human Rights Office, 2025: the killings of July–August 2024
++
++9 [n] Our calculations, every assumption stated: github.com/AhmadAmmar
+```
