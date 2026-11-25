@@ -140,10 +140,11 @@ def render_svg(s, n, of, post):
         body = chrome + num + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30 - 25 * len(src_lines), name) + src
     elif s["type"] == "figure":
         a, y = k.lines(X0, 250, s["title"], 27, 56, k.SERIF, fg, 1.06, 600)
-        fp = post / s["figure"]; natural = fig_height(fp, X1 - X0 + 40); legibility(fp, min(natural, 800), X1 - X0 + 40)
-        # tallest figure (up to 800 px) whose text still fits at a readable 27 px or more; tall maps (a whole region)
-        # were shrunk to half the slide width by the old fixed cap of 560 px. Falls back to 560 and the usual sizes.
-        for cap in (800, 760, 720, 680, 640, 600, 560):
+        # figures run edge to edge (the full 1080 px slide width, no side margins) and up to 920 px tall, the largest
+        # size at which the text below still fits at a readable 27 px or more; maps gain about 10% in width.
+        FULL = W
+        fp = post / s["figure"]; natural = fig_height(fp, FULL); legibility(fp, min(natural, 920), FULL)
+        for cap in (920, 880, 840, 800, 760, 720, 680, 640, 600, 560):
             fh = min(natural, cap)
             src, ys = k.lines(X0, y - 20 + fh + 22, s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
             try:
@@ -152,8 +153,8 @@ def render_svg(s, n, of, post):
             except ValueError:
                 if cap == 560:
                     raise
-        w_img = (X1 - X0 + 40) * min(1, fh / natural) if natural > fh else X1 - X0 + 40
-        body = chrome + a + image(fp, X0 - 20 + (X1 - X0 + 40 - w_img) / 2, y - 20, w_img, fh) + src + txt
+        w_img = FULL * min(1, fh / natural) if natural > fh else FULL
+        body = chrome + a + image(fp, (FULL - w_img) / 2, y - 20, w_img, fh) + src + txt
     else:
         a, y = k.lines(X0, 250, s["title"], 27, 62, k.SERIF, fg, 1.06, 600)
         body = chrome + a + f'<rect x="{X0}" y="{y - 18:.0f}" width="96" height="6" fill="{ac}"/>' + text_block(y + 40, s["paragraphs"], fg, BOTTOM, name)

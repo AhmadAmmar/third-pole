@@ -2,7 +2,7 @@
 % Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-thirdpole-ecology --watch
 % Figures: python build/post_ecology_figures.py; python build/post_ecology_events.py. Reused: cryosphere, groundwater,
 %   air-map and astore posts (their numbers.json for the values written below).
-% allow: most, low, spring, winter, high, cheap (most ice outside the poles is the region's definition; the rest are quantified or plain seasons)
+% allow: some, most, cheap, low, spring, winter, high, cheap (most ice outside the poles is the region's definition; the rest are quantified or plain seasons)
 % Cumulative CO2 since 1850: US about 20%, India about 3% (Carbon Brief, 2021).
 % Our numbers: snow days per decade 2001-2025 (Karakoram +3.9, Tibetan Plateau -1.7, Tian Shan -4.0); Hi-MAG lakes
 %   12,593 (2008) to 15,348 (2017); GLOF DB 1,386 events, 603 since 2010; permafrost 2.03 m km2; GRACE groundwater
@@ -30,6 +30,15 @@ The Third Pole is the mountain system from the Hindu Kush and Karakoram through 
 
 These slides map its problems one by one, then ask who causes them and what should be done.
 
+\slide{text}{}
+\kicker{Words we use · a short glossary}
+\title{Reading the mountains}
+\alt{Glossary slide explaining glacier, moraine, glacial lake outburst flood, permafrost, aquifer and snow persistence in plain words.}
+
+A glacier is ice that builds up from years of snow and flows downhill, from under 10 to over 100 metres a year. As it moves it pushes rock and mud ahead and to its sides; the ridges it leaves are called moraines. A glacial lake outburst flood happens when a lake held back by a moraine or by ice breaks through it and empties in hours.
+
+Permafrost is ground that stays frozen for two years or more. An aquifer is rock or sand under the ground that holds water, the water wells draw. Snow persistence is the share of a season that snow stays on the ground.
+
 \slide{figure}{fig_snow.png}
 \kicker{Snow · 2001 to 2025}
 \title{Less snow, sooner gone}
@@ -46,9 +55,9 @@ ICIMOD measured snow persistence 27% below normal from November 2025 to March 20
 \alt{Bar chart of snow persistence each November-to-March season from 2002-03 to 2025-26 across the whole Third Pole, as percent above or below normal from our analysis, with ICIMOD's figure of 27 percent below normal for 2025-26 marked as a gold diamond; our bar for that season is 9 percent below.}
 \source{MODIS Terra eight-day snow, 2002–2026, our analysis; ICIMOD Snow Update 2026}
 
-Bars: share of each November–March with snow on the ground, as % above or below the 2004–2023 average, across the Third Pole. We find 2025–26 9% below normal; ICIMOD reports 27% below and a fourth low year, which we do not see.
+Bars: snow persistence each winter, % above or below the 2004–2023 average. We find 2025–26 9% below normal; ICIMOD reports 27% and a fourth low year.
 
-ICIMOD covers 12 Himalayan basins with daily images; we include the Tian Shan and inner Tibet, with eight-day images that smooth out lows. Next: repeat their basins and product.
+They count 12 Himalayan basins with daily images; we add the Tian Shan and inner Tibet, with eight-day images that smooth out lows.
 
 \slide{figure}{fig_lakes.png}
 \kicker{Glacial lakes · 2008 to 2017}
@@ -56,7 +65,7 @@ ICIMOD covers 12 Himalayan basins with daily images; we include the Tian Shan an
 \alt{Map of glacial lakes across the Third Pole, with lakes that appeared between 2008 and 2017 highlighted, in the Himalaya and southeastern Tibet.}
 \source{Hi-MAG glacial lake inventory, 2008 and 2017}
 
-As glaciers retreat, meltwater pools behind the loose rock they leave. The number of glacial lakes rose from 12,593 in 2008 to 15,348 in 2017. When a moraine dam breaks, the lake empties in hours.
+As glaciers melt back, water collects in the hollows they leave, held in by moraines, the heaps of loose rock the ice once pushed. The number of these lakes rose from 12,593 in 2008 to 15,348 in 2017. A moraine is not built to hold water; when one gives way, the lake empties in hours.
 
 The outburst flood database records 1,386 such floods in the region since 1833, 603 of them since 2010; better satellite detection explains part of that rise.
 
@@ -86,7 +95,7 @@ Each dam stops fish, sediment and the floods that build farmland downstream, and
 \alt{Map of the Indus, Ganges and Brahmaputra plains coloured by the change in groundwater storage measured by the GRACE satellites: strong losses under Indian Punjab, Haryana, Rajasthan, Uttar Pradesh and Afghanistan, and a small gain in Tibet.}
 \source{GRACE and GRACE-FO, 2002–2025, our analysis}
 
-Below the mountains, nine regions lose groundwater beyond the measurement uncertainty, about 28 cubic kilometres a year. Under Indian Punjab, Haryana and Delhi the store falls by 3.4 centimetres of water a year.
+The GRACE satellites weigh underground water from space through tiny changes in gravity. Nine regions lose it beyond the measurement uncertainty, about 28 cubic kilometres a year; under Indian Punjab, Haryana and Delhi, 3.4 centimetres of water a year.
 
 The cause is pumping, not the weather: free or cheap electricity for tube wells, and a rice and wheat economy built for state procurement and export.
 
@@ -104,7 +113,7 @@ Each winter, smoke from coal plants, brick kilns, traffic and burning crop stubb
 \alt{Map of the Third Pole with snow leopard records from GBIF in green, clustered in Ladakh, Nepal, the Pamir, the Tian Shan and Qinghai, and dams in grey along the range's edges and southeastern valleys.}
 \source{GBIF occurrence records, 25 November 2026; Global Dam Watch v1.0}
 
-Only {{sl_n}} snow leopard records with coordinates exist in the open global database for the whole region: the cat is known from where people looked, not where it lives. ICIMOD finds 67% of the region's ecoregions and 39% of its four biodiversity hotspots outside protected areas.
+Only {{sl_n}} snow leopard records with coordinates exist in the open global database for the whole region: the cat is known from where people looked, not where it lives. ICIMOD finds 67% of the region's ecoregions, the distinct kinds of natural landscape, and 39% of its four biodiversity hotspots outside protected areas.
 
 Protected areas that exclude herders can work against the communities who share the cat's range; community conservancies pay herders for losses instead.
 
@@ -117,12 +126,40 @@ Protected areas that exclude herders can work against the communities who share 
 Roads for trade, tourism and dams are cut into slopes steeper than 35° and across active faults. On the Astore road the worst stretch lies in the gorge below Astore; landslides close it every monsoon.
 
 \slide{figure}{fig_struggles.png}
-\kicker{People · disasters and struggles}
+\kicker{People · 1984 to 2026}
 \title{Who pays, who resists}
-\alt{Shaded relief map of the western and central Himalaya with red circles for disasters and blue squares for struggles: Attabad 2010, Diamer-Bhasha, Siachen, Leh 2025, Kedarnath 2013, Chamoli 2021, Joshimath 2023, Melamchi 2021, Thame 2024, South Lhonak 2023, Okara and Cholistan.}
-\source{News and scientific reports, 2010–2025}
+\alt{Shaded relief map of the Third Pole from the Amu Darya to the Brahmaputra with 21 numbered circles: red for disasters, blue for people's struggles and gold for big projects. The numbers are explained on the next two slides.}
+\source{News and scientific reports, 1984–2026}
 
-The floods at Kedarnath, Chamoli, Melamchi, Thame and South Lhonak struck valleys reshaped by roads, tunnels and dams. At Attabad, people who protested for the landslide's displaced were jailed; at Joshimath, residents blame a power tunnel for their sinking town; in Leh in 2025, four were killed at a protest for land and self-rule.
+Each numbered circle is an event: red for a disaster, blue for a struggle over land, water or rule, gold for a big project changing a river or a mountain. Lines join circles moved apart for clarity to their true place.
+
+The next two slides say what happened at each.
+
+\slide{text}{}
+\kicker{The key · disasters}
+\title{Disasters, 1 to 9}
+\alt{Text key listing disasters 1 to 9 on the map, from Tarbela T-5 in 2026 to South Lhonak in 2023.}
+
+1 Tarbela T-5, 2026: rock collapses into the new power tunnel; river releases raised 162%. 2 Attabad, 2010: a landslide blocks the Hunza River and its lake drowns villages; protesters for the displaced were jailed. 3 Astore, 2026: a July cloudburst at Lous Bala floods homes and fields. 4 Kedarnath, 2013: a lake above the temple town bursts in monsoon rain; thousands killed. 5 Chamoli, 2021: rock and ice fall from a peak; the flood wrecks two hydropower plants. 6 Langtang, 2026: glacier ice and a landslide crash into the valley; at least 903 dead and thousands missing. 7 Melamchi, 2021: a monsoon flood of mud and boulders buries the town. 8 Thame, 2024: a glacial lake bursts and buries a Sherpa village below Everest. 9 South Lhonak, 2023: a glacial lake bursts and sweeps away the Teesta-III dam.
+
+\slide{text}{}
+\kicker{The key · struggles and projects}
+\title{Struggles and projects, 10 to 21}
+\alt{Text key listing people's struggles 10 to 17 and big projects 18 to 21 on the map.}
+
+10 Cholistan, 2025: Sindh's farmers stop six canals planned for desert corporate farms. 11 Okara, 2001: tenant farmers resist eviction from military farms; eight killed. 12 Muzaffarabad, 2019: Darya Bachao, Muzaffarabad Bachao: save the river, against the Neelum diversion. 13 Diamer-Bhasha, 2025: 4,200+ families face displacement; compensation protests in Chilas. 14 Rawalakot, 2026: the Awami Action Committee is banned; dozens of protesters killed. 15 Siachen, 1984: Indian and Pakistani armies have occupied the glacier since 1984. 16 Leh, 2025: protest for land rights and self-rule in Ladakh; four killed. 17 Joshimath, 2023: the town cracks and sinks; residents blame a power tunnel.
+
+18 Qosh Tepa, 2023: an Afghan canal to take up to a third of the Amu Darya. 19 Neelum-Jhelum, 2018: 969 MW plant diverts the Neelum; shut since its 2024 tunnel collapse. 20 Kumtor, 1997: a gold mine digs through glacier ice in the Tian Shan. 21 Medog, 2025: China begins a 60 GW dam on the Yarlung Tsangpo, 50 km above India.
+
+\slide{figure}{fig_science_military.png}
+\kicker{Who watches the mountains}
+\title{Soldiers and scientists}
+\alt{Shaded relief map of the Third Pole with small red dots for military land recorded on open maps, dense along borders and in Kashmir, and green triangles for research and conservation sites.}
+\source{Overture Maps, November 2026, from OpenStreetMap and other open sources}
+
+Red dots are military land recorded on open maps; green triangles are research and conservation sites. Inside the high mountains, {{mil_tp}} military sites are mapped against {{sci_tp}} research sites.
+
+Open maps record what volunteers and companies chose to map, so neither count is complete. Among the science sites are ICIMOD in Kathmandu, the Pyramid station near Everest and the Indian observatory at Hanle.
 
 \slide{figure}{fig_drivers.png}
 \kicker{Causes · what we can link}
