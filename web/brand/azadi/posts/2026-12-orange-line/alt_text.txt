@@ -1,0 +1,21 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Twenty-six stations, introducing maps and before-and-after satellite images of Lahore's Orange Line metro, drawn from the book Lahore in Motion.
+
+Slide 2: Satellite map of Lahore with the Orange Line in orange and its 26 numbered stations, from 1 Dera Gujran near the Ring Road in the northeast, past Shalamar Bagh, UET, the railway station, Lakshmi Chowk and Chauburji, down Multan Road to 26 Ali Town in the southwest.
+
+Slide 3: Text slide listing the book's chapters for stations 1 to 13, Dera Gujran to Anarkali-Lake Road, with one line on each.
+
+Slide 4: Text slide listing the book's chapters for stations 14 to 26, Chauburji to Ali Town, with one line on each.
+
+Slide 5: Two satellite images of Shalamar Bagh and the Grand Trunk Road side by side: in December 2014 before construction, and today with the elevated Orange Line, marked in orange, running along the road past the garden's southern wall.
+
+Slide 6: Two satellite images around the University of Engineering and Technology on the Grand Trunk Road: in December 2014 houses and shops line the road, and today the elevated line and UET station run along it with the roadside buildings cut back.
+
+Slide 7: Two satellite images of Lakshmi Chowk and McLeod Road: dense blocks of buildings in December 2014, and today the line's path through them, marked in orange.
+
+Slide 8: Two satellite images of Lake Road and Anarkali near the Metro Bus roundabout: in December 2014 dense buildings, and today a cleared strip along the line's underground route and Anarkali station, marked in orange.
+
+Slide 9: Two satellite images of the Chauburji gateway on Multan Road: in December 2014 the gateway at a road junction, and today the elevated line curving around it to Chauburji station just to the south.
+
+Slide 10: Text slide listing sources: the book Lahore in Motion (UCL Press 2025, open access), OpenStreetMap, Esri World Imagery and its Wayback archive, court reports from Dawn and Daily Pakistan, and ridership from Pakistan Today.

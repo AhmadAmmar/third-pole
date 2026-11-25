@@ -1,0 +1,19 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled The military's land, introducing maps of land controlled by Pakistan's armed forces from Ayesha Siddiqa's book Military Inc. and OpenStreetMap.
+
+Slide 2: Bar chart of the 11.58 million acres controlled by Pakistan's armed forces: 6.8 million acres of rural land given to individual officers and soldiers, about 4.7 million urban and other land, 70,000 acres of operational farms and 35,000 held by the welfare foundations.
+
+Slide 3: Map of Pakistan: twelve districts of Punjab and Dera Ismail Khan shaded by acres allotted to military personnel from 1965 to 2003, from 123,000 in Multan to 387,000 in Kasur; circles for seven cantonments; squares for the Guddu and Kotri barrages; hatched outlines on Bhakkar, Khushab and Sahiwal, where land was leased for corporate farming in 2023; and the Cholistan desert.
+
+Slide 4: Text slide on the colonial origins of land grants to soldiers: the Punjab Alienation of Land Act 1900 and the Colonization of Land Act 1912 reserved a tenth of newly irrigated land for the armed forces, and Pakistan kept the practice, granting by rank from 32 acres for non-commissioned officers to 240 for generals.
+
+Slide 5: Sentinel-2 satellite image of Okara and its surrounding farmland at 10-metre resolution in early 2025, with Okara Cantonment outlined in red southwest of the city; the 16,627 acres of military farms recorded in the book are not mapped in OpenStreetMap.
+
+Slide 6: Map of Pakistan with every military or military-linked feature in OpenStreetMap: bases, airfields and border posts in red, cantonments in orange, Defence Housing Authority schemes in blue, welfare foundation businesses in purple and named army, navy and air force sites in green.
+
+Slide 7: Map of Lahore with the cantonment, Walton, the Defence Housing Authority phases and Askari housing schemes outlined in the city's east and southeast.
+
+Slide 8: Text slide on the latest transfers: in 2023 Punjab's caretaker government leased 45,267 acres in Bhakkar, Khushab and Sahiwal to the army for 20-year corporate farming, which the Lahore High Court ruled beyond its mandate before the ruling was suspended; and in 2025 a plan for six canals to irrigate the Cholistan desert was stopped after protests in Sindh.
+
+Slide 9: Text slide listing sources: Ayesha Siddiqa's Military Inc. second edition 2017, OpenStreetMap, Sentinel-2 via Microsoft Planetary Computer, OCHA district boundaries, and court and news reports from 2023 to 2025.
