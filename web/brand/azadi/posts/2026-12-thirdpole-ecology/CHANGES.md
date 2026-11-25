@@ -536,3 +536,45 @@ first recorded version
 -6 [d] Langtang, 2026: Glacier and landslide; 903+ dead, thousands missing
 +6 [d] Rasuwa, 2026: Flood from Tibet down the Bhote Koshi; 903+ dead
 ```
+
+## 2026-11-25 20:02:42
+
+```diff
+--- before
++++ after
+@@ -107,6 +107,6 @@
+-\alt{Map of South Asia's districts coloured by fine particle pollution, highest across the Indo-Gangetic Plain from Lahore to Delhi to Patna and Dhaka, below the Himalayan wall.}
+-\source{Satellite-based PM2.5 estimates; our analysis}
+-
+-Each district is coloured by its average concentration of fine particles (PM2.5) in 2022, weighted by where people live. The highest levels lie along the plains from Lahore through Delhi to Patna and Dhaka. In winter, smoke from coal power plants, brick kilns, vehicles and burning crop stubble collects under a layer of cold air that the Himalaya keep from moving, and in November 2024 the Punjab government closed schools in Lahore for this reason.
+-
+-Soot from this smoke that settles on snow and glaciers darkens their surface, so they absorb more sunlight and melt faster.
++\alt{Map of South Asia at about 1-kilometre resolution coloured by average fine-particle pollution (PM2.5) from November to February: the darkest band, above 125 micrograms per cubic metre, runs from Lahore through Delhi, Lucknow and Patna to Kolkata and Dhaka, with hotspots at Peshawar and Kabul, while the Tibetan Plateau and the high mountains stay below 15.}
++\source{van Donkelaar et al. V6.GL.02 monthly PM2.5, about 1 km, November–February 2017–2022; our analysis}
++
++Each cell on the map, about one kilometre across, is coloured by its average concentration of fine particles (PM2.5) from November to February, averaged over the winters from 2017–18 to 2022. The darkest band, more than 125 micrograms per cubic metre, which is 25 times the World Health Organization's guideline of 5, runs along the plains from Lahore through Delhi, Lucknow and Patna to Kolkata and Dhaka.
++
++In winter, smoke from coal power plants, brick kilns, vehicles and burning crop stubble collects under a layer of cold, still air that the Himalaya hold in place, and in November 2024 the Punjab government closed schools in Lahore for this reason. Soot from this smoke that settles on snow and glaciers darkens their surface, so they absorb more sunlight and melt faster.
+```
+
+## 2026-11-25 20:03:44
+
+```diff
+--- before
++++ after
+@@ -60,3 +60 @@
+-The two images show the same area in autumn 2025 and autumn 2026, and the red pixels in the second image are places where vegetation or dark ground became bright, bare sediment or rock, with snow and ice excluded. In total, {{langtang_change_ha}} hectares changed in this way. The changes begin in a source area just across the border in Tibet, north-east of the Rasuwagadhi crossing, and follow the Bhote Koshi river south through Syabrubesi towards Dhunche.
+-
+-The Langtang valley, where some early reports placed the collapse, shows no comparable change in these images. The United Nations had confirmed 903 deaths by late August 2026, with more than 4,200 people missing.
++The two images show the same area in autumn 2025 and autumn 2026, and the red pixels in the second image are places where vegetation or dark ground became bright, bare sediment or rock, with snow and ice excluded. In total, {{langtang_change_ha}} hectares changed in this way. The changes begin in a source area just across the border in Tibet, north-east of the Rasuwagadhi crossing, and follow the Bhote Koshi river south through Syabrubesi towards Dhunche. The Langtang valley, where some early reports placed the collapse, shows no comparable change. The United Nations had confirmed 903 deaths by late August 2026, with more than 4,200 people missing.
+@@ -112 +110,8 @@
+-In winter, smoke from coal power plants, brick kilns, vehicles and burning crop stubble collects under a layer of cold, still air that the Himalaya hold in place, and in November 2024 the Punjab government closed schools in Lahore for this reason. Soot from this smoke that settles on snow and glaciers darkens their surface, so they absorb more sunlight and melt faster.
++\slide{text}{}
++\kicker{Air · why the smog stays}
++\title{Why winter smog collects below the mountains}
++\alt{Text slide explaining that winter smoke from coal plants, brick kilns, vehicles and crop burning is trapped under cold air held by the Himalaya, that Lahore's schools closed in November 2024, and that soot darkens snow and speeds melting.}
++
++In winter, the ground on the plains cools quickly at night, and the air touching it becomes colder than the air above. This layer of cold, still air, which the Himalaya prevent from moving north, traps the smoke from coal power plants, brick kilns, vehicles and burning crop stubble close to the ground. In November 2024 the Punjab government closed schools in Lahore because of the smog.
++
++Some of the soot in this smoke is carried up and settles on snow and glaciers. A darker surface absorbs more sunlight, so snow and ice coated with soot melt faster than clean snow.
+```

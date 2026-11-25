@@ -16,20 +16,22 @@ Slide 7: Shaded relief map of the Third Pole and its rivers' upper reaches with 
 
 Slide 8: Map of the Indus, Ganges and Brahmaputra plains coloured by the change in groundwater storage measured by the GRACE satellites: strong losses under Indian Punjab, Haryana, Rajasthan, Uttar Pradesh and Afghanistan, and a small gain in Tibet.
 
-Slide 9: Map of South Asia's districts coloured by fine particle pollution, highest across the Indo-Gangetic Plain from Lahore to Delhi to Patna and Dhaka, below the Himalayan wall.
+Slide 9: Map of South Asia at about 1-kilometre resolution coloured by average fine-particle pollution (PM2.5) from November to February: the darkest band, above 125 micrograms per cubic metre, runs from Lahore through Delhi, Lucknow and Patna to Kolkata and Dhaka, with hotspots at Peshawar and Kabul, while the Tibetan Plateau and the high mountains stay below 15.
 
-Slide 10: Shaded relief map of the Third Pole from the Amu Darya to the Brahmaputra with 21 numbered circles: red for disasters, blue for people's struggles and gold for big projects. The numbers are explained on the next three slides.
+Slide 10: Text slide explaining that winter smoke from coal plants, brick kilns, vehicles and crop burning is trapped under cold air held by the Himalaya, that Lahore's schools closed in November 2024, and that soot darkens snow and speeds melting.
 
-Slide 11: Key to the map: disasters 1 to 9, each with place, year and what happened.
+Slide 11: Shaded relief map of the Third Pole from the Amu Darya to the Brahmaputra with 21 numbered circles: red for disasters, blue for people's struggles and gold for big projects. The numbers are explained on the next three slides.
 
-Slide 12: Key to the map: people's struggles 10 to 17, each with place, year and what happened.
+Slide 12: Key to the map: disasters 1 to 9, each with place, year and what happened.
 
-Slide 13: Key to the map: big projects 18 to 21, each with place, year and what it does.
+Slide 13: Key to the map: people's struggles 10 to 17, each with place, year and what happened.
 
-Slide 14: Chart of ten Third Pole problems against three causes, global emissions, regional emissions and land use, and local extraction and policy, with the strength of published evidence for each; problems we measured ourselves in bold.
+Slide 14: Key to the map: big projects 18 to 21, each with place, year and what it does.
 
-Slide 15: Text slide of proposals: share river and early-warning data across borders, restore the Indus Waters Treaty, stop new dams in outburst-flood paths, public support to move Punjab off water-intensive rice, land rights for herders, and phasing out coal and crop burning.
+Slide 15: Chart of ten Third Pole problems against three causes, global emissions, regional emissions and land use, and local extraction and policy, with the strength of published evidence for each; problems we measured ourselves in bold.
 
-Slide 16: Text slide on regional proposals: climate finance as grants and debt cancellation, withdrawal of armies from the Siachen glacier, and alliances between mountain communities, tenant farmers, workers and city movements across borders.
+Slide 16: Text slide of proposals: share river and early-warning data across borders, restore the Indus Waters Treaty, stop new dams in outburst-flood paths, public support to move Punjab off water-intensive rice, land rights for herders, and phasing out coal and crop burning.
 
-Slide 17: Text slide listing sources: MODIS, GRACE, satellite PM2.5, the Hi-MAG lake inventory, the GLOF database, Global Dam Watch, ICIMOD's HI-WISE assessment and snow update, and news and scientific reports of events.
+Slide 17: Text slide on regional proposals: climate finance as grants and debt cancellation, withdrawal of armies from the Siachen glacier, and alliances between mountain communities, tenant farmers, workers and city movements across borders.
+
+Slide 18: Text slide listing sources: MODIS, GRACE, satellite PM2.5, the Hi-MAG lake inventory, the GLOF database, Global Dam Watch, ICIMOD's HI-WISE assessment and snow update, and news and scientific reports of events.
