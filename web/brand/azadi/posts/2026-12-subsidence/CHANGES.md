@@ -21,3 +21,25 @@ first recorded version
 -Ground that sinks 15 millimetres a year drops 15 centimetres a decade: drains lose their slope, flood water stays longer, and in Karachi the coast's defences sit lower each year. Tokyo, Shanghai and Jakarta slowed their sinking by replacing pumped groundwater with piped river water and limiting wells.
 +Ground that sinks 15 millimetres a year drops 15 centimetres a decade: drains lose their slope, flood water stays longer, and in Karachi the coast's defences sit lower each year. Tokyo and Shanghai slowed their sinking by replacing pumped groundwater with piped river water and limiting wells.
 ```
+
+## 2026-11-25 17:53:40
+
+```diff
+--- before
++++ after
+@@ -16 +16 @@
+-\title{The ground is sinking}
++\title{Land subsidence in Karachi and Lahore}
+@@ -42 +42 @@
+-\title{Named places, measured}
++\title{Subsidence rates at named places}
+@@ -50 +50 @@
+-\title{Testing every pixel}
++\title{Reliability test of the radar data}
+@@ -58 +58 @@
+-\title{A bowl under Lahore}
++\title{The subsiding area under Lahore}
+@@ -68 +68 @@
+-\title{Stop the pumping, slow the sinking}
++\title{Proposals: reduce pumping, recharge}
+```

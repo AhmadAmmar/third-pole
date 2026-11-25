@@ -120,6 +120,16 @@ def legibility(path, placed_h, width):
               f"drawn {inches:.1f} in wide, redraw it about {inches * px / 22:.1f} in wide or enlarge its text", flush=True)
 
 
+def title_fit(title, size):
+    """Descriptive titles (subject, place, period) run longer than slogans; keep them to two lines by setting them
+    smaller (down to 42 px, still larger than any body text) instead of shortening the wording."""
+    for px in (size, 50, 46, 42):
+        chars = int(27 * size / px)
+        if len(k.wrap(title, chars)) <= 2:
+            return chars, px
+    return int(27 * size / 42), 42
+
+
 def render_svg(s, n, of, post):
     theme = "indigo" if s["type"] == "number" else "paper"
     bg, fg, ac, mu = k.frame(theme)
@@ -139,24 +149,26 @@ def render_svg(s, n, of, post):
         src, _ = k.lines(X0, BOTTOM + 10 - 25 * (len(src_lines) - 1), s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
         body = chrome + num + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30 - 25 * len(src_lines), name) + src
     elif s["type"] == "figure":
-        a, y = k.lines(X0, 250, s["title"], 27, 56, k.SERIF, fg, 1.06, 600)
+        a, y = k.lines(X0, 250, s["title"], *title_fit(s["title"], 56), k.SERIF, fg, 1.06, 600)
         # figures run edge to edge (the full 1080 px slide width, no side margins) and up to 920 px tall, the largest
         # size at which the text below still fits at a readable 27 px or more; maps gain about 10% in width.
         FULL = W
         fp = post / s["figure"]; natural = fig_height(fp, FULL); legibility(fp, min(natural, 920), FULL)
-        for cap in (920, 880, 840, 800, 760, 720, 680, 640, 600, 560):
+        for cap in (920, 880, 840, 800, 760, 720, 680, 640, 600, 560, 520, 480, 440, 400):
             fh = min(natural, cap)
             src, ys = k.lines(X0, y - 20 + fh + 22, s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
             try:
                 txt = text_block(ys + 14, s["paragraphs"], fg, BOTTOM, name)
                 break
             except ValueError:
-                if cap == 560:
+                if cap == 400:
                     raise
+        if fh < 600 and natural > 600:
+            print(f"  layout, {s['figure']}: shrunk to {fh} px tall to make room for text; move a paragraph to a text slide", flush=True)
         w_img = FULL * min(1, fh / natural) if natural > fh else FULL
         body = chrome + a + image(fp, (FULL - w_img) / 2, y - 20, w_img, fh) + src + txt
     else:
-        a, y = k.lines(X0, 250, s["title"], 27, 62, k.SERIF, fg, 1.06, 600)
+        a, y = k.lines(X0, 250, s["title"], *title_fit(s["title"], 62), k.SERIF, fg, 1.06, 600)
         body = chrome + a + f'<rect x="{X0}" y="{y - 18:.0f}" width="96" height="6" fill="{ac}"/>' + text_block(y + 40, s["paragraphs"], fg, BOTTOM, name)
     return k.svg((W, H), body, bg, f"azadi.asia slide {n}")
 

@@ -163,3 +163,55 @@ first recorded version
 -Below the mountains, the water stored in the ground is falling. Two satellites called GRACE weigh it from space by sensing tiny changes in gravity: nine regions lose groundwater beyond the measurement uncertainty, about 28 cubic kilometres a year. Under Indian Punjab, Haryana and Delhi the store falls by 3.4 centimetres of water a year.
 +The GRACE satellites weigh underground water from space through tiny changes in gravity. Nine regions lose it beyond the measurement uncertainty, about 28 cubic kilometres a year; under Indian Punjab, Haryana and Delhi, 3.4 centimetres of water a year.
 ```
+
+## 2026-11-25 17:54:06
+
+```diff
+--- before
++++ after
+@@ -26 +26 @@
+-\title{A mountain system under strain}
++\title{Ecological and social problems of the Third Pole}
+@@ -35 +35 @@
+-\title{Reading the mountains}
++\title{Glossary}
+@@ -44 +44 @@
+-\title{Less snow, sooner gone}
++\title{Change in snow-cover days, 2001–2025}
+@@ -54 +54 @@
+-\title{Same question, different answer}
++\title{Our check of ICIMOD's 2026 snow figure}
+@@ -64 +64 @@
+-\title{Lakes behind loose dams}
++\title{Glacial lakes, 2008 and 2017}
+@@ -84 +84 @@
+-\title{A boom in dams}
++\title{Dams built since 2000}
+@@ -94 +94 @@
+-\title{Aquifers pumped dry}
++\title{Groundwater loss under the plains}
+@@ -104 +104 @@
+-\title{Smog against the mountains}
++\title{Winter air pollution below the Himalaya}
+@@ -112 +112 @@
+-\title{Habitat between dams}
++\title{Snow leopard records and dams}
+@@ -122 +122 @@
+-\title{Built to fail}
++\title{Hazards along the Astore road}
+@@ -130 +130 @@
+-\title{Who pays, who resists}
++\title{Disasters, struggles and projects, 1984–2026}
+@@ -156 +156 @@
+-\title{Soldiers and scientists}
++\title{Military and research sites on open maps}
+@@ -166 +166 @@
+-\title{Whose emissions, whose extraction}
++\title{Which causes the evidence supports}
+@@ -174 +174 @@
+-\title{An eco-socialist programme}
++\title{Proposals: water, land and rivers}
+@@ -183 +183 @@
+-\title{A South Asian solidarity}
++\title{Proposals: finance and regional cooperation}
+```

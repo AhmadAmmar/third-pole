@@ -39,3 +39,13 @@
 - Building counts: OpenStreetMap is sparse in the mountains (167 of 6,888 buildings inside the Diamer-Bhasha reservoir);
   use Overture Maps buildings (Google + Microsoft + OSM) via DuckDB on s3://overturemaps-us-west-2 with a bbox filter.
 - Check every modelled area against a published one (reservoir 112 km2 modelled vs about 130 reported).
+
+## Scientific, self-contained wording (2026-11-25)
+- The reader found the decks too poetic. Titles had been written as images ("Less snow, sooner gone", "Built to fail",
+  "Ownership or death"); 139 titles and sentences were rewritten (build/style_rewrite_2026_11_25.py).
+- A title states the subject or the finding, with place and period where they apply: "Change in snow-cover days,
+  2001-2025", "Neelum River water area, plant running and shut". No metaphor, rhetorical question or slogan.
+- Body text: what was measured, where, when, in what units; then the result with its number; then what it does not
+  show. Replace images ("the river took", "grows the lakes", "the same economy") with the physical or economic process.
+- Proposal slides may argue, but in plain statements of what should be done and why.
+- Run build/style_audit.py before publishing: it lists every title and flags figurative words.

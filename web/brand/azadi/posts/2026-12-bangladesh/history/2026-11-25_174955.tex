@@ -1,0 +1,103 @@
+% azadi.asia post: Bangladesh's land and water, place by place (cities and deltas series).
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-bangladesh --watch
+% Figures and numbers: python build/post_bangladesh_figures.py (commons-city src/dhaka/02_bangladesh.py).
+% Lines starting with % are notes and are not printed.
+% Quoted: CEGIS (bdnews24, Oct 2026): Jamuna 94,150 ha and Padma 33,885 ha lost to erosion 1973-2026; about 9,500 ha a
+%   year in the 1990s, 1,000-1,500 now. Camps: 2,283 ha of forest lost around the three main camps 2016-2017 (Remote
+%   Sensing 2018); Kutupalong 26 camps, about 919,000 people (Jahangirnagar Review 2025). Rampal: 12-14 km from the
+%   reserve forest boundary (Mongabay; NGOs), 65 km from the World Heritage area (UNESCO-IUCN mission, 2016), which
+%   recommended cancelling or relocating it. Arsenic: DPHE/BGS 1998-99, 3,534 wells: 27% of shallow wells above 50
+%   ug/L; about 35 million people exposed above 50 ug/L and 57 million above 10 ug/L.
+
+\caption{
+Bangladesh is a delta built by three of the world's largest rivers, and its riverbanks and coast change every year. This post zooms in on six places: the riverbanks of the Padma and Jamuna that swallow villages, the Sundarbans and the coal plant beside them, the hills cleared for the Rohingya camps, the rice fields turned into shrimp ponds, the coast flooded by Cyclone Remal, and the arsenic in the wells.
+}
+\keywords{Bangladesh, Padma, Jamuna, river erosion, Sundarbans, Rampal, Rohingya, Cox's Bazar, shrimp farming, salinity, Cyclone Remal, arsenic, delta, climate justice, mangroves}
+\tags{Bangladesh, Rivers, Sundarbans, ClimateJustice, Delta}
+
+\slide{cover}{}
+\kicker{Bangladesh · a moving delta}
+\title{River, coast and land change in Bangladesh}
+\alt{Cover slide titled Land and water, moving, introducing six zoomed maps of change in Bangladesh: river erosion, the Sundarbans, the Rohingya camps, shrimp ponds, Cyclone Remal and arsenic.}
+
+The Ganges, Brahmaputra and Meghna carry more sediment to the sea than almost any other rivers, and Bangladesh is the delta they built. Its rivers shift their banks every monsoon, its coast is flooded by cyclones, and its land has been reshaped by people: forest cleared, fields flooded for shrimp, wells sunk into arsenic.
+
+Each map compares satellite images from around 1990 and today, zoomed so that places can be found by name.
+
+\slide{figure}{fig_erosion.png}
+\kicker{Rivers · the Padma}
+\title{Land eroded by the Padma, 1990–2025}
+\alt{Map of the Padma and Jamuna confluence from Aricha and Goalundo to Mawa and the Padma Bridge: red where land in 1988 to 1992 had become river by 2021 to 2025, light green where river had become new sandbar land, blue where water stayed.}
+\source{Landsat dry-season water index, 1988–92 (Landsat 5) and 2021–25 (Landsat 8/9), 30 m}
+
+Red is land that the river took between the early 1990s and today: {{erosion_lost_ha}} hectares in this view, from Aricha to Mawa. Green is river that became land, chars, new sandbars where families settle until the river moves again.
+
+CEGIS, a government research centre that forecasts erosion each year, counts 33,885 hectares lost to the Padma and 94,150 to the Jamuna since 1973.
+
+\slide{figure}{fig_jamuna.png}
+\kicker{Rivers · the Jamuna}
+\title{Erosion and new chars on the Jamuna}
+\alt{Map of the Jamuna river at Sirajganj and the Bangabandhu Bridge: wide braided channels with red where the river cut into land and green where new chars formed, the river narrowed at the bridge.}
+\source{Landsat dry-season water index, 1988–92 and 2021–25, 30 m}
+
+The Jamuna braids across a bed up to 15 kilometres wide, cutting {{jamuna_lost_ha}} hectares of land here since the early 1990s and building {{jamuna_gained_ha}} of chars. At the Bangabandhu Bridge, opened in 1998, embankments hold it to one channel.
+
+Erosion has fallen from about 9,500 hectares a year across the main rivers in the 1990s to 1,000 to 1,500 now, as banks were protected and forecasts issued each year.
+
+\slide{figure}{fig_sundarbans.png}
+\kicker{Coast · the Sundarbans}
+\title{The Rampal coal plant beside the Sundarbans}
+\alt{Map of the northern Sundarbans from Khulna and the Rampal power plant to Mongla port: the mangrove forest in green to the south, rivers in blue, and red patches where vegetation present around 1990 is gone, mostly north of the forest around Rampal and Mongla.}
+\source{ESA WorldCover 2021 (10 m); Landsat NDVI 1989–93 and 2021–25 (30 m); OpenStreetMap}
+
+The Sundarbans is the world's largest mangrove forest, {{sb_mangrove_km2}} square kilometres of it in this view. Red marks vegetation lost since about 1990, mostly north of the forest around Mongla's port and the Rampal coal plant, which is 12 to 14 kilometres from the reserve forest's edge.
+
+In 2016 a UNESCO mission recommended that Rampal be cancelled or moved; it was built, and its coal ships pass through the forest's rivers.
+
+\slide{figure}{fig_camps.png}
+\kicker{Hills · Cox's Bazar}
+\title{Forest cleared for the Rohingya camps}
+\alt{Map of the Kutupalong and Balukhali camps near Ukhia at 10-metre resolution: a large red area where hills covered with vegetation in early 2016 had been cleared by 2025, surrounded by remaining green forest.}
+\source{Sentinel-2 NDVI, January–March 2016 and 2025, 10 m}
+
+In August 2017 about 700,000 Rohingya fled violence in Myanmar into these hills. Red is vegetation of early 2016 cleared by 2025: {{camps_lost_ha}} hectares in this view, close to published estimates, for shelters, paths and firewood. The Kutupalong camps now hold about 919,000 people in 17 square kilometres.
+
+Bare hillsides slide in the monsoon; replanting between shelters and supplying cooking gas instead of firewood have begun to slow the loss.
+
+\slide{figure}{fig_shrimp.png}
+\kicker{Coast · Satkhira and Khulna}
+\title{Rice fields to shrimp ponds}
+\alt{Map of Shyamnagar, Ashashuni, Paikgacha and Koyra in Satkhira and Khulna: large gold areas that were dry land around 1990 and are open water now, the shrimp and crab ponds that replaced rice fields, with rivers in blue.}
+\source{Landsat dry-season water index, 1989–93 and 2021–25, 30 m}
+
+Gold is land that was dry in the dry season around 1990 and is open water now: {{shrimp_new_ha}} hectares, mostly ponds for shrimp and crab, which pay more than rice for export. Farmers let salt water from the tidal rivers into their fields to fill them.
+
+The salt stays in the soil and wells, so the land cannot easily return to rice and drinking water turns brackish.
+
+\slide{figure}{fig_surge.png}
+\kicker{Cyclones · Remal, May 2024}
+\title{Flooding after Cyclone Remal, May 2024}
+\alt{Map of the coast from Mongla to Khepupara and Barguna after Cyclone Remal in late May 2024: dark blue areas of new flooding inland of the coast and along rivers, light blue water that was there before.}
+\source{Sentinel-1 radar, 20 m: 27 May–3 June 2024 against April 2024}
+
+Cyclone Remal struck the coast between Mongla and Khepupara on 26 and 27 May 2024. Radar, which sees through cloud, found {{surge_km2}} square kilometres of new standing water in the week after, in fields, ponds and villages behind embankments; part of it is the storm's rain rather than the sea.
+
+The Sundarbans to the west took the storm's force first; mangroves weaken a surge before it reaches the villages behind them.
+
+\slide{text}{}
+\kicker{Water · under the ground}
+\title{Arsenic in the wells}
+\alt{Text slide on arsenic in Bangladesh's groundwater: a 1998 to 1999 national survey found 27 percent of shallow wells above the national limit, exposing about 35 million people.}
+
+In the 1970s and 1980s millions of shallow tube wells were sunk to replace contaminated surface water. Wells under 150 metres deep draw from young delta sediments that release natural arsenic. A national survey of 3,534 wells in 1998 and 1999 found 27% of shallow wells above Bangladesh's limit of 50 micrograms per litre, exposing about 35 million people, and 57 million above the World Health Organization's 10.
+
+Deeper wells, below 150 metres, were nearly all safe: testing and painting wells red or green, and sinking deep community wells, cut exposure.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: Landsat, Sentinel-2, Sentinel-1 and ESA WorldCover via Microsoft Planetary Computer, the CEGIS erosion records, UNESCO and IUCN on Rampal, studies of the camps, and the DPHE and BGS arsenic survey.}
+
+Changes compare dry-season Landsat images from 1988–93 with 2021–25 at 30 metres; the camps compare Sentinel-2 at 10 metres in 2016 and 2025; Cyclone Remal's flooding is Sentinel-1 radar; mangroves are ESA WorldCover. Erosion totals are from CEGIS as reported in 2026; the camps from a 2018 Remote Sensing study and a 2025 survey; Rampal from UNESCO and IUCN; arsenic from the 1998–99 DPHE and British Geological Survey national survey.
+
+Code: github.com/AhmadAmmar.

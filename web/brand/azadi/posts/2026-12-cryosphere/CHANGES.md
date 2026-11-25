@@ -80,3 +80,31 @@ first recorded version
 -\source{Hugonnet et al. (2021) glacier change 2000–2019 per 0.5° cell; uib-snow-cover snow and ERA5-Land, 2001–2025}
 +\source{Hugonnet et al. (2021), 2000–2019, per 0.5° cell; uib-snow-cover, 2001–2025}
 ```
+
+## 2026-11-25 17:50:26
+
+```diff
+--- before
++++ after
+@@ -16 +16 @@
+-\title{Where the ice is changing}
++\title{Where snow and ice are changing}
+@@ -33 +33 @@
+-\title{The snow holds, the warmth grows}
++\title{Steady snow cover, warming summers}
+@@ -41 +41 @@
+-\title{Is the Karakoram different?}
++\title{The Karakoram's slower glacier loss}
+@@ -51 +51 @@
+-\title{Lakes where ice used to be}
++\title{Glacial lakes, 2008 and 2017}
+@@ -59 +59 @@
+-\title{When a lake bursts}
++\title{Recorded glacial lake outburst floods}
+@@ -67 +67 @@
+-\title{The frozen plateau}
++\title{Where the ground stays frozen (permafrost)}
+@@ -75 +75 @@
+-\title{Watching the lakes, warning the valleys}
++\title{Lake monitoring and early warning}
+```

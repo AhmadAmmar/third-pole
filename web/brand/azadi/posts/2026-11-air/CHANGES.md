@@ -104,3 +104,48 @@ first recorded version
 -\alt{Text slide explaining why Punjab grows rice on pumped groundwater: low rainfall, guaranteed government purchase of rice, and free electricity for farm pumps since 1997; Pakistan's Punjab pumps the same aquifer.}
 +\alt{Text slide explaining why Punjab grows rice on pumped groundwater: about 600 millimetres of rain a year, half of what rice consumes, guaranteed government purchase of rice, and free electricity for farm pumps since 1997; Pakistan's Punjab pumps the same aquifer.}
 ```
+
+## 2026-11-25 17:48:36
+
+```diff
+--- before
++++ after
+@@ -11 +11 @@
+-Smog has no border. From late October to January one haze covers Lahore, Amritsar, Delhi and the other cities of the Indo-Gangetic Plain, the lowland that runs from the Indus in Pakistan to the Ganges delta. Officials in Lahore have blamed smoke from India, and officials in Delhi have blamed farmers in Indian Punjab. From orbit the haze is one continuous layer: on {{map_day}} it stretched 1,400 kilometres from Multan to Patna, with crop fires burning on both sides of the border.
++The same smog covers both sides of the border. From late October to January one haze covers Lahore, Amritsar, Delhi and the other cities of the Indo-Gangetic Plain, the lowland that runs from the Indus in Pakistan to the Ganges delta. Officials in Lahore have blamed smoke from India, and officials in Delhi have blamed farmers in Indian Punjab. From orbit the haze is one continuous layer: on {{map_day}} it stretched 1,400 kilometres from Multan to Patna, with crop fires burning on both sides of the border.
+@@ -22 +22 @@
+-\title{Smog has no border}
++\title{Winter smog across both Punjabs}
+@@ -31 +31 @@
+-\title{One haze over two Punjabs}
++\title{The same smog over Indian and Pakistani Punjab}
+@@ -90 +90 @@
+-\title{How a groundwater law moved the smoke}
++\title{A 2009 groundwater law and the timing of crop burning}
+@@ -109 +109 @@
+-\title{One airshed needs one plan}
++\title{A joint plan for a shared airshed}
+```
+
+## 2026-11-25 18:10:51
+
+```diff
+--- before
++++ after
+@@ -45 +45 @@
+-The cities do not emit four to six times more in November. What changes is how fast their air is replaced. On clear nights from November to January the ground cools, the air touching it becomes colder than the air above, and this temperature inversion stops it rising. Over Lahore the layer in which smoke can mix shrinks from {{lahore_blh_may}} metres in May to {{lahore_blh_nov}} in November and the wind slows from {{lahore_wind_may}} to {{lahore_wind_nov}} metres a second. Depth times wind speed, the ventilation shown by the bars, falls to {{lahore_vc_nov_share}} of its May value.
++Emissions do not rise four- to six-fold in November; ventilation falls. On clear winter nights the ground cools the air touching it, and this colder layer under warmer air (a temperature inversion) cannot rise. Over Lahore the layer in which smoke can mix shrinks from {{lahore_blh_may}} metres in May to {{lahore_blh_nov}} in November and the wind slows from {{lahore_wind_may}} to {{lahore_wind_nov}} metres a second. Depth times wind speed, the ventilation shown by the bars, falls to {{lahore_vc_nov_share}} of its May value.
+```
+
+## 2026-11-25 18:11:19
+
+```diff
+--- before
++++ after
+@@ -43 +43 @@
+-Ground monitors measure PM2.5, particles smaller than 2.5 thousandths of a millimetre, which reach deep into the lungs. In Delhi the median July day carries {{pm25_delhi_jul}} micrograms per cubic metre and the median November day {{pm25_delhi_nov}}, twelve times the World Health Organization's daily guideline of 15. In Lahore the median rises from {{pm25_lahore_jul}} to {{pm25_lahore_nov}}.
++PM2.5 is particles under 2.5 thousandths of a millimetre, small enough to reach deep into the lungs. In Delhi the median July day carries {{pm25_delhi_jul}} micrograms per cubic metre and the median November day {{pm25_delhi_nov}}, twelve times the World Health Organization's daily guideline of 15. In Lahore the median rises from {{pm25_lahore_jul}} to {{pm25_lahore_nov}}.
+@@ -45 +45 @@
+-Emissions do not rise four- to six-fold in November; ventilation falls. On clear winter nights the ground cools the air touching it, and this colder layer under warmer air (a temperature inversion) cannot rise. Over Lahore the layer in which smoke can mix shrinks from {{lahore_blh_may}} metres in May to {{lahore_blh_nov}} in November and the wind slows from {{lahore_wind_may}} to {{lahore_wind_nov}} metres a second. Depth times wind speed, the ventilation shown by the bars, falls to {{lahore_vc_nov_share}} of its May value.
++Emissions do not rise four- to six-fold in November; ventilation falls. On clear winter nights a cold layer of air forms under warmer air (a temperature inversion) and cannot rise. Over Lahore the mixing layer thins from {{lahore_blh_may}} metres in May to {{lahore_blh_nov}} in November; with slower wind, ventilation (bars) falls to {{lahore_vc_nov_share}} of May's.
+```

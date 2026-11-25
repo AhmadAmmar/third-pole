@@ -37,3 +37,19 @@ first recorded version
 -\source{commons-city transit design: corridors chosen by residents and jobs reached per km; stations 1.5 km (rail), 1 km (bus)}
 +\source{commons-city transit design; stations 1.5 km apart (rail), 1 km (bus)}
 ```
+
+## 2026-11-25 17:52:28
+
+```diff
+--- before
++++ after
+@@ -16 +16 @@
+-\title{Rails, stations and homes}
++\title{A rail and housing plan for Karachi}
+@@ -46 +46 @@
+-\title{Mid-rise, not towers}
++\title{Building heights in the plan}
+@@ -60 +60 @@
+-The carbon is paid once; a train carrying people who would otherwise ride motorcycles and minibuses saves fuel every day it runs. Phase 1 needs under a tenth of the steel and concrete and brings {{transit_committed_pct}} of residents within walking distance of a station; the full draft would reach {{transit_plan_pct}}.
++The carbon is emitted once, during construction; a train carrying people who would otherwise ride motorcycles and minibuses saves fuel every day it runs. Phase 1 needs under a tenth of the steel and concrete and brings {{transit_committed_pct}} of residents within walking distance of a station; the full draft would reach {{transit_plan_pct}}.
+```

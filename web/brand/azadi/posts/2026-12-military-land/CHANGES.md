@@ -40,3 +40,31 @@ first recorded version
 -\title{The city's military half}
 +\title{Cantonment, DHA and Askari}
 ```
+
+## 2026-11-25 17:53:12
+
+```diff
+--- before
++++ after
+@@ -23 +23 @@
+-\title{The military's land}
++\title{Land controlled by Pakistan's armed forces}
+@@ -32 +32 @@
+-\title{An eighth of state land}
++\title{11.58 million acres: how the land is held}
+@@ -42 +42 @@
+-\title{Where the land went}
++\title{Land allotted to military personnel, by district}
+@@ -52 +52 @@
+-\title{Land for loyalty}
++\title{Colonial land-grant laws and grants by rank}
+@@ -61 +61 @@
+-\title{Ownership or death}
++\title{The Okara military farms and the tenants}
+@@ -71 +71 @@
+-\title{The visible 1.3%}
++\title{Military land on OpenStreetMap: 1.3% of the total}
+@@ -89 +89 @@
+-\title{Corporate farms and canals}
++\title{Corporate farming leases and the Cholistan canals}
+```

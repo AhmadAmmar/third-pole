@@ -104,3 +104,43 @@ first recorded version
 -\alt{Line chart of groundwater storage under the Bengal basin of West Bengal and Bangladesh from 2002 to 2025, swinging by tens of centimetres each year with the monsoon and, on average, falling slowly until about 2016 and recovering after 2020.}
 +\alt{Line chart of groundwater storage under the Bengal basin of West Bengal and Bangladesh from 2002 to 2025, swinging by tens of centimetres each year with the monsoon and, on average, falling by under 1 centimetre a year until about 2016 and recovering after 2020.}
 ```
+
+## 2026-11-25 17:50:46
+
+```diff
+--- before
++++ after
+@@ -19 +19 @@
+-\title{Dhaka between four rivers}
++\title{Dhaka and its four rivers}
+@@ -28 +28 @@
+-\title{One of the densest cities}
++\title{Population density in Dhaka}
+@@ -36 +36 @@
+-\title{The wetlands that were filled}
++\title{Wetlands filled since 1990}
+@@ -46 +46 @@
+-\title{Filling the east}
++\title{Land filling in east Dhaka}
+@@ -56 +56 @@
+-\title{Rivers that carry the city's waste}
++\title{Waste discharged into Dhaka's rivers}
+@@ -75 +75 @@
+-\title{After the rain}
++\title{Waterlogging after heavy rain}
+@@ -92 +92 @@
+-\title{The air of the brick fields}
++\title{Brick kilns and air pollution}
+@@ -101 +101 @@
+-\title{Bangladesh's dirtiest air}
++\title{Where Bangladesh's air is most polluted}
+@@ -109 +109 @@
+-\title{Dry-season air, monsoon air}
++\title{Air pollution by season}
+@@ -113 +113 @@
+-From November to February Dhaka's nitrogen dioxide averages {{no2_dry}} micromoles per square metre, {{no2_ratio}} times its June-to-September level, and haze peaks in {{aod_peak_month}}. In the dry months the brick kilns fire, traffic fumes are not washed out by rain, and cool nights trap smoke near the ground; the monsoon rain cleans the air.
++From November to February Dhaka's nitrogen dioxide averages {{no2_dry}} micromoles per square metre, {{no2_ratio}} times its June-to-September level, and haze peaks in {{aod_peak_month}}. In the dry months the brick kilns fire, traffic fumes are not washed out by rain, and cool nights trap smoke near the ground; monsoon rain washes particles out of the air.
+@@ -117 +117 @@
+-\title{The delta's groundwater}
++\title{Groundwater change under the delta}
+```

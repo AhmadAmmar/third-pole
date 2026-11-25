@@ -55,3 +55,31 @@ first recorded version
 -Maps were made in QGIS from the south-asia-smog project; its code is open at github.com/AhmadAmmar.
 +Maps show South Asia north of 15° N, where the worst air is, and were made from the same layers as the south-asia-smog QGIS project; its code is open at github.com/AhmadAmmar.
 ```
+
+## 2026-11-25 17:48:49
+
+```diff
+--- before
++++ after
+@@ -15 +15 @@
+-\title{One region, one air}
++\title{Fine-particle pollution across South Asia}
+@@ -32 +32 @@
+-\title{Years of life lost}
++\title{Years of life lost to fine particles}
+@@ -40 +40 @@
+-\title{The hotspots are power plants}
++\title{Nitrogen dioxide hotspots at power plants}
+@@ -48 +48 @@
+-\title{Sulphur from coal}
++\title{Sulphur dioxide from coal plants}
+@@ -56 +56 @@
+-\title{Asthma from traffic and power}
++\title{Asthma linked to nitrogen dioxide}
+@@ -64 +64 @@
+-\title{Dust from the dry west}
++\title{Dust from the western deserts}
+@@ -72 +72 @@
+-\title{Where nobody measures}
++\title{Districts without air-quality monitors}
+```

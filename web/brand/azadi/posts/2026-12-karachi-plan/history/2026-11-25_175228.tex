@@ -1,0 +1,69 @@
+% azadi.asia post: the Karachi plan in numbers - lines, stations, buildings, materials (Karachi series).
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-karachi-plan --watch
+% Figures and numbers: python build/post_karachi_figures.py (network(): commons-city 09-11 transit, 23 names).
+% Lines starting with % are notes and are not printed.
+% allow: high
+% Phase 1 (2026-2035) from transit_phasing.csv: 156.9 km, 127 stations: KCR 44.3, ML-1 37.7, Red 20.7, Yellow 33.7, Bahria 20.5.
+
+\caption{
+What would it take to give every Karachi household a train or bus within a ten-minute walk, and a safe home? This post sets out the plan in numbers: the lines and stations to build first, the draft network to 2050, the number of buildings each hundred thousand new residents need and why they should be mid-rise rather than towers, and the steel, concrete, labour and carbon involved.
+}
+\keywords{Karachi, public transport, Karachi Circular Railway, BRT, metro, stations, housing, mid-rise, density, urban planning, infrastructure, Sindh, climate, commons, rail}
+\tags{Karachi, PublicTransport, Housing, UrbanPlanning, Pakistan}
+
+\slide{cover}{}
+\kicker{Karachi · the plan in numbers}
+\title{A rail and housing plan for Karachi}
+\alt{Cover slide titled Rails, stations and homes, introducing the Karachi plan in numbers: transit lines, stations, buildings and materials.}
+
+This plan counts: the kilometres of track and the stations, in what order, the buildings needed by people moving to safety and by the city's growth, and what they would cost in steel, concrete, labour and carbon.
+
+Every number comes from the open commons-city model, where each assumption is a parameter anyone can change.
+
+\slide{number}{}
+\kicker{Phase 1 · to 2035}
+\number{157 km}
+\unit{of rail and bus rapid transit, with 127 stations, by 2035}
+\source{commons-city transit phasing; lengths routed on OpenStreetMap streets and rail}
+\alt{Large number 157 kilometres on dark blue: phase 1 of the plan, five lines with 127 stations by 2035, the Circular Railway, the main line, the Red and Yellow bus lines and a rail line to Bahria Town.}
+
+The first phase finishes what is already promised and adds one line: the Karachi Circular Railway, 44 kilometres around the old city, Orangi and Gulshan; the main line (ML-1) through the city, 38 kilometres; the Red Line along University Road and the Yellow Line from Korangi, 21 and 34 kilometres of bus lanes; and a new 21-kilometre railway from Malir Cantonment to Bahria Town.
+
+Built together, these put {{transit_committed_pct}} of residents within a ten-minute walk of a station, against {{transit_today_pct}} today.
+
+\slide{figure}{fig_network.png}
+\kicker{Network · the draft to 2050}
+\title{The draft network}
+\alt{Map of Karachi's draft 2050 transit network: black rail lines including the Circular Railway loop, the main line and new lines to Bahria Town, Gadap and Hub; red metro lines and green bus lines forming a dense grid across central Karachi from Orangi and North Karachi to Saddar and Korangi, solid for phase 1 and dashed for 2035 to 2050; white dots for stations.}
+\source{commons-city transit design; stations 1.5 km apart (rail), 1 km (bus)}
+
+Solid lines are phase 1; dashed lines, a draft for 2035 to 2050, come from a model that adds, one at a time, the corridor reaching the largest number of residents and jobs per kilometre. It proposes {{net_metro_km}} kilometres of metro, {{net_brt_km}} of bus lanes and {{net_rail_km}} of new railway, {{net_all_st}} stations in all.
+
+The draft is an upper bound, more metro than London has; the real network should be chosen with the people it serves.
+
+\slide{text}{}
+\kicker{Housing · the buildings needed}
+\title{Building heights in the plan}
+\alt{Text slide on the number of buildings: each 100,000 new residents need 2 to 3.5 million square metres of floor, about 420 to 730 eight-storey buildings or 210 to 365 sixteen-storey towers, and the reasons to prefer mid-rise.}
+
+Each 100,000 new residents need {{bld_floor_m}} million square metres of floor, at 20 to 35 square metres a person: about {{bld_8}} eight-storey blocks on 600-square-metre footprints, or {{bld_16}} sixteen-storey towers. Rehousing the people in the retreat blocks needs {{retreat_floor_m}} million square metres, about {{retreat_bld_8}} eight-storey blocks.
+
+Eight storeys reach the same density as towers when blocks surround courtyards, can be climbed when the power fails, need less steel and concrete per square metre, and keep streets shaded and open to the sea breeze.
+
+\slide{text}{}
+\kicker{Building it · materials and work}
+\title{What the network costs}
+\alt{Text slide giving the network's construction quantities: 690,000 to 1.19 million tonnes of steel, 2.5 to 6.5 million tonnes of carbon dioxide, and 59,000 to 132,000 person-years of work.}
+
+The whole draft network would use {{net_steel_kt}} thousand tonnes of steel and emit {{net_co2_mt}} million tonnes of carbon dioxide in construction, and would take {{net_jobs_py}} person-years of work: jobs for Karachi's builders over twenty-five years.
+
+The carbon is emitted once, during construction; a train carrying people who would otherwise ride motorcycles and minibuses saves fuel every day it runs. Phase 1 needs under a tenth of the steel and concrete and brings {{transit_committed_pct}} of residents within walking distance of a station; the full draft would reach {{transit_plan_pct}}.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Text slide listing sources: commons-city transit demand, design and phasing models, OpenStreetMap streets and rail, GHSL population and jobs, and unit rates for steel, concrete and labour.}
+
+Lines and stations come from the commons-city Karachi transit model: demand from population and jobs on a 100-metre grid, corridors added by residents and jobs reached per kilometre, stations every 1.5 kilometres for rail and 1 for buses, routed on OpenStreetMap streets and rail. Quantities multiply lengths and stations by stated unit rates for steel, concrete, labour and carbon, ranges to be replaced by Sindh's schedule of rates.
+
+Floor area assumes 20 to 35 square metres a person; buildings assume 600-square-metre footprints. The code and every parameter are open at github.com/AhmadAmmar.

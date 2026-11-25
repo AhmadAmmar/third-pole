@@ -457,3 +457,43 @@ first recorded version
 -\source{GRACE and GRACE-FO, downscaled to 0.1° (south-asia-groundwater); no public well records for Karachi}
 +\source{GRACE and GRACE-FO downscaled to 0.1° (south-asia-groundwater)}
 ```
+
+## 2026-11-25 17:51:54
+
+```diff
+--- before
++++ after
+@@ -23 +23 @@
+-\title{Karachi's problems are connected}
++\title{Karachi's water, flood, heat and land problems}
+@@ -53 +53 @@
+-\title{Water in, waste out}
++\title{Water supply and sewage flows}
+@@ -83 +83 @@
+-\title{Where water stands}
++\title{Where floodwater stands}
+@@ -113 +113 @@
+-\title{Cooler by day, hotter by night}
++\title{Daytime and night-time heat}
+@@ -143 +143 @@
+-\title{The water underground}
++\title{Groundwater use in Karachi}
+@@ -153 +153 @@
+-\title{Checking the radar}
++\title{Testing the radar measurements}
+@@ -163 +163 @@
+-\title{Where the sea will reach}
++\title{Land below future high tides}
+@@ -173 +173 @@
+-\title{Transit for one in eight}
++\title{Population near rapid transit}
+@@ -183 +183 @@
+-\title{Fix the pipes before adding water}
++\title{Proposal: repair pipes before new supply}
+@@ -192 +192 @@
+-\title{Collect the waste, keep the drains open, protect the coast}
++\title{Proposals: waste, drains and coast}
+@@ -201 +201 @@
+-\title{Shade the city, stop overpumping, move people}
++\title{Proposals: heat, groundwater and relocation}
+```

@@ -43,3 +43,31 @@ first recorded version
 -\title{Melting ice, counted separately}
 +\title{Melting ice, counted apart}
 ```
+
+## 2026-11-25 17:51:29
+
+```diff
+--- before
++++ after
+@@ -15 +15 @@
+-\title{The water we cannot see}
++\title{Groundwater measured from space}
+@@ -24 +24 @@
+-\title{Falling under the plains}
++\title{Groundwater falling under the plains}
+@@ -34 +34 @@
+-\title{Cubic kilometres a year}
++\title{Groundwater loss by region, km³ a year}
+@@ -42 +42 @@
+-\title{Slower in India, faster again in Pakistan}
++\title{Loss rates by period, India and Pakistan}
+@@ -50 +50 @@
+-\title{Melting ice, counted apart}
++\title{Separating glacier melt from groundwater}
+@@ -60 +60 @@
+-\title{When pumping makes the ground sink}
++\title{Land subsidence from pumping}
+@@ -69 +69 @@
+-\title{Recharge more, pump less}
++\title{Proposals: recharge and pumping limits}
+```

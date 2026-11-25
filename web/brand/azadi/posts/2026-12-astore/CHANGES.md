@@ -37,3 +37,19 @@ first recorded version
 -{{h1_near}} lies {{h1_km_from_town}} kilometres up the road. Here the road runs on a bench a few metres above the river where the flood paths of upstream glacial lakes converge, under slopes steeper than 35°.
 +{{h1_near}} lies {{h1_km_from_town}} kilometres up the road. Here the road runs on a bench just above the river where the flood paths of upstream glacial lakes converge, under slopes steeper than 35°.
 ```
+
+## 2026-11-25 17:49:30
+
+```diff
+--- before
++++ after
+@@ -15 +15 @@
+-\title{A road below Nanga Parbat}
++\title{The Astore road below Nanga Parbat}
+@@ -42 +42 @@
+-\title{Low beside the river}
++\title{Stretches low beside the river}
+@@ -52 +52 @@
+-\title{Under the cliffs}
++\title{Rockfall below steep slopes}
+```

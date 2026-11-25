@@ -281,3 +281,52 @@ first recorded version
 -Of {{n_hospitals}} hospitals mapped in OpenStreetMap cluster in the dense core, and {{hosp_gap_m}} million people, red, live more than 3 kilometres away, mostly in Gadap, Bin Qasim and Keamari. The {{hosp_sites}} numbered sites would bring {{hosp_sites_cover_k}} of them within reach; each was chosen, in turn, to reach the largest number of people still left out, on ground that is not set to flood.
 +The {{n_hospitals}} hospitals mapped in OpenStreetMap cluster in the dense core, and {{hosp_gap_m}} million people, red, live more than 3 kilometres away, mostly in Gadap, Bin Qasim and Keamari. The {{hosp_sites}} numbered sites would bring {{hosp_sites_cover_k}} of them within reach; each was chosen, in turn, to reach the largest number of people still left out, on ground that is not set to flood.
 ```
+
+## 2026-11-25 17:52:14
+
+```diff
+--- before
++++ after
+@@ -18 +18 @@
+-\title{Who the sea wall is for}
++\title{Who a sea wall would protect}
+@@ -27 +27 @@
+-\title{What a market calculation protects}
++\title{A cost-benefit view of coastal defence}
+@@ -35 +35 @@
+-\title{Land taken from the sea}
++\title{Land reclaimed from the sea, 1991–2023}
+@@ -45 +45 @@
+-\title{Why that answer is wrong}
++\title{Limits of the cost-benefit view}
+@@ -54 +54 @@
+-\title{Give the mangroves to the people who live from them}
++\title{Proposal: community mangrove management}
+@@ -74 +74 @@
+-\title{Plots without people}
++\title{Empty plots in speculative housing schemes}
+@@ -84 +84 @@
+-\title{Towns on a railway}
++\title{Proposed towns along a railway}
+@@ -94 +94 @@
+-\title{How the proposal is set}
++\title{Parameters of the proposal}
+@@ -103 +103 @@
+-\title{Rebuild where it is safe, together}
++\title{Proposal: relocation from high-risk areas}
+@@ -112 +112 @@
+-\title{Water, shade and transport for everyone}
++\title{Proposal: shared water, shade and transport}
+@@ -130 +130 @@
+-\title{Sprawl would cover the hills}
++\title{Land needed if sprawl continues}
+@@ -139 +139 @@
+-\title{The water exists; the pipes decide who gets it}
++\title{Water supply against distribution}
+@@ -158 +158 @@
+-\title{How we chose where to build}
++\title{Siting criteria}
+@@ -167 +167 @@
+-\title{What the numbers prove, and what they do not}
++\title{Limits of this analysis}
+```

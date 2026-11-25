@@ -1,0 +1,82 @@
+% azadi.asia post: sinking cities - what radar satellites found under Karachi and Lahore, and how we checked it.
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-subsidence --watch
+% Figures and numbers: python build/post_subsidence_figures.py
+% Code: commons-city src/karachi/15_insar_hyp3.py, 16_insar_mintpy.py, 20_insar_reliability.py; south-asia-groundwater
+%   src/15_lahore_insar.py, 16_lahore_mintpy.py. Lahore closure test run 2026-11-22 with the Karachi method.
+% Lines starting with % are notes and are not printed.
+
+\caption{
+The ground under parts of Karachi and Lahore is sinking, centimetres a year in places, as the clay beneath them gives up the water pumped from it. Radar satellites can measure this to the millimetre from space, for free. This post shows what they found, how the measurement works, how we tested whether to believe it, and what it means for the people living on the sinking ground.
+}
+\keywords{land subsidence, InSAR, Sentinel-1, Karachi, Lahore, groundwater, Korangi, Landhi, MintPy, radar, sinking cities, Pakistan, urban planning, aquifer, climate}
+\tags{SinkingCities, Karachi, Lahore, Groundwater, Pakistan}
+
+\slide{cover}{}
+\kicker{Ground · sinking cities}
+\title{Land subsidence in Karachi and Lahore}
+\alt{Cover slide titled The ground is sinking, introducing radar satellite measurements of land subsidence in Karachi and Lahore.}
+
+When a city pumps more water from the ground than rain and rivers return, the clay layers that held the water compact, and the surface above them sinks. It cannot be undone: the compacted clay will not refill, buildings crack, drains reverse and floods last longer.
+
+Lahore draws nearly all its water from wells, and parts of Karachi rely on boreholes where the pipes do not reach; radar satellites now show where the ground is sinking, street by street.
+
+\slide{text}{}
+\kicker{Method · millimetres from space}
+\title{How radar measures the ground}
+\alt{Text slide explaining InSAR: the Sentinel-1 satellites send radar pulses every 12 days, and comparing the timing of echoes between passes reveals ground movement of millimetres.}
+
+The European Sentinel-1 satellites pass over each city every 12 days and send down radar pulses that echo back from roofs, roads and rocks. Comparing the echoes of two passes, the shift in the radar wave's timing, called its phase, shows how far the ground moved toward or away from the satellite; over two years, rates come out to within about 2 millimetres a year.
+
+We combined 68 such pairs from 31 dates over Karachi, 2023 to 2025, and the same over Lahore, processed free by NASA's HyP3 service and the open MintPy software.
+
+\slide{figure}{fig_sinking.png}
+\kicker{Karachi · 2023 to 2025}
+\title{Where Karachi is sinking}
+\alt{Map of ground motion in Karachi from Sentinel-1 radar, 2023 to 2025: a large area of sinking around Korangi, Landhi and Shah Faisal along the Malir River, named neighbourhoods labelled, and smaller patches near Qayyumabad and Bhittai Colony.}
+\source{Sentinel-1 ascending, HyP3 and MintPy, ERA5 atmospheric correction; OpenStreetMap places}
+
+The deepest sinking lies along the Malir River: Mansehra Colony sinks about {{k_mansehra}} millimetres a year and Landhi Sector 21 about {{k_landhi}}, with Gulistan-e-Malir, Bagh-e-Korangi and Shah Faisal close behind. About {{sink_pop_gt10_k}} people live on the {{sink_km2_gt10}} square kilometres sinking faster than 10 millimetres a year.
+
+\slide{figure}{fig_karachi_sites.png}
+\kicker{Karachi · place by place}
+\title{Subsidence rates at named places}
+\alt{Bar chart of vertical motion at twelve named Karachi places, before and after atmospheric correction: Mansehra Colony, Landhi Sector 21, Gulistan-e-Malir and Bagh-e-Korangi sinking 12 to 15 millimetres a year, Qayyumabad and Bhittai Colony 9 to 10, Machar Colony and DHA Phase 8 about 4 to 5, Clifton and Saddar near zero.}
+\source{Median of reliable pixels within 500 m of each place; ERA5 correction via PyAPS}
+
+Water vapour in the air slows radar waves and can mimic ground motion, so we corrected each date with weather data from ERA5. The correction changed no rate by more than {{k_shift_max}} millimetres a year: the pattern is real. Machar Colony sinks about {{k_machar}} millimetres a year and DHA Phase 8 about {{k_dha8}}, places a 2023 study could not measure.
+
+\slide{figure}{fig_insar_check.png}
+\kicker{Method · checking ourselves}
+\title{Reliability test of the radar data}
+\alt{Map of Karachi showing ground motion only where the radar measurement passed a phase-closure test, with grey where it failed, mostly on tidal flats and creeks, and labels at Mansehra Colony, Qayyumabad, Machar Colony, DHA Phase 8 and Surjani Town.}
+\source{Phase closure over 30 triplets of dates; temporal and spatial coherence thresholds}
+
+Three dates give a loop: the motion from A to B plus B to C must equal A to C. We tested all 30 loops on every pixel; where one failed, the radar had lost count of a full wave, and the pixel is grey. {{insar_reliable_pct}} of Karachi passed, including every place named in this post; failures are on tidal flats and creeks, where the surface changes between passes.
+
+\slide{figure}{fig_lahore.png}
+\kicker{Lahore · 2023 to 2024}
+\title{The subsiding area under Lahore}
+\alt{Map of Lahore's ground motion from Sentinel-1 radar, 2023 to 2024: a bowl of sinking ground under the city's south, dark red where it sinks faster than 30 millimetres a year, surrounded by grey farmland where the measurement failed the checks.}
+\source{Sentinel-1, HyP3 and MintPy; phase-closure and coherence checks; relative to the city's median ground}
+
+Under Lahore a bowl of {{l_bowl_km2}} square kilometres sinks faster than 10 millimetres a year, its centre about {{l_bowl_median}} and its fastest parts about {{l_bowl_p1}}; {{l_fast_km2}} square kilometres sink faster than 30. Lahore pumps nearly all its water from the aquifer below it.
+
+The farmland around the city fails the checks, grey, because crops change between passes; the city itself passes.
+
+\slide{text}{}
+\kicker{Ground · what it means}
+\title{Proposals: reduce pumping, recharge}
+\alt{Text slide on what subsidence means and how to slow it: replacing groundwater with piped surface water, recharging aquifers, registering wells, and planning drains and flood defences for ground that is still sinking.}
+
+Ground that sinks 15 millimetres a year drops 15 centimetres a decade: drains lose their slope, flood water stays longer, and in Karachi the coast's defences sit lower each year. Tokyo and Shanghai slowed their sinking by replacing pumped groundwater with piped river water and limiting wells.
+
+Karachi and Lahore can do the same: pipe water to the sinking districts first, register wells, and recharge rain into the ground.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{How this was done}
+\alt{Text slide on the method and code: Sentinel-1 data, ASF HyP3 interferograms, MintPy time series, ERA5 correction, phase-closure tests, and code on GitHub.}
+
+Interferograms are Sentinel-1 pairs 24 to 48 days and about a year apart, processed by NASA's Alaska Satellite Facility HyP3 service at 80 metres; MintPy turns them into a velocity for each pixel, corrected for the atmosphere with ERA5 through PyAPS. Pixels must pass phase closure in all 30 loops and coherence thresholds. Motion is measured relative to stable ground: the Mulri hills for Karachi, the city's median for Lahore.
+
+Code: github.com/AhmadAmmar/commons-city and south-asia-groundwater.

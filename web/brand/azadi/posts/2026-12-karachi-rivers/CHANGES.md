@@ -145,3 +145,31 @@ first recorded version
 -The old drainage is still visible to anyone who knows where to look. The nullahs follow it, so a nullah near your street is a stream that was once open. A street that floods first in the monsoon may sit on a buried channel; on the map, check whether your block sits on a red line.
 +The old drainage is still visible to anyone who knows where to look. The nullahs follow it, so a nullah near your street is a stream that was once open. Floods follow the land's shape: of 23 places reported flooded in 2020 and 2025, 17 sit on ground lower than around them, so a street lower than its neighbours floods first.
 ```
+
+## 2026-11-25 17:52:56
+
+```diff
+--- before
++++ after
+@@ -14 +14 @@
+-\title{A city sorted by two rivers}
++\title{Karachi's Lyari and Malir river basins}
+@@ -23 +23 @@
+-\title{Upstream and downstream}
++\title{Upstream and downstream districts}
+@@ -41 +41 @@
+-\title{The streams we built over}
++\title{Streams built over by the city}
+@@ -51 +51 @@
+-\title{Reading the old streams today}
++\title{Old streams and today's nullahs}
+@@ -56 +56 @@
+-Village names keep the memory too: goths such as Sohrab Goth and Allah Buksh Goth were farming villages on the stream banks before the city reached them. The dry beds of the Lyari and Malir still carry the whole city's storm water to the sea, so what is built in them decides who floods.
++Village names also record the old streams: goths such as Sohrab Goth and Allah Buksh Goth were farming villages on the stream banks before the city reached them. The dry beds of the Lyari and Malir still carry the whole city's storm water to the sea, so what is built in them decides who floods.
+@@ -69 +69 @@
+-\title{Water flows in from the edges, waste flows down to the poor}
++\title{Water sources and waste destinations by district}
+@@ -96 +96 @@
+-\title{Industry on the banks, wealth on the coast}
++\title{Industry along the rivers, wealthy areas on the coast}
+```
