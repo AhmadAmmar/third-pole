@@ -151,18 +151,23 @@ def title4(title, size, max_lines=2):
     return int((X1 - X0) / 20), 40
 
 
-FREEDOM = [("آزادی", "'Noto Nastaliq Urdu'"), ("ازادي", "'Noto Naskh Arabic'"), ("आज़ादी", "'Noto Sans Devanagari'"),
-           ("ਆਜ਼ਾਦੀ", "'Noto Sans Gurmukhi'"), ("স্বাধীনতা", "'Noto Sans Bengali'"), ("स्वतन्त्रता", "'Noto Sans Devanagari'"),
-           ("விடுதலை", "'Noto Sans Tamil'")]
-# freedom in Urdu, Pashto, Hindi, Punjabi (Gurmukhi), Bangla, Nepali and Tamil. Each word is its own <text> centred in
-# a fixed slot: in one shared run the browser joins neighbouring right-to-left words (Urdu, Pashto) and reorders them.
+FREEDOM = [("آزادی", "'Noto Nastaliq Urdu'", "rtl"), ("ازادي", "'Noto Naskh Arabic'", "rtl"), ("आज़ादी", "'Noto Sans Devanagari'", "ltr"),
+           ("ਆਜ਼ਾਦੀ", "'Noto Sans Gurmukhi'", "ltr"), ("স্বাধীনতা", "'Noto Sans Bengali'", "ltr"), ("स्वतन्त्रता", "'Noto Sans Devanagari'", "ltr"),
+           ("නිදහස", "'Noto Sans Sinhala'", "ltr"), ("விடுதலை", "'Noto Sans Tamil'", "ltr"), ("རང་དབང", "'Noto Serif Tibetan'", "ltr"), ("озодӣ", "'Source Sans 3'", "ltr")]
+# freedom in Urdu, Pashto, Hindi, Punjabi (Gurmukhi), Bangla, Nepali, Sinhala, Tamil, Dzongkha (Bhutan; Tibetan script,
+# also read by Tibetan speakers) and Tajik. The footer is an HTML row
+# (foreignObject) laid out with justify-content: space-between, so the gaps between azadi.asia, each word and the page
+# number are equal whatever the width of each script; each word is its own span with its own font and direction.
 
 
 def chrome4(n, of, fg, mu):
-    words = "".join(f'<text x="{272 + 90 * i}" y="{H - 70}" text-anchor="middle" font-family="{f}" font-size="21" fill="{mu}">{w}</text>'
-                    for i, (w, f) in enumerate(FREEDOM))
-    return (f'<text x="{X0}" y="{H - 70}" font-family="{k.SANS}" font-size="24" fill="{mu}">azadi.asia</text>' + words
-            + (f'<text x="{X1}" y="{H - 70}" text-anchor="end" font-family="{k.SANS}" font-size="24" fill="{mu}">{n}/{of}</text>' if of else ""))
+    items = ['<span style="font-family:\'Source Sans 3\';font-size:22px">azadi.asia</span>']
+    items += [f'<span dir="{d}" style="font-family:{f};font-size:19px;line-height:1">{w}</span>' for w, f, d in FREEDOM]
+    if of:
+        items.append(f'<span style="font-family:\'Source Sans 3\';font-size:22px">{n}/{of}</span>')
+    return (f'<foreignObject x="{X0}" y="{H - 104}" width="{X1 - X0}" height="60">'
+            f'<div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;justify-content:space-between;align-items:center;'
+            f'height:60px;color:{mu}">{"".join(items)}</div></foreignObject>')
 
 
 def heading4(s, y0, size, fg, mu, max_lines=2):
@@ -299,7 +304,7 @@ class Renderer:
         # every script used on slides must be loaded here, or Chromium falls back to a font without proper shaping
         # (Urdu letters then fail to join). Nastaliq for Urdu; Naskh for Pashto; Noto Sans for the Indic scripts.
         fam = ("Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&family=Noto+Nastaliq+Urdu&family=Noto+Naskh+Arabic"
-               "&family=Noto+Sans+Devanagari&family=Noto+Sans+Gurmukhi&family=Noto+Sans+Bengali&family=Noto+Sans+Tamil&family=Noto+Sans+Sinhala")
+               "&family=Noto+Sans+Devanagari&family=Noto+Sans+Gurmukhi&family=Noto+Sans+Bengali&family=Noto+Sans+Tamil&family=Noto+Sans+Sinhala&family=Noto+Serif+Tibetan")
         self.head = f'<html><head><link href="https://fonts.googleapis.com/css2?family={fam}&display=block" rel="stylesheet"><style>html,body{{margin:0}}</style></head><body>'
 
     def png(self, svg, post, n):

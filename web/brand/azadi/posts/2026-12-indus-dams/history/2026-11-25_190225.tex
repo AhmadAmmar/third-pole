@@ -1,0 +1,96 @@
+% azadi.asia post: Tarbela, Neelum-Jhelum and Diamer-Bhasha: the upper Indus dams in 2026, with our own measurements.
+% allow: much, some, low (a question, an uncounted share, and the protesters' own words)
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-indus-dams --watch
+% Figures: python build/post_dams_figures.py (data: commons-city src/pakistan/03_neelum_check.py, 04_diamer_reservoir.py;
+%   shared-geodata/data/pakistan/indus_dams_additions.csv, our additions with sources).
+% Tarbela: 9 Nov 2026 rock mass collapse in the T-5 connecting tunnel flooded the T-5 tunnel and powerhouse; WAPDA: no threat
+%   to the main dam; releases raised from 55,000 to 144,200 cusecs; no casualties; work suspended; T-5 cofferdam collapsed
+%   in 2025, completion moved to June 2028 (Arab News, The Nation, Daily Times, SANDRP, 10-13 Nov 2026).
+% Neelum-Jhelum: 969 MW; shut July 2022 to August 2023 (tailrace tunnel); shut since May 2024 (headrace tunnel collapse);
+%   WAPDA to Senate committee 11 Jul 2026: offline until at least March 2028; about Rs500 billion project; Rs33 bn loss to
+%   March 2025 (Dawn; Geo; Profit). Our test: Sentinel-2 winter water within 120 m of the river, below vs above the intake.
+% Diamer-Bhasha: 272 m (OSM), full supply level 1,160 m (WAPDA); 32,000 acres reservoir as reported; 4,200+ families;
+%   91% of land compensated by Feb 2025 (WAPDA via Dawn); 37,051 petroglyphs on 5,928 rocks flooded (Hauptmann to Dawn).
+% allow: high, most, winter
+
+\caption{
+Three dams on the upper Indus were in the news in 2026. In November, rock collapsed into a tunnel being dug for Tarbela's fifth power extension and flooded it. Neelum-Jhelum, the most expensive hydropower plant Pakistan has built, has produced no electricity since its main tunnel collapsed in May 2024. Diamer-Bhasha is still under construction on the Indus downstream of Chilas. We mapped all three with open data, measured from satellite images how much water the Neelum-Jhelum plant removes from the Neelum River, and modelled the area the Diamer-Bhasha reservoir will flood. We also added to an open database nine dams in the region that it did not list.
+}
+\keywords{Tarbela, Neelum-Jhelum, Diamer-Bhasha, Dasu, Indus, dams, hydropower, WAPDA, Gilgit-Baltistan, Azad Kashmir, Muzaffarabad, Chilas, petroglyphs, displacement, rivers}
+\tags{Indus, Dams, Hydropower, GilgitBaltistan, Rivers}
+
+\slide{cover}{}
+\kicker{The upper Indus · 2026}
+\title{Tarbela, Neelum-Jhelum and Diamer-Bhasha}
+\urdu{تربیلا، نیلم جہلم اور دیامر بھاشا}
+\alt{Cover slide titled Tarbela, Neelum-Jhelum and Diamer-Bhasha, introducing maps and measurements of three dams on the upper Indus and its tributaries.}
+
+Since 2010, Pakistan has completed or begun building at least nine dams and hydropower plants on the upper Indus and its tributaries that are missing from the most complete open database of the world's dams. Three of them were in the news in 2026: a new tunnel at Tarbela flooded, Neelum-Jhelum stayed shut after its tunnel collapsed, and Diamer-Bhasha remains unfinished.
+
+These slides place the dams on a map and use satellite data to test two questions: how much water the Neelum-Jhelum plant takes from the Neelum River, and what the Diamer-Bhasha reservoir will cover.
+
+\slide{figure}{fig_overview.png}
+\kicker{The map · dams of the upper Indus}
+\title{Upper Indus dams missing from Global Dam Watch}
+\alt{Shaded relief map of northern Pakistan and Azad Kashmir: grey dots for dams in the global dam database, and coloured diamonds for the dams we added: Tarbela and the Neelum-Jhelum plant in red for damaged or shut, Diamer-Bhasha, Dasu and Mohmand in gold for under construction, and Karot, Suki Kinari, Patrind and Golen Gol in blue for operating. A dashed arrow shows the Neelum-Jhelum tunnel from the intake at Nauseri to the powerhouse near Muzaffarabad.}
+\source{Global Dam Watch v1.0; OpenStreetMap; WAPDA and news reports, 2024–2026}
+
+Grey dots are the dams listed in Global Dam Watch, the most complete open database of dams, and diamonds are the ten dams shown on this map that we checked. Only Tarbela appears in the database; we added the other nine from OpenStreetMap, recording a source for each. The colour of each diamond shows its condition in 2026: blue operating, gold under construction, and red damaged or shut.
+
+The dashed arrow follows the Neelum-Jhelum tunnel, which carries water from the Neelum River at Nauseri about 32 kilometres underground to a powerhouse on the Jhelum below Muzaffarabad.
+
+\slide{text}{}
+\kicker{Tarbela · 9 November 2026}
+\title{Tarbela T-5 tunnel collapse, November 2026}
+\alt{Text slide on the November 2026 incident at Tarbela: weak rock collapsed in a connecting tunnel of the fifth extension project, flooding its tunnel and powerhouse; releases from the dam rose by 162 percent; the main dam was not damaged.}
+
+On 9 November 2026, weak rock collapsed in a connecting tunnel being excavated for Tarbela's fifth power extension, known as T-5, and water flooded the new tunnel and its powerhouse. WAPDA, the federal water and power authority, stated that the main dam was not damaged and that no one was killed.
+
+To reduce the pressure on the works, WAPDA increased the water released from the dam from 55,000 to 144,200 cubic feet per second (cusecs), and the provincial disaster authority warned villages along the Indus downstream to prepare for floods. It was the second failure at T-5: a cofferdam, the temporary wall that keeps a construction site dry, had collapsed in 2025 and delayed completion to June 2028.
+
+\slide{figure}{fig_neelum_bars.png}
+\kicker{Neelum · water taken by the tunnel}
+\title{Neelum River water area, plant running and shut}
+\alt{Bar chart of open water area in hectares on the Neelum River below the Nauseri intake, each winter from 2016-17 to 2025-26: about 160 hectares before the plant, 105 to 131 while it ran, and about 140 to 145 in the winters it was shut.}
+\source{Sentinel-2, December–February medians, 10 m; our analysis}
+
+Each bar shows the area of open water on the Neelum River between the Nauseri intake and Muzaffarabad in one winter, measured from Sentinel-2 satellite images at 10-metre resolution. Winters in which the power plant was running are shown in red, and winters in which it was shut are shown in blue.
+
+Before the plant opened, this stretch of river held about {{nj_pre}} hectares of water in winter. In the winters the plant ran, the area averaged {{nj_run}} hectares, {{nj_drop}} less, and in the winters it was shut the river returned to about {{nj_shut}} hectares. The stretch upstream of the intake, which the tunnel does not affect, shows no such pattern.
+
+\slide{text}{}
+\kicker{Neelum-Jhelum · since 2024}
+\title{Neelum-Jhelum plant shut since 2024}
+\alt{Text slide on the Neelum-Jhelum plant: 969 megawatts, shut from 2022 to 2023 and again since May 2024 after its headrace tunnel collapsed, expected offline until 2028.}
+
+The Neelum-Jhelum plant has a capacity of 969 megawatts and cost about 500 billion rupees. In July 2022 its tailrace tunnel, which returns water to the Jhelum, became blocked and the plant stopped for a year; in May 2024 its headrace tunnel, which carries water from the Neelum to the turbines, collapsed. WAPDA told a Senate committee in July 2026 that the plant will remain shut until at least March 2028.
+
+Since 2019, residents of Muzaffarabad have campaigned under the name Darya Bachao, Muzaffarabad Bachao (save the river, save Muzaffarabad) against the diversion of the Neelum, saying that the river through their city had shrunk to a stream. Our measurement supports their account: the river narrows when the plant runs and widens again when it stops.
+
+\slide{figure}{fig_diamer.png}
+\kicker{Diamer-Bhasha · the reservoir}
+\title{Modelled Diamer-Bhasha reservoir}
+\alt{Shaded relief map of the Indus valley from the Diamer-Bhasha dam site past Chilas to beyond Jalipur, with the modelled reservoir at 1,160 metres in blue, building footprints inside it as gold dots clustered around Thalpan and Chilas, and the Karakoram Highway as a dashed line along the river.}
+\source{Copernicus GLO-30 elevation; Overture Maps buildings (Google, Microsoft, OpenStreetMap); our model}
+
+The blue area is the reservoir as we modelled it from 30-metre elevation data: every part of the valley that is connected to the river upstream of the dam and lies below the planned water level of 1,160 metres above sea level. It covers {{db_km2}} square kilometres, close to the 32,000 acres (about 130 square kilometres) given in published reports.
+
+The gold dots are the {{db_buildings}} building footprints that lie inside this area, around Thalpan, Chilas and the villages upstream, and the dashed line is the Karakoram Highway, of which {{db_kkh_km}} kilometres would be under water.
+
+\slide{text}{}
+\kicker{Diamer-Bhasha · people and stone}
+\title{Homes, road and rock art in the reservoir}
+\alt{Text slide on Diamer-Bhasha's human cost: over 4,200 families affected, compensation disputes, OpenStreetMap showing only 167 of nearly 6,900 buildings, and 37,051 ancient rock carvings to be flooded.}
+
+More than 4,200 families will lose land or homes to the reservoir. In February 2025 they protested in Chilas that the compensation was too low and that promised jobs had not been given, while WAPDA stated that it had paid for 91% of the land it needed.
+
+Of the {{db_buildings}} buildings we counted, OpenStreetMap, the volunteer map, records only {{db_osm}}; the remainder were traced from satellite images by Google and Microsoft. The reservoir will also flood 37,051 rock carvings on 5,928 boulders, some of them Buddhist and some older, which German and Pakistani archaeologists have recorded since the 1980s.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{How we measured}
+\alt{Text slide on sources and methods: Global Dam Watch and OpenStreetMap for dams, Sentinel-2 for the Neelum test, Copernicus elevation and Overture buildings for the reservoir, and news reports.}
+
+The dams come from Global Dam Watch version 1.0 and OpenStreetMap, and our list of the nine added dams, with a source for each, is kept in our data repository. For the Neelum River, we counted water pixels within 120 metres of the river line in December-to-February Sentinel-2 composites, below and above the intake. For Diamer-Bhasha, we filled the Copernicus 30-metre elevation model to 1,160 metres and counted buildings from Overture Maps (November 2026). Events are reported from WAPDA statements in Dawn, Geo, Arab News and The Nation.
+
+Code: github.com/AhmadAmmar.

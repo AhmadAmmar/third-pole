@@ -53,3 +53,12 @@ first recorded version
 -The carbon is paid once; a train carrying people who would otherwise ride motorcycles and minibuses saves fuel every day it runs. Phase 1 needs under a tenth of the steel and concrete and brings {{transit_committed_pct}} of residents within walking distance of a station; the full draft would reach {{transit_plan_pct}}.
 +The carbon is emitted once, during construction; a train carrying people who would otherwise ride motorcycles and minibuses saves fuel every day it runs. Phase 1 needs under a tenth of the steel and concrete and brings {{transit_committed_pct}} of residents within walking distance of a station; the full draft would reach {{transit_plan_pct}}.
 ```
+
+## 2026-11-25 19:00:15
+
+```diff
+--- before
++++ after
+@@ -16,0 +17 @@
++\urdu{کراچی کے لیے ریل اور رہائش کا منصوبہ}
+```

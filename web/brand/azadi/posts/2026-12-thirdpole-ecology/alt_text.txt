@@ -6,28 +6,30 @@ Slide 2: Glossary slide explaining glacier, moraine, glacial lake outburst flood
 
 Slide 3: Map of the Third Pole's mountain ranges coloured by the change in days of snow cover per decade from 2001 to 2025: losses in the Tian Shan, Hindu Kush, Himalaya and Tibetan Plateau, and gains only in the Karakoram.
 
-Slide 4: Map of glacial lakes across the Third Pole, with lakes that appeared between 2008 and 2017 highlighted, in the Himalaya and southeastern Tibet.
+Slide 4: Two Sentinel-2 satellite images of northern Rasuwa district, Nepal, and the adjoining part of Tibet, in autumn 2025 and autumn 2026, with Rasuwagadhi, Syabrubesi, Dhunche, Langtang village and Kyanjin Gompa labelled. In the 2026 image, red marks new bare ground: a source area just north-east of the Rasuwagadhi border crossing, on the Tibetan side, and a continuous strip along the Bhote Koshi river south through Rasuwagadhi and Syabrubesi towards Dhunche. The Langtang valley to the east shows no comparable change.
 
-Slide 5: Map of recorded glacial lake outburst floods across the Third Pole, older ones in light blue and those since 2000 in dark blue, with dams in grey and red triangles for the dams within 30 kilometres of a recorded flood.
+Slide 5: Map of glacial lakes across the Third Pole, with lakes that appeared between 2008 and 2017 highlighted, in the Himalaya and southeastern Tibet.
 
-Slide 6: Shaded relief map of the Third Pole and its rivers' upper reaches with dams sized by height and coloured by the year built: older ones in grey and blue on the Indus, Sutlej and Vakhsh, and a dense cluster built since 2000 in red on the upper Yangtze, Mekong and Salween in southwest China.
+Slide 6: Map of recorded glacial lake outburst floods across the Third Pole, older ones in light blue and those since 2000 in dark blue, with dams in grey and red triangles for the dams within 30 kilometres of a recorded flood.
 
-Slide 7: Map of the Indus, Ganges and Brahmaputra plains coloured by the change in groundwater storage measured by the GRACE satellites: strong losses under Indian Punjab, Haryana, Rajasthan, Uttar Pradesh and Afghanistan, and a small gain in Tibet.
+Slide 7: Shaded relief map of the Third Pole and its rivers' upper reaches with dams sized by height and coloured by the year built: older ones in grey and blue on the Indus, Sutlej and Vakhsh, and a dense cluster built since 2000 in red on the upper Yangtze, Mekong and Salween in southwest China.
 
-Slide 8: Map of South Asia's districts coloured by fine particle pollution, highest across the Indo-Gangetic Plain from Lahore to Delhi to Patna and Dhaka, below the Himalayan wall.
+Slide 8: Map of the Indus, Ganges and Brahmaputra plains coloured by the change in groundwater storage measured by the GRACE satellites: strong losses under Indian Punjab, Haryana, Rajasthan, Uttar Pradesh and Afghanistan, and a small gain in Tibet.
 
-Slide 9: Shaded relief map of the Third Pole from the Amu Darya to the Brahmaputra with 21 numbered circles: red for disasters, blue for people's struggles and gold for big projects. The numbers are explained on the next three slides.
+Slide 9: Map of South Asia's districts coloured by fine particle pollution, highest across the Indo-Gangetic Plain from Lahore to Delhi to Patna and Dhaka, below the Himalayan wall.
 
-Slide 10: Key to the map: disasters 1 to 9, each with place, year and what happened.
+Slide 10: Shaded relief map of the Third Pole from the Amu Darya to the Brahmaputra with 21 numbered circles: red for disasters, blue for people's struggles and gold for big projects. The numbers are explained on the next three slides.
 
-Slide 11: Key to the map: people's struggles 10 to 17, each with place, year and what happened.
+Slide 11: Key to the map: disasters 1 to 9, each with place, year and what happened.
 
-Slide 12: Key to the map: big projects 18 to 21, each with place, year and what it does.
+Slide 12: Key to the map: people's struggles 10 to 17, each with place, year and what happened.
 
-Slide 13: Chart of ten Third Pole problems against three causes, global emissions, regional emissions and land use, and local extraction and policy, with the strength of published evidence for each; problems we measured ourselves in bold.
+Slide 13: Key to the map: big projects 18 to 21, each with place, year and what it does.
 
-Slide 14: Text slide of proposals: share river and early-warning data across borders, restore the Indus Waters Treaty, stop new dams in outburst-flood paths, public support to move Punjab off water-intensive rice, land rights for herders, and phasing out coal and crop burning.
+Slide 14: Chart of ten Third Pole problems against three causes, global emissions, regional emissions and land use, and local extraction and policy, with the strength of published evidence for each; problems we measured ourselves in bold.
 
-Slide 15: Text slide on regional proposals: climate finance as grants and debt cancellation, withdrawal of armies from the Siachen glacier, and alliances between mountain communities, tenant farmers, workers and city movements across borders.
+Slide 15: Text slide of proposals: share river and early-warning data across borders, restore the Indus Waters Treaty, stop new dams in outburst-flood paths, public support to move Punjab off water-intensive rice, land rights for herders, and phasing out coal and crop burning.
 
-Slide 16: Text slide listing sources: MODIS, GRACE, satellite PM2.5, the Hi-MAG lake inventory, the GLOF database, Global Dam Watch, ICIMOD's HI-WISE assessment and snow update, and news and scientific reports of events.
+Slide 16: Text slide on regional proposals: climate finance as grants and debt cancellation, withdrawal of armies from the Siachen glacier, and alliances between mountain communities, tenant farmers, workers and city movements across borders.
+
+Slide 17: Text slide listing sources: MODIS, GRACE, satellite PM2.5, the Hi-MAG lake inventory, the GLOF database, Global Dam Watch, ICIMOD's HI-WISE assessment and snow update, and news and scientific reports of events.

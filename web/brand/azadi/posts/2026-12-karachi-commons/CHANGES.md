@@ -330,3 +330,12 @@ first recorded version
 -\title{What the numbers prove, and what they do not}
 +\title{Limits of this analysis}
 ```
+
+## 2026-11-25 18:58:48
+
+```diff
+--- before
++++ after
+@@ -18,0 +19 @@
++\urdu{سمندری دیوار کس کی حفاظت کرے گی}
+```

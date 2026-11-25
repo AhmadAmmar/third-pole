@@ -1,6 +1,6 @@
 Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
 
-Slide 1: Cover slide titled Three dams, one river, introducing maps and measurements of the Tarbela, Neelum-Jhelum and Diamer-Bhasha dams.
+Slide 1: Cover slide titled Tarbela, Neelum-Jhelum and Diamer-Bhasha, introducing maps and measurements of three dams on the upper Indus and its tributaries.
 
 Slide 2: Shaded relief map of northern Pakistan and Azad Kashmir: grey dots for dams in the global dam database, and coloured diamonds for the dams we added: Tarbela and the Neelum-Jhelum plant in red for damaged or shut, Diamer-Bhasha, Dasu and Mohmand in gold for under construction, and Karot, Suki Kinari, Patrind and Golen Gol in blue for operating. A dashed arrow shows the Neelum-Jhelum tunnel from the intake at Nauseri to the powerhouse near Muzaffarabad.
 

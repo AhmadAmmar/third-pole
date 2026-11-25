@@ -27,7 +27,7 @@ EV = [("Attabad", 74.82, 36.31, "d", 2010, "a landslide blocks the Hunza River a
       ("Melamchi", 85.57, 27.83, "d", 2021, "a monsoon flood of mud and boulders buries the town"),
       ("South Lhonak", 88.20, 27.91, "d", 2023, "a glacial lake bursts and sweeps away the Teesta-III dam"),
       ("Thame", 86.65, 27.83, "d", 2024, "a glacial lake bursts and buries a Sherpa village below Everest"),
-      ("Langtang", 85.52, 28.26, "d", 2026, "glacier ice and a landslide crash into the valley; at least 903 dead and thousands missing"),
+      ("Rasuwa", 85.45, 28.33, "d", 2026, "a glacier collapse and landslide just inside Tibet send a flood down the Bhote Koshi into Nepal; at least 903 dead"),
       ("Astore", 74.86, 35.36, "d", 2026, "a July cloudburst at Lous Bala floods homes and fields"),
       ("Tarbela T-5", 72.69, 34.09, "d", 2026, "rock collapses into the new power tunnel; river releases raised 162%"),
       ("Okara", 73.45, 30.81, "s", 2001, "tenant farmers resist eviction from military farms; eight killed"),
@@ -44,7 +44,7 @@ EV = [("Attabad", 74.82, 36.31, "d", 2010, "a landslide blocks the Hunza River a
       ("Neelum-Jhelum", 73.72, 34.40, "p", 2018, "969 MW plant diverts the Neelum; shut since its 2024 tunnel collapse")]
 OFF = {"Muzaffarabad": (-110000, 0), "Neelum-Jhelum": (90000, 50000), "Rawalakot": (-60000, -100000), "Tarbela T-5": (-130000, -30000),
        "Diamer-Bhasha": (-110000, 70000), "Astore": (90000, -40000), "Attabad": (0, 100000), "Joshimath": (-80000, 80000),
-       "Chamoli": (60000, -70000), "Thame": (60000, 80000), "Melamchi": (-60000, -80000), "Langtang": (-40000, 100000), "Kedarnath": (-100000, -20000)}
+       "Chamoli": (60000, -70000), "Thame": (60000, 80000), "Melamchi": (-60000, -80000), "Rasuwa": (-60000, 100000), "Kedarnath": (-100000, -20000)}
 
 
 def main():

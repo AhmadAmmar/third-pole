@@ -68,3 +68,12 @@ first recorded version
 -\title{Corporate farms and canals}
 +\title{Corporate farming leases and the Cholistan canals}
 ```
+
+## 2026-11-25 19:01:53
+
+```diff
+--- before
++++ after
+@@ -23,0 +24 @@
++\urdu{پاکستان کی مسلح افواج کے زیرِ قبضہ زمین}
+```

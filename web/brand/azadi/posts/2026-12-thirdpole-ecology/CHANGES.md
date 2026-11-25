@@ -515,3 +515,24 @@ first recorded version
 +
 +The analyses of snow, groundwater and air pollution are our own, using MODIS, GRACE and satellite-based PM2.5 data. Glacial lakes are taken from the Hi-MAG inventory, outburst floods from the GLOF database version 4.2, and dams from Global Dam Watch version 1.0, which does not include dams built or planned after about 2020. Regional figures come from ICIMOD's HI-WISE assessment (2023) and its snow update (2026), and events from news and scientific reports.
 ```
+
+## 2026-11-25 19:25:12
+
+```diff
+--- before
++++ after
+@@ -53,0 +54,10 @@
++\slide{figure}{fig_langtang.png}
++\kicker{The 2026 flood · Rasuwa, Nepal}
++\title{New bare ground after the August 2026 flood}
++\alt{Two Sentinel-2 satellite images of northern Rasuwa district, Nepal, and the adjoining part of Tibet, in autumn 2025 and autumn 2026, with Rasuwagadhi, Syabrubesi, Dhunche, Langtang village and Kyanjin Gompa labelled. In the 2026 image, red marks new bare ground: a source area just north-east of the Rasuwagadhi border crossing, on the Tibetan side, and a continuous strip along the Bhote Koshi river south through Rasuwagadhi and Syabrubesi towards Dhunche. The Langtang valley to the east shows no comparable change.}
++\source{Sentinel-2, October–November 2025 and September–November 2026, 10 m; our analysis}
++
++The two images show the same area in autumn 2025 and autumn 2026, and the red pixels in the second image are places where vegetation or dark ground became bright, bare sediment or rock, with snow and ice excluded. In total, {{langtang_change_ha}} hectares changed in this way. The changes begin in a source area just across the border in Tibet, north-east of the Rasuwagadhi crossing, and follow the Bhote Koshi river south through Syabrubesi towards Dhunche.
++
++The Langtang valley, where some early reports placed the collapse, shows no comparable change in these images. The United Nations had confirmed 903 deaths by late August 2026, with more than 4,200 people missing.
++
+@@ -129 +139 @@
+-6 [d] Langtang, 2026: Glacier and landslide; 903+ dead, thousands missing
++6 [d] Rasuwa, 2026: Flood from Tibet down the Bhote Koshi; 903+ dead
+```
