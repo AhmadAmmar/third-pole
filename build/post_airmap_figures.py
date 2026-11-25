@@ -19,7 +19,7 @@ DEV = Path.home() / "dev"
 Q = DEV / "south-asia-smog/data/qgis"; G = Q / "smog_layers.gpkg"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-12-air-map"
 NE = DEV / "shared-geodata/data/natural_earth"
-PAPER, INK, STONE, SEA = "#f2ead9", "#211d1a", "#6b6358", "#c3d3dc"
+PAPER, INK, STONE, SEA = "#f7f7f4", "#211d1a", "#6b6358", "#c3d3dc"
 CRS = "+proj=laea +lon_0=79 +lat_0=22 +datum=WGS84 +units=m"
 SEQ = ["#fbecc9", "#f6cf8e", "#ee9f5c", "#d96b3c", "#b33b2e", "#7c1f1f", "#4a0f14"]
 DIV = ["#2c5d8a", "#7fa7c9", "#efe8d6", "#e89a7a", "#b33b2e"]

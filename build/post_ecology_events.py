@@ -18,7 +18,7 @@ import pandas as pd
 
 DEV = Path.home() / "dev"; POSTS = DEV / "third-pole/web/brand/azadi/posts"
 PE, PC = POSTS / "2026-12-thirdpole-ecology", POSTS / "2026-12-cop31"
-PAPER, INK, MADDER, INDIGO, MARIGOLD = "#f2ead9", "#211d1a", "#9a3b32", "#24324a", "#d39b3a"
+PAPER, INK, MADDER, INDIGO, MARIGOLD = "#f7f7f4", "#211d1a", "#9a3b32", "#24324a", "#d39b3a"
 plt.rcParams.update({"font.family": "DejaVu Sans", "figure.facecolor": PAPER, "savefig.facecolor": PAPER})
 # kind: d = disaster, s = people's struggle, p = big project
 EV = [("Attabad", 74.82, 36.31, "d", 2010, "a landslide blocks the Hunza River and its lake drowns villages; protesters for the displaced were jailed"),

@@ -16,7 +16,7 @@ from pyproj import Transformer
 
 DEV = Path.home() / "dev"; D = DEV / "commons-city/data/bangladesh"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-12-bangladesh"; POST.mkdir(parents=True, exist_ok=True)
-PAPER, INK, MADDER, INDIGO, MARIGOLD = "#f2ead9", "#211d1a", "#9a3b32", "#24324a", "#d39b3a"
+PAPER, INK, MADDER, INDIGO, MARIGOLD = "#f7f7f4", "#211d1a", "#9a3b32", "#24324a", "#d39b3a"
 LAND, WATER, GREEN, NEW = "#e9e3d6", "#5f8fb3", "#3f6b4a", "#8fbf6a"
 TR = Transformer.from_crs(4326, 32646, always_xy=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "figure.facecolor": PAPER, "savefig.facecolor": PAPER})

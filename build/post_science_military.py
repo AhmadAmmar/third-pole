@@ -21,7 +21,7 @@ from shapely import wkb
 
 DEV = Path.home() / "dev"; O = DEV / "shared-geodata/data/third_pole/overture"
 P = DEV / "third-pole/web/brand/azadi/posts/2026-12-thirdpole-ecology"
-PAPER, INK, MADDER, GREEN = "#f2ead9", "#211d1a", "#9a3b32", "#2e7d4f"
+PAPER, INK, MADDER, GREEN = "#f7f7f4", "#211d1a", "#9a3b32", "#2e7d4f"
 plt.rcParams.update({"font.family": "DejaVu Sans", "figure.facecolor": PAPER, "savefig.facecolor": PAPER})
 SCI = ("educational_research_institute", "environmental_conservation_organization", "environmental_or_ecological_service",
        "observatory", "weather_station", "scientific_research")      # laboratories left out: mostly medical test labs

@@ -19,10 +19,10 @@ from matplotlib.colors import BoundaryNorm, ListedColormap
 DEV = Path.home() / "dev"; GW = DEV / "south-asia-groundwater"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-12-groundwater"; POST.mkdir(parents=True, exist_ok=True)
 NE = DEV / "shared-geodata/data/natural_earth"
-PAPER, INK, STONE, SEA = "#f2ead9", "#211d1a", "#6b6358", "#c3d3dc"
+PAPER, INK, STONE, SEA = "#f7f7f4", "#211d1a", "#6b6358", "#c3d3dc"
 CRS = "+proj=laea +lon_0=80 +lat_0=27 +datum=WGS84 +units=m"
 BREAKS = [-4, -3, -2, -1, -.25, .25, 1, 2, 3]
-COLS = ["#5a2116", "#9a3b32", "#cf6a3a", "#f0b45a", "#f2ead9", "#a9c4d4", "#5f8fb3", "#2c5d8a"]
+COLS = ["#5a2116", "#9a3b32", "#cf6a3a", "#f0b45a", "#f7f7f4", "#a9c4d4", "#5f8fb3", "#2c5d8a"]
 CM, NORM = ListedColormap(COLS), BoundaryNorm(BREAKS, len(COLS))
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "figure.facecolor": PAPER, "savefig.facecolor": PAPER})
 HALO = [pe.withStroke(linewidth=3, foreground="white")]

@@ -69,7 +69,7 @@ def parse(text, numbers):
         m = re.match(r"\{(\w+)\}\{([^}]*)\}", chunk)
         s = {"type": m.group(1), "figure": m.group(2).strip()}
         body = chunk[m.end():]
-        for field in ("kicker", "title", "source", "number", "unit", "alt"):
+        for field in ("kicker", "title", "urdu", "source", "number", "unit", "alt"):
             f = re.search(r"\\" + field + r"\{((?:[^{}]|\{[^{}]*\})*)\}", body)
             if f:
                 s[field] = f.group(1).strip(); body = body.replace(f.group(0), "")
@@ -130,7 +130,112 @@ def title_fit(title, size):
     return int(27 * size / 42), 42
 
 
+THEME = __import__("os").environ.get("AZADI_THEME", "v4")
+# v4 (2026-11-25): "humane" theme. The v3 look (beige paper, display serif, letter-spaced kicker with middle dots,
+# red rule, swipe arrow, faded globe) matched the template that AI design tools now produce by default. v4 removes the
+# ornaments and lets the content carry the slide: near-white paper, one plain typeface (Source Sans 3), no kicker,
+# figures edge to edge, an optional Urdu title (\urdu{...}) in Nastaliq, and a quiet bilingual footer. Colour is left to
+# the maps and charts, where it encodes data. Set AZADI_THEME=v3 to build the old look for comparison.
+V4 = {"bg": "#f7f7f4", "fg": "#1b1b1a", "mu": "#5d5d58", "ac": "#9a3b32", "num_bg": "#22303f", "num_fg": "#f7f7f4"}
+URDU = "'Noto Nastaliq Urdu', serif"
+
+
+def title4(title, size, max_lines=2):
+    """Sans titles: about 0.5 em per character; keep to max_lines by stepping the size down to 40 px."""
+    for px in sorted({size, 72, 64, 58, 52, 48, 44, 40}, reverse=True):
+        if px > size:
+            continue
+        c = int((X1 - X0) / (0.5 * px))
+        if len(k.wrap(title, c)) <= max_lines:
+            return c, px
+    return int((X1 - X0) / 20), 40
+
+
+FREEDOM = [("آزادی", "'Noto Nastaliq Urdu'"), ("ازادي", "'Noto Naskh Arabic'"), ("आज़ादी", "'Noto Sans Devanagari'"),
+           ("ਆਜ਼ਾਦੀ", "'Noto Sans Gurmukhi'"), ("স্বাধীনতা", "'Noto Sans Bengali'"), ("स्वतन्त्रता", "'Noto Sans Devanagari'"),
+           ("விடுதலை", "'Noto Sans Tamil'")]
+# freedom in Urdu, Pashto, Hindi, Punjabi (Gurmukhi), Bangla, Nepali and Tamil. Each word is its own <text> centred in
+# a fixed slot: in one shared run the browser joins neighbouring right-to-left words (Urdu, Pashto) and reorders them.
+
+
+def chrome4(n, of, fg, mu):
+    words = "".join(f'<text x="{272 + 90 * i}" y="{H - 70}" text-anchor="middle" font-family="{f}" font-size="21" fill="{mu}">{w}</text>'
+                    for i, (w, f) in enumerate(FREEDOM))
+    return (f'<text x="{X0}" y="{H - 70}" font-family="{k.SANS}" font-size="24" fill="{mu}">azadi.asia</text>' + words
+            + (f'<text x="{X1}" y="{H - 70}" text-anchor="end" font-family="{k.SANS}" font-size="24" fill="{mu}">{n}/{of}</text>' if of else ""))
+
+
+def heading4(s, y0, size, fg, mu, max_lines=2):
+    a, y = k.lines(X0, y0, s["title"], *title4(s["title"], size, max_lines), k.SANS, fg, 1.12, 600)
+    if s.get("urdu"):
+        a += f'<text x="{X1}" y="{y + 18:.0f}" text-anchor="end" font-family="{URDU}" font-size="34" fill="{mu}">{k.esc(s["urdu"])}</text>'
+        y += 62
+    return a, y
+
+
+def render_svg4(s, n, of, post):
+    bg, fg, mu = V4["bg"], V4["fg"], V4["mu"]
+    name = s.get("title", s.get("number", str(n)))
+    if s["type"] == "number":
+        bg, fg, mu = V4["num_bg"], V4["num_fg"], "#b9c2cc"
+    chrome = chrome4(n, of, fg, mu)
+    if s["type"] == "cover":
+        a, y = heading4(s, 300, 84, fg, mu, max_lines=3)
+        body = chrome + a + text_block(y + 60, s["paragraphs"], fg, H - 160, name)
+    elif s["type"] == "number":
+        num = f'<text x="{X0 - 6}" y="400" font-family="{k.SANS}" font-weight="600" font-size="210" fill="{fg}">{k.esc(s["number"])}</text>'
+        u, yu = k.lines(X0, 500, s.get("unit", ""), 40, 40, k.SANS, fg, 1.2, 600)
+        src_lines = k.wrap(s.get("source", ""), 92)
+        src, _ = k.lines(X0, BOTTOM + 10 - 25 * (len(src_lines) - 1), s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
+        body = chrome + num + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30 - 25 * len(src_lines), name) + src
+    elif s["type"] == "figure":
+        a, y = heading4(s, 120, 52, fg, mu)
+        FULL = W
+        fp = post / s["figure"]; natural = fig_height(fp, FULL); legibility(fp, min(natural, 960), FULL)
+        for cap in (960, 920, 880, 840, 800, 760, 720, 680, 640, 600, 560, 520, 480, 440, 400):
+            fh = min(natural, cap)
+            src, ys = k.lines(X0, y - 10 + fh + 24, s.get("source", ""), 92, 20, k.SANS, mu, 1.25)
+            try:
+                txt = text_block(ys + 14, s["paragraphs"], fg, BOTTOM + 40, name)
+                break
+            except ValueError:
+                if cap == 400:
+                    raise
+        if fh < 600 and natural > 600:
+            print(f"  layout, {s['figure']}: shrunk to {fh} px tall to make room for text; move a paragraph to a text slide", flush=True)
+        w_img = FULL * min(1, fh / natural) if natural > fh else FULL
+        body = chrome + a + image(fp, (FULL - w_img) / 2, y - 10, w_img, fh) + src + txt
+    elif s["type"] == "list":
+        # a key or legend set as rows, not a paragraph: "12 [s] Muzaffarabad, 2019: what happened" per paragraph.
+        # The circle colour matches the map (d disaster, s struggle, p project, n neutral).
+        a, y = heading4(s, 150, 58, fg, mu)
+        col = {"d": "#9a3b32", "s": "#24324a", "p": "#d39b3a", "n": "#5d5d58"}
+        rows = [re.match(r"^(\d+)\s+\[(\w)\]\s+([^:]+):\s*(.*)$", p) for p in s["paragraphs"]]
+        if not all(rows):
+            raise ValueError(f"list slide '{name}': each line must read '12 [s] Place, year: description'")
+        for size, dsize in ((32, 27), (30, 25), (28, 24), (26, 22)):
+            out, yy = [], y + 40
+            for r in rows:
+                num, kind, head, desc = r.groups()
+                out.append(f'<circle cx="{X0 + 22}" cy="{yy - size * .35:.0f}" r="22" fill="{col.get(kind, col["n"])}"/>'
+                           f'<text x="{X0 + 22}" y="{yy - size * .35 + 8:.0f}" text-anchor="middle" font-family="{k.SANS}" font-weight="600" font-size="22" fill="#ffffff">{num}</text>'
+                           f'<text x="{X0 + 62}" y="{yy:.0f}" font-family="{k.SANS}" font-weight="600" font-size="{size}" fill="{fg}">{k.esc(head)}</text>')
+                d, yy2 = k.lines(X0 + 62, yy + dsize * 1.3, desc, int((X1 - X0 - 62) / (0.47 * dsize)), dsize, k.SANS, mu, 1.3)
+                out.append(d); yy = yy2 + size * .75
+            if yy <= BOTTOM + 40:
+                break
+        else:
+            raise ValueError(f"list slide '{name}' has too many rows: split it")
+        body = chrome + a + "".join(out)
+    else:
+        a, y = heading4(s, 150, 58, fg, mu)
+        body = chrome + a + text_block(y + 30, s["paragraphs"], fg, BOTTOM + 40, name)
+    return k.svg((W, H), body, bg, f"azadi.asia slide {n}")
+
+
 def render_svg(s, n, of, post):
+    if THEME == "v4":
+        return render_svg4(s, n, of, post)
     theme = "indigo" if s["type"] == "number" else "paper"
     bg, fg, ac, mu = k.frame(theme)
     chrome = k.chrome(W, H, theme, s.get("kicker", ""), n, of)
@@ -191,7 +296,10 @@ class Renderer:
         from playwright.sync_api import sync_playwright
         self.pw = sync_playwright().start(); self.b = self.pw.chromium.launch()
         self.page = self.b.new_page(viewport={"width": W, "height": H}, device_scale_factor=2)
-        fam = ("Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600")
+        # every script used on slides must be loaded here, or Chromium falls back to a font without proper shaping
+        # (Urdu letters then fail to join). Nastaliq for Urdu; Naskh for Pashto; Noto Sans for the Indic scripts.
+        fam = ("Cormorant+Garamond:wght@600&family=Source+Sans+3:wght@400;600&family=Noto+Nastaliq+Urdu&family=Noto+Naskh+Arabic"
+               "&family=Noto+Sans+Devanagari&family=Noto+Sans+Gurmukhi&family=Noto+Sans+Bengali&family=Noto+Sans+Tamil&family=Noto+Sans+Sinhala")
         self.head = f'<html><head><link href="https://fonts.googleapis.com/css2?family={fam}&display=block" rel="stylesheet"><style>html,body{{margin:0}}</style></head><body>'
 
     def png(self, svg, post, n):
@@ -199,7 +307,8 @@ class Renderer:
         for d in ("large", "instagram", "instagram/jpg"):
             (post / d).mkdir(parents=True, exist_ok=True)
         big = post / "large" / f"{n:02d}.png"
-        self.page.set_content(self.head + svg + "</body></html>"); self.page.wait_for_timeout(900)
+        self.page.set_content(self.head + svg + "</body></html>")
+        self.page.evaluate("document.fonts.ready.then(() => true)"); self.page.wait_for_timeout(600)
         tmp = big.with_suffix(".tmp.png"); self.page.screenshot(path=str(tmp))
         from PIL import Image
         ig = Image.open(tmp).convert("RGB").resize((W, H), Image.LANCZOS)          # Instagram's exact portrait size

@@ -29,7 +29,7 @@ PM = DEV / "third-pole/web/brand/azadi/posts/2026-12-military-land"; PM.mkdir(pa
 PO = DEV / "third-pole/web/brand/azadi/posts/2026-12-orange-line"; PO.mkdir(parents=True, exist_ok=True)
 PBF = DEV / "AhmadAmmar.github.io/guides/study-area/notebooks/data/pakistan-latest.osm.pbf"
 os.environ.setdefault("OSM_CONFIG_FILE", str(Path(sys.executable).parent / "Library/share/gdal/osmconf.ini"))
-PAPER, INK, MADDER, INDIGO, MARIGOLD, ORANGE = "#f2ead9", "#211d1a", "#9a3b32", "#24324a", "#d39b3a", "#e8731c"
+PAPER, INK, MADDER, INDIGO, MARIGOLD, ORANGE = "#f7f7f4", "#211d1a", "#9a3b32", "#24324a", "#d39b3a", "#e8731c"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "figure.facecolor": PAPER, "savefig.facecolor": PAPER})
 HALO = [pe.withStroke(linewidth=3.2, foreground="white")]
 ACRE = 4046.8564224                       # m2

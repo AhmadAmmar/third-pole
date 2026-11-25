@@ -34,7 +34,7 @@ from pyproj import Transformer
 DEV = Path.home() / "dev"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-12-karachi"; POST.mkdir(parents=True, exist_ok=True)
 CC = DEV / "commons-city/outputs/karachi"
-PAPER, INK, INDIGO, MADDER, MARIGOLD, STONE = "#f2ead9", "#211d1a", "#24324a", "#9a3b32", "#d39b3a", "#6b6358"
+PAPER, INK, INDIGO, MADDER, MARIGOLD, STONE = "#f7f7f4", "#211d1a", "#24324a", "#9a3b32", "#d39b3a", "#6b6358"
 SEA, LAND, MANGROVE = "#c9d6dc", "#ece4d2", "#3f6b4a"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "axes.edgecolor": STONE, "axes.labelcolor": INK,
                      "xtick.color": INK, "ytick.color": INK, "axes.spines.top": False, "axes.spines.right": False,

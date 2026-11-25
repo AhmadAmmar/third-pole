@@ -26,7 +26,7 @@ POSTS = DEV / "third-pole/web/brand/azadi/posts"
 PE = POSTS / "2026-12-thirdpole-ecology"; PC = POSTS / "2026-12-cop31"
 for p in (PE, PC):
     p.mkdir(parents=True, exist_ok=True)
-PAPER, INK, MADDER, INDIGO, MARIGOLD, GREEN = "#f2ead9", "#211d1a", "#9a3b32", "#24324a", "#d39b3a", "#3f6b4a"
+PAPER, INK, MADDER, INDIGO, MARIGOLD, GREEN = "#f7f7f4", "#211d1a", "#9a3b32", "#24324a", "#d39b3a", "#3f6b4a"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "figure.facecolor": PAPER, "savefig.facecolor": PAPER})
 HALO = [pe.withStroke(linewidth=3, foreground="white")]
 EA = "ESRI:102025"                                   # Asia North Albers equal area, for distances

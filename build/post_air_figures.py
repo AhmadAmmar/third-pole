@@ -26,7 +26,7 @@ DEV = Path.home() / "dev"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-11-air"; POST.mkdir(parents=True, exist_ok=True)
 SMOG, GW = DEV / "south-asia-smog", DEV / "south-asia-groundwater"
 NE = DEV / "shared-geodata/data/natural_earth"
-PAPER, INK, INDIGO, MADDER, MARIGOLD, STONE = "#f2ead9", "#211d1a", "#24324a", "#9a3b32", "#d39b3a", "#6b6358"
+PAPER, INK, INDIGO, MADDER, MARIGOLD, STONE = "#f7f7f4", "#211d1a", "#24324a", "#9a3b32", "#d39b3a", "#6b6358"
 WATER = "#c9d6dc"
 IN, PK = "India: Punjab + Haryana", "Pakistan: Punjab"
 MAP_DAY = "2026-11-06"

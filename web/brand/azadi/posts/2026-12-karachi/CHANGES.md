@@ -497,3 +497,12 @@ first recorded version
 -\title{Shade the city, stop overpumping, move people}
 +\title{Proposals: heat, groundwater and relocation}
 ```
+
+## 2026-11-25 18:57:24
+
+```diff
+--- before
++++ after
+@@ -23,0 +24 @@
++\urdu{کراچی: پانی، سیلاب، گرمی اور زمین کے مسائل}
+```

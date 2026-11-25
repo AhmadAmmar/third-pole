@@ -25,7 +25,7 @@ from pyproj import Transformer
 DEV = Path.home() / "dev"; H = DEV / "shared-geodata/data/third_pole/hazards"; U = DEV / "uib-snow-cover"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-12-cryosphere"; POST.mkdir(parents=True, exist_ok=True)
 NE = DEV / "shared-geodata/data/natural_earth"
-PAPER, INK, STONE, SEA, LAND = "#f2ead9", "#211d1a", "#6b6358", "#c3d3dc", "#e9e3d6"
+PAPER, INK, STONE, SEA, LAND = "#f7f7f4", "#211d1a", "#6b6358", "#c3d3dc", "#e9e3d6"
 CRS = "+proj=laea +lon_0=85 +lat_0=35 +datum=WGS84 +units=m"
 TR = Transformer.from_crs(4326, CRS, always_xy=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "figure.facecolor": PAPER, "savefig.facecolor": PAPER})

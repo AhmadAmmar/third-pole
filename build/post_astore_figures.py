@@ -19,7 +19,7 @@ from rasterio.windows import from_bounds
 
 DEV = Path.home() / "dev"; K = DEV / "kkh-hazard"; P = K / "data/processed"; HZ = DEV / "shared-geodata/data/third_pole/hazards"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-12-astore"; POST.mkdir(parents=True, exist_ok=True)
-PAPER, INK, STONE, MADDER, INDIGO, MARIGOLD = "#f2ead9", "#211d1a", "#6b6358", "#9a3b32", "#24324a", "#d39b3a"
+PAPER, INK, STONE, MADDER, INDIGO, MARIGOLD = "#f7f7f4", "#211d1a", "#6b6358", "#9a3b32", "#24324a", "#d39b3a"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "figure.facecolor": PAPER, "savefig.facecolor": PAPER})
 HALO = [pe.withStroke(linewidth=3.2, foreground="white")]
 CM = ListedColormap(["#4f8a5b", "#c9c26a", "#e8a04a", "#d2602f", "#8e1f1a"]); NM = BoundaryNorm([0, .2, .35, .5, .65, 1], 5)

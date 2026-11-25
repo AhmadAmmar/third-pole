@@ -83,3 +83,12 @@ first recorded version
 -\title{Where nobody measures}
 +\title{Districts without air-quality monitors}
 ```
+
+## 2026-11-25 18:50:51
+
+```diff
+--- before
++++ after
+@@ -15,0 +16 @@
++\urdu{جنوبی ایشیا میں باریک ذرات کی آلودگی}
+```

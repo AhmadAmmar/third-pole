@@ -18,7 +18,7 @@ from matplotlib.colors import BoundaryNorm, ListedColormap
 
 DEV = Path.home() / "dev"; KO = DEV / "commons-city/outputs/karachi"; LM = DEV / "south-asia-groundwater/data/lahore/insar/mintpy"
 POST = DEV / "third-pole/web/brand/azadi/posts/2026-12-subsidence"; POST.mkdir(parents=True, exist_ok=True)
-PAPER, INK, STONE, MADDER, INDIGO, MARIGOLD = "#f2ead9", "#211d1a", "#6b6358", "#9a3b32", "#24324a", "#d39b3a"
+PAPER, INK, STONE, MADDER, INDIGO, MARIGOLD = "#f7f7f4", "#211d1a", "#6b6358", "#9a3b32", "#24324a", "#d39b3a"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 15, "figure.facecolor": PAPER, "savefig.facecolor": PAPER})
 HALO = [pe.withStroke(linewidth=3, foreground="white")]
 

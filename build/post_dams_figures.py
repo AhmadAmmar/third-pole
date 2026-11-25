@@ -23,7 +23,7 @@ from matplotlib.lines import Line2D
 
 DEV = Path.home() / "dev"; G = DEV / "shared-geodata/data"; CC = DEV / "commons-city"
 P = DEV / "third-pole/web/brand/azadi/posts/2026-12-indus-dams"; P.mkdir(parents=True, exist_ok=True)
-PAPER, INK, MADDER, INDIGO, MARIGOLD, WATER = "#f2ead9", "#211d1a", "#9a3b32", "#24324a", "#d39b3a", "#2f6f9f"
+PAPER, INK, MADDER, INDIGO, MARIGOLD, WATER = "#f7f7f4", "#211d1a", "#9a3b32", "#24324a", "#d39b3a", "#2f6f9f"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "figure.facecolor": PAPER, "savefig.facecolor": PAPER})
 HALO = [pe.withStroke(linewidth=3, foreground="white")]
 

@@ -43,3 +43,12 @@ first recorded version
 -\title{Stop the pumping, slow the sinking}
 +\title{Proposals: reduce pumping, recharge}
 ```
+
+## 2026-11-25 18:42:44
+
+```diff
+--- before
++++ after
+@@ -16,0 +17 @@
++\urdu{کراچی اور لاہور میں زمین کا دھنسنا}
+```

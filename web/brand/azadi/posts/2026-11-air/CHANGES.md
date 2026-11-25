@@ -149,3 +149,12 @@ first recorded version
 -Emissions do not rise four- to six-fold in November; ventilation falls. On clear winter nights the ground cools the air touching it, and this colder layer under warmer air (a temperature inversion) cannot rise. Over Lahore the layer in which smoke can mix shrinks from {{lahore_blh_may}} metres in May to {{lahore_blh_nov}} in November and the wind slows from {{lahore_wind_may}} to {{lahore_wind_nov}} metres a second. Depth times wind speed, the ventilation shown by the bars, falls to {{lahore_vc_nov_share}} of its May value.
 +Emissions do not rise four- to six-fold in November; ventilation falls. On clear winter nights a cold layer of air forms under warmer air (a temperature inversion) and cannot rise. Over Lahore the mixing layer thins from {{lahore_blh_may}} metres in May to {{lahore_blh_nov}} in November; with slower wind, ventilation (bars) falls to {{lahore_vc_nov_share}} of May's.
 ```
+
+## 2026-11-25 18:50:43
+
+```diff
+--- before
++++ after
+@@ -22,0 +23 @@
++\urdu{دونوں پنجابوں پر سردیوں کی سموگ}
+```

@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 DEV = Path.home() / "dev"; P = DEV / "third-pole/web/brand/azadi/posts/2026-12-thirdpole-ecology"
 d = pd.read_csv(DEV / "uib-snow-cover/outputs/icimod_check_snow_persistence.csv")
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "figure.facecolor": "#f2ead9", "savefig.facecolor": "#f2ead9"})
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12, "figure.facecolor": "#f7f7f4", "savefig.facecolor": "#f7f7f4"})
 fig, ax = plt.subplots(figsize=(7.2, 3.5))
 ax.bar(d.season.str[2:], d.anomaly_pct, color=["#2f6f9f" if v > 0 else "#9a3b32" for v in d.anomaly_pct], width=.75)
 ax.scatter([d.season.str[2:].iloc[-1]], [-27], marker="D", s=90, color="#d39b3a", edgecolor="#211d1a", zorder=5, label="ICIMOD, 2025-26: -27%")

@@ -1,23 +1,23 @@
 Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
 
-Slide 1: Cover slide titled The mountains left off the agenda, introducing the Third Pole at the COP31 climate summit in Antalya.
+Slide 1: Cover slide titled COP31 and the Third Pole, introducing what the climate conference in Antalya decided and what it means for the mountains of South and Central Asia.
 
-Slide 2: Text slide on the mountain countries' demand at COP31: Nepal, Bhutan and Kyrgyzstan sought a formal agenda item on mountains, citing ICIMOD's finding that ice loss has doubled since 2000; the presidency only agreed to continue consultations.
+Slide 2: Text slide on the request by Nepal, Bhutan and Kyrgyzstan for a formal agenda item on mountains, the ICIMOD findings they cited, and the conference presidency's decision only to continue consultations.
 
 Slide 3: Map of recorded glacial lake outburst floods across the Third Pole since 1833, with those since 2000 in dark blue, and dams within 30 kilometres of a recorded flood as red triangles.
 
-Slide 4: Map of disasters and struggles in the western and central Himalaya: Attabad, Diamer-Bhasha, Siachen, Leh, Kedarnath, Chamoli, Joshimath, Melamchi, Thame, South Lhonak, Okara and Cholistan.
+Slide 4: Text slide on the cost of Pakistan's 2022 floods, the pledges made in Geneva in January 2023 and the share given as loans.
 
-Slide 5: Text slide on COP31's adopted decisions: rules for carbon trading under Article 6, a just transition mechanism, adaptation decisions, and more meetings on finance, against the 300 billion dollar a year goal set at COP29.
+Slide 5: Text slide on the decisions COP31 adopted: rules for trading carbon credits under Article 6 of the Paris Agreement, the design of a just transition mechanism, and further meetings on finance.
 
-Slide 6: Text slide on industry at COP31: 103 polluting corporations and trade groups, 60 from fossil fuels and 16 financiers, outnumbered Nepal's delegation six to one, after 2,456 fossil fuel lobbyists at COP28 and 1,602 at COP30.
+Slide 6: Text slide on industry presence at COP31: 103 polluting companies and trade groups, 60 from fossil fuels and 16 financiers, outnumbering Nepal's delegation six to one, compared with 2,456 fossil fuel lobbyists counted at COP28 and 1,602 at COP30.
 
-Slide 7: Text slide on the limits of market climate policy: net zero targets lean on future removals, carbon capture holds about 0.1 percent of emissions, forest offsets have been shown to overstate their effect, and data centres' electricity use is set to double by 2030.
+Slide 7: Text slide on the limits of market-based climate policy: net zero targets that rely on future carbon removal, carbon capture that stores about 0.1 percent of emissions, forest offsets shown to overstate their effect, and the growth of electricity use by data centres.
 
-Slide 8: Map of dams in the Third Pole and its rivers' upper reaches, coloured by the year built, with a dense cluster built since 2000 in southwest China.
+Slide 8: Map of dams in the Third Pole and the upper reaches of its rivers, coloured by the year they were built, with a dense cluster built since 2000 in southwest China.
 
-Slide 9: Chart of ten Third Pole problems against global emissions, regional emissions and land use, and local extraction and policy, with the strength of published attribution.
+Slide 9: Chart of ten Third Pole problems against three causes, global emissions, regional emissions and land use, and local extraction and policy, with the strength of published evidence for each.
 
-Slide 10: Text slide on an eco-socialist South Asian programme: reparations as grants and debt cancellation, public regional energy planning instead of carbon markets, shared river and early-warning data, community consent over dams and roads, and alliances of farmers, workers and mountain communities across borders.
+Slide 10: Text slide on proposals: climate finance as grants and debt cancellation, public regional planning of electricity, shared river and early-warning data, community consent over dams and roads, and alliances of farmers, workers and mountain communities across borders.
 
-Slide 11: Text slide listing sources: Carbon Brief, UN and news reports on COP31, ICIMOD press releases and reports, Kick Big Polluters Out, the IEA, Science, Pakistan's post-disaster needs assessment, the GLOF database and Global Dam Watch.
+Slide 11: Text slide listing the sources: Carbon Brief, UN DESA and CNN on COP31; ICIMOD, Outlook India and the Inquirer on the mountains agenda; Kick Big Polluters Out; the International Energy Agency; Science; Pakistan's post-disaster needs assessment; the GLOF database and Global Dam Watch.
