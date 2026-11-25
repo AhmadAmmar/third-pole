@@ -1,0 +1,25 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Who gains from Bangladesh's garment workers, introducing charts on the minimum wage, the price of a T-shirt and the unpaid part of the working day.
+
+Slide 2: Step chart of the legal minimum monthly wage for garment workers in Bangladesh: 627 taka in 1986, 930 in 1994, 1,662 in 2006, 3,000 in 2010, 5,300 in 2013, 8,000 in 2018, 12,500 in 2023 and 17,000 in 2026, with red diamonds for the workers' demands of 23,000 taka in 2023 and 30,000 taka in 2026.
+
+Slide 3: Text slide on the November 2026 wage decision: a 36 percent rise to 17,000 taka, decided by four votes to two on the wage board after protests since August, against workers' demands of 30,000 and later 18,000 taka.
+
+Slide 4: Text slide explaining Marx's distinction between labour-power, the capacity to work that the employer buys, and labour, the work actually done, and why surplus value arises in production rather than at the moment of hiring.
+
+Slide 5: Horizontal bar dividing the 3.28 US dollar factory price of a basic T-shirt into fabric at 1.40 dollars, making costs including all factory labour at 0.50 dollars, and other inputs, overheads and profit at 1.38 dollars, with a thin red bar showing that the sewing wages at the minimum are 7 to 11 US cents.
+
+Slide 6: Two horizontal bars each representing an eight-hour working day: in the first, 1.9 hours produce the value of the wage and 6.1 hours are surplus labour; in the second, 4.4 hours produce the wage and 3.6 hours are surplus labour.
+
+Slide 7: Text slide explaining the estimate: export value per worker, the share of purchased inputs, the yearly wage, and the resulting rate of surplus value of 0.8 to 3.1.
+
+Slide 8: Text slide on how the value created in Bangladesh is divided between factory owners and foreign buyers, the falling price per kilogram paid in the European Union, and the comparison with Vietnam.
+
+Slide 9: Text slide on the Tazreen factory fire of 2012, the Rana Plaza collapse of 2013, the Accord on fire and building safety that followed, and what it did not change.
+
+Slide 10: Text slide on the July 2024 uprising, its causes, the killings documented by the United Nations, and the separate struggles of students and garment workers since then.
+
+Slide 11: Text slide on proposals: workers' control over line targets and overtime, factory unions protected from blacklisting, a wage tied to the cost of living, links between students and workers, and joint pressure on buyers abroad.
+
+Slide 12: Text slide listing sources: the Export Promotion Bureau, BGMEA, The Daily Star, AP, Washington Post and Business Recorder, a 2023 cost-sheet study, the Clean Clothes Campaign, Eurostat, and the UN human rights office.

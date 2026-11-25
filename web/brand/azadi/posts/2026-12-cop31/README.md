@@ -40,7 +40,7 @@ COP31, Antalya, Third Pole, Hindu Kush Himalaya, ICIMOD, mountains, climate fina
 
 ## Files
 
-- Upload: `instagram/01.png` to `instagram/13.png` (1080 x 1350)
+- Upload: `instagram/01.png` to `instagram/00.png` (1080 x 1350)
 - Caption with keywords and hashtags: `caption.txt`
 - Alt text for each slide: `alt_text.txt`
 - Large versions (2160 x 2700): `large/`; editable vector slides: `svg/`

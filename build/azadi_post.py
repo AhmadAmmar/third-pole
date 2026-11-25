@@ -70,7 +70,7 @@ def parse(text, numbers):
         m = re.match(r"\{(\w+)\}\{([^}]*)\}", chunk)
         s = {"type": m.group(1), "figure": m.group(2).strip()}
         body = chunk[m.end():]
-        for field in ("kicker", "title", "urdu", "source", "number", "unit", "alt"):
+        for field in ("kicker", "title", "urdu", "bangla", "source", "number", "unit", "alt"):
             f = re.search(r"\\" + field + r"\{((?:[^{}]|\{[^{}]*\})*)\}", body)
             if f:
                 s[field] = f.group(1).strip(); body = body.replace(f.group(0), "")
@@ -189,6 +189,9 @@ def chrome4(n, of, fg, mu):
 
 def heading4(s, y0, size, fg, mu, max_lines=2):
     a, y = k.lines(X0, y0, s["title"], *title4(s["title"], size, max_lines), k.SANS, fg, 1.12, 600)
+    if s.get("bangla"):                                   # Bangla title for posts about Bangladesh, left to right
+        a += f'<text x="{X0}" y="{y + 22:.0f}" font-family="Noto Sans Bengali" font-size="32" fill="{mu}">{k.esc(s["bangla"])}</text>'
+        y += 58
     if s.get("urdu"):
         a += f'<text x="{X1}" y="{y + 18:.0f}" text-anchor="end" font-family="{URDU}" font-size="34" fill="{mu}">{k.esc(s["urdu"])}</text>'
         y += 62
