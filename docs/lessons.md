@@ -23,3 +23,19 @@
   index (NDVI, NDTI, MNDWI) when the dates reach 2022 or later, or comparisons with older images show false change:
   the Cox's Bazar camps first showed 12,050 ha of "cleared" vegetation; with the offset removed, 2,771 ha, matching
   published estimates. Check every new change number against a published figure before writing it into a slide.
+
+## Phone legibility (2026-11-25)
+- Mock-ups (build/ig_mockup.py) showed map legends and labels at 10-13 px on a 1080 px phone screen; readable needs
+  about 22 px. Cause: figures drawn 10-13 in wide and shrunk to ~940 px. Rule: draw slide figures 6.5-7.5 in wide with
+  text of 11-14 pt; azadi_post.py now prints a legibility warning per figure. Put long explanations in the slide text,
+  not on the map; labels on maps are names and years only.
+- Science-communication order for figure slides: what the figure shows and how to read it (axes, colours, symbols),
+  then the result with its number, then the limit or caveat.
+
+## Testing claims with satellite data (2026-11-25)
+- Natural experiments beat single snapshots: the Neelum-Jhelum plant's on/off record gave running and shut winters to
+  compare (water below the intake 162 ha before, 114 running, 143 shut), with the undiverted reach upstream as control.
+- Winter NDWI marks snow and shadow on slopes as water; count water only within a river buffer.
+- Building counts: OpenStreetMap is sparse in the mountains (167 of 6,888 buildings inside the Diamer-Bhasha reservoir);
+  use Overture Maps buildings (Google + Microsoft + OSM) via DuckDB on s3://overturemaps-us-west-2 with a bbox filter.
+- Check every modelled area against a published one (reservoir 112 km2 modelled vs about 130 reported).

@@ -47,7 +47,7 @@ def save(fig, path):
     print("wrote", path.name, flush=True)
 
 
-def base(dom, figsize=(13, 9)):
+def base(dom, figsize=(7.2, 5.0)):        # drawn small so 11 pt text stays >= 22 px on a phone
     fig, ax = plt.subplots(figsize=figsize); ax.axis("off")
     b = dom.total_bounds; ax.set_xlim(b[0], b[2]); ax.set_ylim(b[1], b[3])
     cx.add_basemap(ax, source=cx.providers.Esri.WorldShadedRelief, zoom=5, attribution=False)
@@ -55,7 +55,7 @@ def base(dom, figsize=(13, 9)):
     for n, (lo, la) in LABELS.items():
         x, y = gpd.GeoSeries.from_xy([lo], [la], crs=4326).to_crs(3857).iloc[0].coords[0]
         if b[0] < x < b[2] and b[1] < y < b[3]:
-            ax.plot(x, y, "s", ms=4, color=INK, zorder=6); ax.text(x + 25000, y + 15000, n, fontsize=10, path_effects=HALO, zorder=6)
+            ax.plot(x, y, "s", ms=4, color=INK, zorder=6); ax.text(x + 40000, y + 25000, n, fontsize=11, path_effects=HALO, zorder=6)
     return fig, ax
 
 
@@ -78,13 +78,13 @@ def main():
     dom.boundary.plot(ax=ax, color=INK, lw=1.2, ls="--", zorder=3)
     col = {"before 1980": "#7b7b7b", "1980-1999": INDIGO, "2000 or later": MADDER}
     for e, c in col.items():
-        s = d[d.era == e]; ax.scatter(s.geometry.x, s.geometry.y, s=np.clip(s.DAM_HGT_M.fillna(0) ** 1.4 / 6, 6, 260), color=c, alpha=.75, edgecolor="white", lw=.4, zorder=4)
+        s = d[d.era == e]; ax.scatter(s.geometry.x, s.geometry.y, s=np.clip(s.DAM_HGT_M.fillna(0) ** 1.4 / 12, 4, 130), color=c, alpha=.75, edgecolor="white", lw=.4, zorder=4)
     s = d[d.era.isna()]; ax.scatter(s.geometry.x, s.geometry.y, s=6, color="#bbbbbb", zorder=3)
     h = [Line2D([], [], marker="o", ls="", color=c, ms=9, label=f"Built {e}") for e, c in col.items()] + \
         [Line2D([], [], marker="o", ls="", color="#bbbbbb", ms=5, label="Year not recorded")] + \
-        [Line2D([], [], marker="o", ls="", color="#999", ms=m, label=f"{w} m high") for w, m in ((30, 4), (100, 9), (200, 15))]
-    ax.legend(handles=h, loc="lower left", fontsize=11, facecolor=PAPER, edgecolor="none", ncol=2)
-    ax.text(.99, .01, "Global Dam Watch v1.0; Esri shaded relief; dashed: high-mountain Third Pole", transform=ax.transAxes, ha="right", fontsize=9)
+        [Line2D([], [], marker="o", ls="", color="#999", ms=m, label=f"{w} m high") for w, m in ((30, 3), (100, 6), (200, 10))]
+    ax.legend(handles=h, loc="lower left", fontsize=11, facecolor=PAPER, edgecolor="none", ncol=2, borderpad=.3, handletextpad=.2, columnspacing=.6)
+    
     save(fig, PE / "fig_dams.png")
     # outburst floods and dams near them
     gl = pd.read_csv(G / "third_pole/hazards/glof_hma.csv").dropna(subset=["Longitude", "Latitude"])
@@ -97,14 +97,14 @@ def main():
     rec = gl.year >= 2000
     ax.scatter(gl.geometry.x[~rec], gl.geometry.y[~rec], s=14, color="#5f8fb3", alpha=.6, zorder=4)
     ax.scatter(gl.geometry.x[rec], gl.geometry.y[rec], s=18, color="#1f4e79", alpha=.9, zorder=4)
-    ax.scatter(d.geometry.x, d.geometry.y, s=5, color="#999", zorder=3)
+    ax.scatter(d.geometry.x, d.geometry.y, s=3, color="#999", zorder=3)
     ax.scatter(nd.geometry.x, nd.geometry.y, s=60, marker="^", color=MADDER, edgecolor="white", lw=.6, zorder=5)
     h = [Line2D([], [], marker="o", ls="", color="#5f8fb3", ms=6, label="Outburst flood before 2000"),
          Line2D([], [], marker="o", ls="", color="#1f4e79", ms=6, label="Outburst flood 2000 or later"),
          Line2D([], [], marker="^", ls="", color=MADDER, ms=9, label="Dam within 30 km of a recorded flood"),
          Line2D([], [], marker="o", ls="", color="#999", ms=4, label="Other dam")]
     ax.legend(handles=h, loc="lower left", fontsize=11, facecolor=PAPER, edgecolor="none")
-    ax.text(.99, .01, "GLOF database v4.2 (Lützow et al.); Global Dam Watch v1.0", transform=ax.transAxes, ha="right", fontsize=9)
+    
     save(fig, PE / "fig_glof_dams.png")
     # snow leopard records and dams
     sl = pd.DataFrame(json.load(open(G / "third_pole/species/gbif_panthera_uncia.json")))
@@ -117,7 +117,7 @@ def main():
     ax.scatter(sl.geometry.x, sl.geometry.y, s=40, color=GREEN, edgecolor="white", lw=.6, zorder=5)
     h = [Line2D([], [], marker="o", ls="", color=GREEN, ms=8, label="Snow leopard record (GBIF)"), Line2D([], [], marker="o", ls="", color="#999", ms=4, label="Dam")]
     ax.legend(handles=h, loc="lower left", fontsize=11, facecolor=PAPER, edgecolor="none")
-    ax.text(.99, .01, "GBIF occurrences, 25 Nov 2026: where people recorded the cat, not where it lives", transform=ax.transAxes, ha="right", fontsize=9)
+    
     save(fig, PE / "fig_snowleopard.png")
     drivers(nb)
     json.dump(nb, open(PE / "numbers.json", "w"), indent=1); print(nb)
@@ -144,19 +144,18 @@ def drivers(nb):
             ("2022 Indus floods", 2, 0, 2, "WWA 2022; embankments")]
     ours = {"Glacier loss", "Snow-cover decline", "Groundwater depletion", "Winter smog", "River fragmentation by dams", "Landslides on roads", "City land sinking"}
     cols = ["Global\nemissions", "Regional\nemissions,\nland use", "Local\nextraction,\npolicy"]
-    fig, ax = plt.subplots(figsize=(13, 9))
+    fig, ax = plt.subplots(figsize=(7.2, 6.0))
     cmap = {0: "#efe7d6", 1: "#e9c98f", 2: "#d0894a", 3: "#9a3b32"}; word = {0: "", 1: "suggested", 2: "moderate", 3: "strong"}
     for i, (n, *v, src) in enumerate(rows):
         y = len(rows) - i
-        ax.text(-.1, y, n, ha="right", va="center", fontsize=14, weight="bold" if n in ours else "normal")
+        ax.text(-.1, y, n, ha="right", va="center", fontsize=12, weight="bold" if n in ours else "normal")
         for j, s in enumerate(v):
             ax.add_patch(plt.Rectangle((j + .04, y - .42), .92, .84, color=cmap[s]))
-            ax.text(j + .5, y, word[s], ha="center", va="center", fontsize=11.5, color="white" if s >= 2 else INK)
-        ax.text(3.15, y, src, va="center", fontsize=10.5, color="#5a524a")
+            ax.text(j + .5, y, word[s], ha="center", va="center", fontsize=11, color="white" if s >= 2 else INK)
     for j, c in enumerate(cols):
         ax.text(j + .5, len(rows) + 1.0, c, ha="center", va="center", fontsize=11.5)
-    ax.set_xlim(-4.2, 6.6); ax.set_ylim(-.2, len(rows) + 1.7); ax.axis("off")
-    ax.text(-4.1, -.05, "Bold: measured in our own satellite work. Strength = published attribution of the cause.", fontsize=10.5, color="#5a524a")
+    ax.set_xlim(-3.9, 3.05); ax.set_ylim(-.2, len(rows) + 1.9); ax.axis("off")
+    ax.text(-3.85, -.05, "Bold: measured in our own work", fontsize=11, color="#5a524a")
     save(fig, PE / "fig_drivers.png")
 
 

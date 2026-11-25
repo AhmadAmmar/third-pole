@@ -106,6 +106,20 @@ def fig_height(path, width):
     im = Image.open(path); return width * im.height / im.width
 
 
+def legibility(path, placed_h, width):
+    """Phone check: how tall 10-pt text in the figure appears on a 1080 px screen. The figure is shown at most `width`
+    px wide and `placed_h` tall; text of f pt drawn on a figure W inches wide ends up about f/72 * shown_px / W px. Below
+    22 px it is hard to read in the Instagram feed (see build/ig_mockup.py). Root fix: draw slide figures about 6.5-7.5
+    inches wide with text of 11 pt or more, instead of shrinking a large figure."""
+    from PIL import Image
+    im = Image.open(path); dpi = (im.info.get("dpi") or (240, 240))[0] or 240
+    shown = min(width, placed_h * im.width / im.height); inches = im.width / dpi
+    px = 10 / 72 * shown / inches
+    if px < 22:
+        print(f"  legibility, {Path(path).name}: 10-pt text appears {px:.0f} px on a phone (want 22 or more); "
+              f"drawn {inches:.1f} in wide, redraw it about {inches * px / 22:.1f} in wide or enlarge its text", flush=True)
+
+
 def render_svg(s, n, of, post):
     theme = "indigo" if s["type"] == "number" else "paper"
     bg, fg, ac, mu = k.frame(theme)
@@ -126,7 +140,7 @@ def render_svg(s, n, of, post):
         body = chrome + num + u + text_block(yu + 50, s["paragraphs"], fg, BOTTOM - 30 - 25 * len(src_lines), name) + src
     elif s["type"] == "figure":
         a, y = k.lines(X0, 250, s["title"], 27, 56, k.SERIF, fg, 1.06, 600)
-        fp = post / s["figure"]; natural = fig_height(fp, X1 - X0 + 40)
+        fp = post / s["figure"]; natural = fig_height(fp, X1 - X0 + 40); legibility(fp, min(natural, 800), X1 - X0 + 40)
         # tallest figure (up to 800 px) whose text still fits at a readable 27 px or more; tall maps (a whole region)
         # were shrunk to half the slide width by the old fixed cap of 560 px. Falls back to 560 and the usual sizes.
         for cap in (800, 760, 720, 680, 640, 600, 560):

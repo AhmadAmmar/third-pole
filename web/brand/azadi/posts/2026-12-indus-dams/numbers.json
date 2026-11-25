@@ -1,0 +1,16 @@
+{
+ "added_dams": 9,
+ "nj_pre": "162",
+ "nj_run": "114",
+ "nj_shut": "143",
+ "nj_drop": "29%",
+ "nj_run_lo": "105",
+ "nj_run_hi": "131",
+ "db_km2": "112",
+ "db_kkh_km": "78",
+ "db_buildings": "6,888",
+ "db_google": "4,943",
+ "db_ms": "1,778",
+ "db_osm": "167",
+ "db_places": "Balugush, Jalipur, Ke Ges, Khotobut, Sinai Much, Thalpan"
+}

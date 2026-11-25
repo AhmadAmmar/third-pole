@@ -1,0 +1,17 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide titled Three dams, one river, introducing maps and measurements of the Tarbela, Neelum-Jhelum and Diamer-Bhasha dams.
+
+Slide 2: Shaded relief map of northern Pakistan and Azad Kashmir: grey dots for dams in the global dam database, and coloured diamonds for the dams we added: Tarbela and the Neelum-Jhelum plant in red for damaged or shut, Diamer-Bhasha, Dasu and Mohmand in gold for under construction, and Karot, Suki Kinari, Patrind and Golen Gol in blue for operating. A dashed arrow shows the Neelum-Jhelum tunnel from the intake at Nauseri to the powerhouse near Muzaffarabad.
+
+Slide 3: Text slide on the November 2026 incident at Tarbela: weak rock collapsed in a connecting tunnel of the fifth extension project, flooding its tunnel and powerhouse; releases from the dam rose by 162 percent; the main dam was not damaged.
+
+Slide 4: Bar chart of open water area in hectares on the Neelum River below the Nauseri intake, each winter from 2016-17 to 2025-26: about 160 hectares before the plant, 105 to 131 while it ran, and about 140 to 145 in the winters it was shut.
+
+Slide 5: Text slide on the Neelum-Jhelum plant: 969 megawatts, shut from 2022 to 2023 and again since May 2024 after its headrace tunnel collapsed, expected offline until 2028.
+
+Slide 6: Shaded relief map of the Indus valley from the Diamer-Bhasha dam site past Chilas to beyond Jalipur, with the modelled reservoir at 1,160 metres in blue, building footprints inside it as gold dots clustered around Thalpan and Chilas, and the Karakoram Highway as a dashed line along the river.
+
+Slide 7: Text slide on Diamer-Bhasha's human cost: over 4,200 families affected, compensation disputes, OpenStreetMap showing only 167 of nearly 6,900 buildings, and 37,051 ancient rock carvings to be flooded.
+
+Slide 8: Text slide on sources and methods: Global Dam Watch and OpenStreetMap for dams, Sentinel-2 for the Neelum test, Copernicus elevation and Overture buildings for the reservoir, and news reports.
