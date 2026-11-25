@@ -29,3 +29,34 @@ first recorded version
 -Snow, groundwater, air and the Astore road are our analyses of MODIS, GRACE, satellite PM2.5 and Copernicus elevation. Lakes from Hi-MAG; floods from the GLOF database v4.2; dams from Global Dam Watch v1.0, which misses many dams built or planned since 2020; snow leopards from GBIF. ICIMOD's HI-WISE assessment (2023), Snow Update (2026) and COP31 statements. Events from news and scientific reports.
 +Snow, groundwater, air and the Astore road are our analyses of MODIS, GRACE, satellite PM2.5 and Copernicus elevation. Lakes from Hi-MAG; floods from the GLOF database v4.2; dams from Global Dam Watch v1.0, which misses dams built or planned since 2020; snow leopards from GBIF. ICIMOD's HI-WISE assessment (2023), Snow Update (2026) and COP31 statements. Events from news and scientific reports.
 ```
+
+## 2026-11-25 17:22:00
+
+```diff
+--- before
++++ after
+@@ -41,0 +42,10 @@
++
++\slide{figure}{fig_icimod_check.png}
++\kicker{Checking ICIMOD · snow in 2026}
++\title{Same question, different answer}
++\alt{Bar chart of snow persistence each November-to-March season from 2002-03 to 2025-26 across the whole Third Pole, as percent above or below normal from our analysis, with ICIMOD's figure of 27 percent below normal for 2025-26 marked as a gold diamond; our bar for that season is 9 percent below.}
++\source{MODIS Terra eight-day snow, 2002–2026, our analysis; ICIMOD Snow Update 2026}
++
++Each bar is one winter's snow persistence, the share of the season with snow on the ground, above or below the 2004–2023 average, across the whole Third Pole. Our method catches the dry winter of 2017–18 and the heavy snow of 2018–19.
++
++For 2025–26 we find 9% below normal; ICIMOD reports 27% below and a fourth low year, which we do not see. ICIMOD counts 12 Hindu Kush Himalaya basins with daily images; we cover the Tian Shan and inner Tibet too, with eight-day images that smooth out lows. The next step is to repeat their exact basins and product.
+```
+
+## 2026-11-25 17:22:18
+
+```diff
+--- before
++++ after
+@@ -49 +49 @@
+-Each bar is one winter's snow persistence, the share of the season with snow on the ground, above or below the 2004–2023 average, across the whole Third Pole. Our method catches the dry winter of 2017–18 and the heavy snow of 2018–19.
++Bars: share of each November–March with snow on the ground, as % above or below the 2004–2023 average, across the Third Pole. We find 2025–26 9% below normal; ICIMOD reports 27% below and a fourth low year, which we do not see.
+@@ -51 +51 @@
+-For 2025–26 we find 9% below normal; ICIMOD reports 27% below and a fourth low year, which we do not see. ICIMOD counts 12 Hindu Kush Himalaya basins with daily images; we cover the Tian Shan and inner Tibet too, with eight-day images that smooth out lows. The next step is to repeat their exact basins and product.
++ICIMOD covers 12 Himalayan basins with daily images; we include the Tian Shan and inner Tibet, with eight-day images that smooth out lows. Next: repeat their basins and product.
+```
