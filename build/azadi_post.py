@@ -27,6 +27,7 @@ import hashlib
 import json
 import re
 import sys
+sys.stdout.reconfigure(encoding="utf-8", errors="replace"); sys.stderr.reconfigure(encoding="utf-8", errors="replace")   # Windows console: Urdu and other scripts in warnings
 import time
 from pathlib import Path
 
