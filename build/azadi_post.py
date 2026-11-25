@@ -102,6 +102,22 @@ def image(path, x, y, w, h):
     return f'<image x="{x}" y="{y:.0f}" width="{w}" height="{h:.0f}" href="data:image/png;base64,{b64}" preserveAspectRatio="xMidYMid meet"/>'
 
 
+def trim(path):
+    """Crop uniform margins (the figure's own background colour) from a figure, so the map or chart itself spans the
+    full slide width. Only whole rows and columns of background are removed, never content, and the aspect ratio of
+    what remains is kept, so maps are enlarged without distortion. Cached in <post>/.trim/ by file content."""
+    from PIL import Image, ImageChops
+    path = Path(path); out = path.parent / ".trim" / path.name
+    if out.exists() and out.stat().st_mtime >= path.stat().st_mtime:
+        return out
+    im = Image.open(path).convert("RGB"); bg = Image.new("RGB", im.size, im.getpixel((0, 0)))
+    diff = ImageChops.difference(im, bg).convert("L").point(lambda v: 255 if v > 10 else 0)
+    box = diff.getbbox()
+    out.parent.mkdir(exist_ok=True)
+    (im.crop(box) if box else im).save(out, dpi=im.info.get("dpi", (240, 240)))
+    return out
+
+
 def fig_height(path, width):
     from PIL import Image
     im = Image.open(path); return width * im.height / im.width
@@ -197,7 +213,7 @@ def render_svg4(s, n, of, post):
     elif s["type"] == "figure":
         a, y = heading4(s, 120, 52, fg, mu)
         FULL = W
-        fp = post / s["figure"]; natural = fig_height(fp, FULL); legibility(fp, min(natural, 960), FULL)
+        fp = trim(post / s["figure"]); natural = fig_height(fp, FULL); legibility(fp, min(natural, 960), FULL)
         for cap in (960, 920, 880, 840, 800, 760, 720, 680, 640, 600, 560, 520, 480, 440, 400):
             fh = min(natural, cap)
             src, ys = k.lines(X0, y - 10 + fh + 24, s.get("source", ""), 92, 20, k.SANS, mu, 1.25)

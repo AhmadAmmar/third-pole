@@ -244,3 +244,32 @@ first recorded version
 -\urdu{کوپ 31 اور تیسرا قطب}
 +\urdu{کوپ ۳۱ اور تیسرا قطب}
 ```
+
+## 2026-11-25 20:12:43
+
+```diff
+--- before
++++ after
+@@ -33,0 +34,10 @@
++\slide{figure}{fig_heat.png}
++\kicker{While the conference met}
++\title{The warmest days on record, during COP31}
++\alt{Bar chart of the global average temperature each day in October and November 2026, in degrees above the 1850–1900 average, with the conference period of 9 to 22 November shaded; days above 2 degrees are red, including every day from 19 to 23 November, the highest at 2.22 degrees on 23 November.}
++\source{Copernicus Climate Pulse (ERA5), daily global mean temperature; 23 November preliminary}
++
++Each bar is the global average temperature of one day, in degrees above the 1850–1900 average, and the shaded band marks the days the conference was in session. From 19 November, while governments were still negotiating, every day was more than 2 °C warmer than the pre-industrial average, and 23 November, at 2.22 °C, was the warmest day relative to normal since records began in 1940.
++
++A run of days is not the same as crossing the Paris limit, which refers to a 20-year average. But no day reached 1.5 °C before 2015, and the conference closed on 22 November without agreeing to name fossil fuels.
++
+@@ -60,0 +71,10 @@
++
++\slide{figure}{fig_rasuwa.png}
++\kicker{A mountain country's losses, 2026}
++\title{The August 2026 flood in Rasuwa, Nepal}
++\alt{Two Sentinel-2 satellite images of northern Rasuwa district, Nepal, and the adjoining part of Tibet in autumn 2025 and autumn 2026; red marks new bare ground along the Bhote Koshi river from a source area just inside Tibet south through Rasuwagadhi and Syabrubesi.}
++\source{Sentinel-2, October–November 2025 and September–November 2026, 10 m; our analysis}
++
++The red pixels in the 2026 image mark land that changed from vegetation or dark ground to bare sediment after the flood of 26 August 2026, which began with a glacier collapse and landslide just inside Tibet and swept down the Bhote Koshi river into Nepal. The United Nations had confirmed 903 deaths by late August, with more than 4,200 people missing.
++
++Nepal was one of the three countries that asked COP31, three months later, for a formal agenda item on mountains.
+```

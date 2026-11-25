@@ -2,22 +2,26 @@ Alt text, one per slide: paste into Advanced settings > Accessibility > Write al
 
 Slide 1: Cover slide titled COP31 and the Third Pole, introducing what the climate conference in Antalya decided and what it means for the mountains of South and Central Asia.
 
-Slide 2: Text slide on the request by Nepal, Bhutan and Kyrgyzstan for a formal agenda item on mountains, the ICIMOD findings they cited, and the conference presidency's decision only to continue consultations.
+Slide 2: Bar chart of the global average temperature each day in October and November 2026, in degrees above the 1850–1900 average, with the conference period of 9 to 22 November shaded; days above 2 degrees are red, including every day from 19 to 23 November, the highest at 2.22 degrees on 23 November.
 
-Slide 3: Map of recorded glacial lake outburst floods across the Third Pole since 1833, with those since 2000 in dark blue, and dams within 30 kilometres of a recorded flood as red triangles.
+Slide 3: Text slide on the request by Nepal, Bhutan and Kyrgyzstan for a formal agenda item on mountains, the ICIMOD findings they cited, and the conference presidency's decision only to continue consultations.
 
-Slide 4: Text slide on the cost of Pakistan's 2022 floods, the pledges made in Geneva in January 2023 and the share given as loans.
+Slide 4: Map of recorded glacial lake outburst floods across the Third Pole since 1833, with those since 2000 in dark blue, and dams within 30 kilometres of a recorded flood as red triangles.
 
-Slide 5: Text slide on the decisions COP31 adopted: rules for trading carbon credits under Article 6 of the Paris Agreement, the design of a just transition mechanism, and further meetings on finance.
+Slide 5: Text slide on the cost of Pakistan's 2022 floods, the pledges made in Geneva in January 2023 and the share given as loans.
 
-Slide 6: Text slide on industry presence at COP31: 103 polluting companies and trade groups, 60 from fossil fuels and 16 financiers, outnumbering Nepal's delegation six to one, compared with 2,456 fossil fuel lobbyists counted at COP28 and 1,602 at COP30.
+Slide 6: Two Sentinel-2 satellite images of northern Rasuwa district, Nepal, and the adjoining part of Tibet in autumn 2025 and autumn 2026; red marks new bare ground along the Bhote Koshi river from a source area just inside Tibet south through Rasuwagadhi and Syabrubesi.
 
-Slide 7: Text slide on the limits of market-based climate policy: net zero targets that rely on future carbon removal, carbon capture that stores about 0.1 percent of emissions, forest offsets shown to overstate their effect, and the growth of electricity use by data centres.
+Slide 7: Text slide on the decisions COP31 adopted: rules for trading carbon credits under Article 6 of the Paris Agreement, the design of a just transition mechanism, and further meetings on finance.
 
-Slide 8: Map of dams in the Third Pole and the upper reaches of its rivers, coloured by the year they were built, with a dense cluster built since 2000 in southwest China.
+Slide 8: Text slide on industry presence at COP31: 103 polluting companies and trade groups, 60 from fossil fuels and 16 financiers, outnumbering Nepal's delegation six to one, compared with 2,456 fossil fuel lobbyists counted at COP28 and 1,602 at COP30.
 
-Slide 9: Chart of ten Third Pole problems against three causes, global emissions, regional emissions and land use, and local extraction and policy, with the strength of published evidence for each.
+Slide 9: Text slide on the limits of market-based climate policy: net zero targets that rely on future carbon removal, carbon capture that stores about 0.1 percent of emissions, forest offsets shown to overstate their effect, and the growth of electricity use by data centres.
 
-Slide 10: Text slide on proposals: climate finance as grants and debt cancellation, public regional planning of electricity, shared river and early-warning data, community consent over dams and roads, and alliances of farmers, workers and mountain communities across borders.
+Slide 10: Map of dams in the Third Pole and the upper reaches of its rivers, coloured by the year they were built, with a dense cluster built since 2000 in southwest China.
 
-Slide 11: Text slide listing the sources: Carbon Brief, UN DESA and CNN on COP31; ICIMOD, Outlook India and the Inquirer on the mountains agenda; Kick Big Polluters Out; the International Energy Agency; Science; Pakistan's post-disaster needs assessment; the GLOF database and Global Dam Watch.
+Slide 11: Chart of ten Third Pole problems against three causes, global emissions, regional emissions and land use, and local extraction and policy, with the strength of published evidence for each.
+
+Slide 12: Text slide on proposals: climate finance as grants and debt cancellation, public regional planning of electricity, shared river and early-warning data, community consent over dams and roads, and alliances of farmers, workers and mountain communities across borders.
+
+Slide 13: Text slide listing the sources: Carbon Brief, UN DESA and CNN on COP31; ICIMOD, Outlook India and the Inquirer on the mountains agenda; Kick Big Polluters Out; the International Energy Agency; Science; Pakistan's post-disaster needs assessment; the GLOF database and Global Dam Watch.

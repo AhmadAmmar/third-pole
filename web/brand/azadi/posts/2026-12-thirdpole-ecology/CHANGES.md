@@ -578,3 +578,37 @@ first recorded version
 +
 +Some of the soot in this smoke is carried up and settles on snow and glaciers. A darker surface absorbs more sunlight, so snow and ice coated with soot melt faster than clean snow.
 ```
+
+## 2026-11-25 20:10:29
+
+```diff
+--- before
++++ after
+@@ -95,6 +95,6 @@
+-\alt{Map of the Indus, Ganges and Brahmaputra plains coloured by the change in groundwater storage measured by the GRACE satellites: strong losses under Indian Punjab, Haryana, Rajasthan, Uttar Pradesh and Afghanistan, and a small gain in Tibet.}
+-\source{GRACE and GRACE-FO, 2002–2025, our analysis}
+-
+-The GRACE satellites measure the mass of water stored underground by detecting small changes in the Earth's gravity. The map shows the average yearly change from 2002 to 2025 for each region, in centimetres of water. Nine regions lost groundwater by more than the measurement uncertainty, together about 28 cubic kilometres a year, and the fastest loss, 3.4 centimetres a year, is under Indian Punjab, Haryana and Delhi.
+-
+-This loss is caused by pumping rather than by changes in rainfall: electricity for tube wells is free or heavily subsidised, and the state buys rice and wheat at guaranteed prices, which encourages farmers to grow water-intensive crops.
++\alt{Map of South Asia coloured by the yearly change in groundwater from 2002 to 2025 on the GRACE satellite grid: the deepest loss, more than 4 centimetres of water a year, centred on Delhi, Haryana and Indian Punjab and reaching Lahore; further loss around Patna, in Bangladesh and in eastern Afghanistan; gains in central India; the high mountains greyed out.}
++\source{GRACE and GRACE-FO, 2002–2025, 0.5° grid; our analysis}
++
++The GRACE satellites measure the mass of water stored underground by detecting small changes in the Earth's gravity, and the map shows the average yearly change from 2002 to 2025 on their 0.5-degree grid, in centimetres of water. The satellites cannot separate features smaller than about 300 kilometres, so the edges between colours are approximate. The deepest loss, more than 4 centimetres a year, is centred on Delhi, Haryana and Indian Punjab and extends towards Lahore.
++
++This loss is caused by pumping rather than by changes in rainfall: electricity for tube wells is free or heavily subsidised, and the state buys rice and wheat at guaranteed prices, which encourages water-intensive crops. In the grey mountains, melting glaciers and growing lakes dominate the gravity signal, so groundwater cannot be measured there.
+```
+
+## 2026-11-25 20:10:47
+
+```diff
+--- before
++++ after
+@@ -98,3 +98,3 @@
+-The GRACE satellites measure the mass of water stored underground by detecting small changes in the Earth's gravity, and the map shows the average yearly change from 2002 to 2025 on their 0.5-degree grid, in centimetres of water. The satellites cannot separate features smaller than about 300 kilometres, so the edges between colours are approximate. The deepest loss, more than 4 centimetres a year, is centred on Delhi, Haryana and Indian Punjab and extends towards Lahore.
+-
+-This loss is caused by pumping rather than by changes in rainfall: electricity for tube wells is free or heavily subsidised, and the state buys rice and wheat at guaranteed prices, which encourages water-intensive crops. In the grey mountains, melting glaciers and growing lakes dominate the gravity signal, so groundwater cannot be measured there.
++The GRACE satellites weigh underground water through small changes in gravity; the map shows its yearly change from 2002 to 2025, in centimetres of water. They cannot separate features smaller than about 300 kilometres, so edges are approximate. The deepest loss, over 4 centimetres a year, is centred on Delhi, Haryana and Indian Punjab.
++
++The cause is pumping, encouraged by free electricity for tube wells and guaranteed prices for rice and wheat. In the grey mountains, glaciers and lakes dominate the signal, so groundwater is not shown.
+```

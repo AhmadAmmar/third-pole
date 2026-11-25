@@ -48,9 +48,7 @@ land = gpd.read_file(DEV / "shared-geodata/data/natural_earth/ne_50m_land.geojso
 a[geometry_mask(land.geometry, out_shape=a.shape, transform=tf)] = np.nan          # land only: the grid also covers sea
 ax.imshow(np.ma.masked_invalid(a), extent=ext, cmap=cmap, norm=norm, interpolation="nearest", zorder=2)
 cx.add_basemap(ax, source=cx.providers.Esri.WorldShadedRelief, zoom=6, attribution=False, alpha=.12, zorder=3)
-import cartopy.io.shapereader as shpreader
-bl = gpd.read_file(shpreader.natural_earth("50m", "cultural", "admin_0_boundary_lines_land"))
-bl.set_crs(4326, allow_override=True).to_crs(3857).plot(ax=ax, color="white", lw=.7, zorder=4)
+# no administrative boundaries: the smog does not follow them
 for n, (lo, la) in CITIES.items():
     x, y = gpd.GeoSeries.from_xy([lo], [la], crs=4326).to_crs(3857).iloc[0].coords[0]
     ax.plot(x, y, "o", ms=3.5, mfc="white", mec=INK, mew=.8, zorder=6); ax.text(x + 30000, y + 20000, n, fontsize=10.5, path_effects=HALO, zorder=6)
