@@ -154,7 +154,11 @@ THEME = __import__("os").environ.get("AZADI_THEME", "v4")
 # figures edge to edge, an optional Urdu title (\urdu{...}) in Nastaliq, and a quiet bilingual footer. Colour is left to
 # the maps and charts, where it encodes data. Set AZADI_THEME=v3 to build the old look for comparison.
 V4 = {"bg": "#f7f7f4", "fg": "#1b1b1a", "mu": "#5d5d58", "ac": "#9a3b32", "num_bg": "#22303f", "num_fg": "#f7f7f4"}
-URDU = "'Noto Nastaliq Urdu', serif"
+try:                                   # one Urdu font choice for slides, books and maps (research-helpers)
+    from research_helpers.fonts import css_urdu
+    URDU = css_urdu()
+except ImportError:
+    URDU = "'Noto Nastaliq Urdu', serif"
 
 
 def title4(title, size, max_lines=2):
