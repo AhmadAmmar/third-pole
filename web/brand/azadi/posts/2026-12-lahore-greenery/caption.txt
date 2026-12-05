@@ -1,0 +1,7 @@
+Published studies of Lahore disagree about its vegetation: 13 of the 16 studies we found report a loss, 2 report a loss followed by a gain, and 1 reports more forest. We measured the same district, 1731 square kilometres, with satellite images from 1990 to 2026 and repeated the choices those studies made, to see which choices give which answer.
+
+The answer depends on the month of the images. In August to October, when rice is in the fields, green area grew by 320 square kilometres; in January to March, when wheat is in the fields, it shrank by 146 square kilometres. Trees are a small part of either number.
+
+[Lahore, vegetation, NDVI, trees, urban heat, Landsat, Sentinel-2, MODIS, Ravi, housing societies, satellite, Punjab, land cover, remote sensing, urban forest]
+
+#Lahore #Pakistan #Environment #RemoteSensing #UrbanHeat

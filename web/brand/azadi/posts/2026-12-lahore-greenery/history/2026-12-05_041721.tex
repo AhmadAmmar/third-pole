@@ -1,0 +1,125 @@
+% azadi.asia post: is Lahore getting greener? Vegetation 1990-2026 and why published studies disagree.
+% Build: python build/azadi_post.py web/brand/azadi/posts/2026-12-lahore-greenery --watch
+% Figures and numbers.json: python C:/Users/Owner/dev/lahore-greenery/src/post_figures.py <this folder>
+%   (analysis code, trends and the literature table live in the lahore-greenery project; values from its slides/values.tex).
+% Unpublished.
+
+\caption{
+Published studies of Lahore disagree about its vegetation: {{nLitDec}} of the {{nLit}} studies we found report a loss, {{nLitMixed}} report a loss followed by a gain, and {{nLitInc}} reports more forest. We measured the same district, {{districtArea}} square kilometres, with satellite images from 1990 to 2026 and repeated the choices those studies made, to see which choices give which answer.
+
+The answer depends on the month of the images. In August to October, when rice is in the fields, green area grew by {{monsoonGain}} square kilometres; in January to March, when wheat is in the fields, it shrank by {{winterLoss}} square kilometres. Trees are a small part of either number.
+}
+\keywords{Lahore, vegetation, NDVI, trees, urban heat, Landsat, Sentinel-2, MODIS, Ravi, housing societies, satellite, Punjab, land cover, remote sensing, urban forest}
+\tags{Lahore, Pakistan, Environment, RemoteSensing, UrbanHeat}
+
+\slide{cover}{}
+\kicker{Lahore · vegetation 1990 to 2026}
+\title{Is Lahore getting greener or losing its green?}
+\alt{Cover slide: the question of whether Lahore's vegetation has grown or shrunk between 1990 and 2026, and the finding that the answer depends on the month of the satellite images.}
+
+{{nLitDec}} of the {{nLit}} published studies we found say Lahore has lost vegetation, and {{nLitInc}} says its forest has grown. We measured the whole district, {{districtArea}} square kilometres, with satellite images from 1990 to 2026, and found that both kinds of claim can come out of the same images. The month in which the images were taken, the threshold that separates green from not green, and the map product used decide the direction of the answer more than any change on the ground.
+
+\slide{text}{}
+\kicker{Lahore · how greenness is measured}
+\title{What a satellite counts as green}
+\alt{Explanation of NDVI, the vegetation index used in the analysis, and of the green-area threshold of 0.3.}
+
+Living leaves absorb red light for photosynthesis and reflect near-infrared light strongly, while soil, concrete and water do not. The Normalised Difference Vegetation Index, NDVI, compares the two: it is the difference between near-infrared and red reflectance divided by their sum, and runs from about 0 on bare ground or roofs to about 0.8 on dense, healthy crops or forest. We counted a 30-metre Landsat pixel as green when its NDVI was above 0.3, and multiplied the share of such pixels by the area of the district.
+
+NDVI cannot tell a wheat field from a tree. Both are green, so any count of green area in Lahore, where farmland covers the outer half of the district, is mostly a count of crops.
+
+\slide{figure}{fig_lhr_seasons.png}
+\kicker{Lahore · green area by month}
+\title{Rice-season green grew, wheat-season green shrank}
+\source{Landsat 5, 7, 8 and 9 Collection 2 surface reflectance, 1990-2026; azadi.asia analysis}
+\alt{Line chart of green area in Lahore district from 1990 to 2026. The August to October line rises from about 925 to 1,244 square kilometres; the January to March line falls from about 1,181 to 1,035 square kilometres.}
+
+Each point is the green area in one year, from the median of all cloud-free images in that window. The green line uses images from August to October, when rice and the rains peak; the red line uses January to March, when wheat peaks. The dashed lines are straight-line trends.
+
+In August to October the green area grew from {{monsoonAreaEarly}} square kilometres (average of 1990 to 1994) to {{monsoonAreaLate}} (2022 to 2026). In January to March it fell from {{winterAreaEarly}} to {{winterAreaLate}} square kilometres. A trend test, explained on the next slide, finds both changes real; the yearly median of all images shows no clear change.
+
+\slide{text}{}
+\kicker{Lahore · how trends were tested}
+\title{Testing whether a trend is real}
+\alt{Explanation of the Mann-Kendall test and the Sen slope, with the green-area trends and their probabilities.}
+
+The Mann-Kendall test compares every year with every later year and counts the share of pairs in which the later value is higher. If greenness only varied at random, rises and falls would roughly cancel out. We used a version that corrects for runs of similar years, so a wet or dry spell is not taken for a trend. The Sen slope is the median of the change per year between all pairs of years, so one odd year cannot pull it far.
+
+For August to October, green area grew by {{monArea}} square kilometres per ten years; if there were no trend, a pattern this strong would appear in {{monAreaP}} of such series. For January to March, it fell by {{winArea}} square kilometres per ten years, also {{winAreaP}}. For the median of the whole year the change, {{annArea}} square kilometres per ten years, would appear by chance in {{annAreaP}} of series, so it is not a trend.
+
+\slide{figure}{fig_lhr_calendar.png}
+\kicker{Lahore · the farming calendar}
+\title{Two harvests a year decide what the satellite sees}
+\source{MODIS MOD13Q1 NDVI, 250 m, 16-day composites, 2021-2025; azadi.asia analysis}
+\alt{Monthly NDVI cycle for Lahore's outer farmland, the city core and the Changa Manga plantation. Farmland shows two peaks, in March and September; the core stays flat and lower.}
+
+The lines show the average NDVI in each month from 2021 to 2025. The farmland more than 16 kilometres from the centre (green) has two peaks: wheat in February and March, rice in August and September. The city core (red) stays lower and flatter; the Changa Manga plantation (blue), a comparison forest 40 kilometres south-west, varies less.
+
+A study comparing images from different crop stages measures the farming calendar as well as any change.
+
+\slide{text}{}
+\kicker{Lahore · where green was lost}
+\title{Loss is in the city and the new housing schemes}
+\alt{Explanation of where January to March greenness fell: the city core, DHA phases 6 to 9 and Bahria Town and LDA City, while outer farmland greened in August to October.}
+
+We repeated the trend test on smaller areas. In January to March, NDVI in the city core within 8 kilometres of the centre fell by {{coreWin}} per ten years. In the DHA phases 6 to 9 area east of the city it fell by {{dhaWin}}, and in the Bahria Town and LDA City area to the south-west by {{bahriaWin}}. In all three, a fall this size would appear without a real trend in {{dhaWinP}} of such series. These are the places where fields were levelled and built on.
+
+In the farmland more than 16 kilometres out, NDVI in August to October rose by {{outerMon}} per ten years. More canal and tube-well irrigation and denser rice fields can raise NDVI while the area of farmland shrinks.
+
+\slide{figure}{fig_lhr_trees.png}
+\kicker{Lahore · tree cover}
+\title{Global maps disagree on Lahore's trees by a factor of a thousand}
+\source{GLAD GLCLU 2020; Hansen Global Forest Change v1.12; Esri 10 m land cover; Google Dynamic World; Meta and WRI 1 m canopy height; ESA WorldCover v100 and v200}
+\alt{Bar chart of tree cover in Lahore district according to eight global maps, ranging from 0.1 to 122 square kilometres.}
+
+Each bar is the tree area in Lahore district according to one global map. The maps were built from different satellites, at different resolutions, with different definitions of a tree. The GLAD map counts {{gladTreeTwoZero}} square kilometres, Dynamic World {{dwTreeTwoSix}}, the 1-metre Meta canopy map {{metaFive}} for canopy at least 5 metres tall, and ESA WorldCover {{wcTreeTwoOne}} in its 2021 version.
+
+WorldCover more than doubled between versions because its method changed. Only Dynamic World gives a yearly series: from {{dwTreeOneSix}} square kilometres in 2016 to {{dwTreeTwoSix}} in 2026, a rise that would appear without a real trend in {{dwTreeP}} of such series.
+
+\slide{figure}{fig_lhr_pairs.png}
+\kicker{Lahore · choosing start and end years}
+\title{The years compared can decide the answer}
+\source{Landsat 5-9, Lahore district, area with NDVI above 0.3; azadi.asia analysis}
+\alt{Two grids of green-area change for every pair of start year 1990-2000 and end year 2016-2026. With August to October images, almost every pair is green (gain); with January to March images, almost every pair is red (loss).}
+
+The published studies we found compare two to four dates or periods. Each cell here is one such comparison: a start year between 1990 and 2000 against an end year between 2016 and 2026. Green cells show a gain in green area, red cells a loss, and the colour strength its size.
+
+With August to October images, {{pairsmonsoonInc}} of {{pairsmonsoonN}} comparisons show a gain of more than 25 square kilometres. With January to March images, {{pairswinterDec}} of {{pairsmonsoonN}} show a loss. Choosing the months of the images chooses the headline.
+
+\slide{figure}{fig_lhr_agreement.png}
+\kicker{Lahore · where methods agree}
+\title{Seven methods agree on loss in the city and on gain in the outer farmland}
+\source{Landsat, MODIS, Dynamic World, Hansen and GLAD change maps, 120 m cells; district boundary OCHA/WFP 2022}
+\alt{Map of Lahore district coloured by the number of seven methods that show more or less green, net. Red, less green, lies along the Ravi and on the edge of the built-up city and in the south-west; green, greener, covers the eastern and southern farmland.}
+
+We applied seven methods to each 120-metre square of the district and subtracted the number that show less green from the number that show more. Dark red means four to seven more methods say less green; dark green means four to seven more say greener; grey means they balance. The star marks Mall Road.
+
+At least four methods agree on a gain over {{agreeIncShare}}% of the district, mostly the eastern and southern farmland. At least four agree on a loss over {{agreeDecShare}}%, along the Ravi, on the edge of the built-up city and in the south-west, where housing schemes expanded.
+
+\slide{figure}{fig_lhr_heat.png}
+\kicker{Lahore · vegetation and heat}
+\title{Greener ground is cooler ground}
+\source{Landsat 8 and 9 surface temperature and NDVI, April-June 2024 medians, {{lstN}} sample pixels; azadi.asia analysis}
+\alt{Scatter of ground surface temperature against NDVI for Lahore in April to June 2024, showing temperature falling as NDVI rises.}
+
+Each hexagon counts sample pixels with a given NDVI (across) and ground surface temperature (up) in April to June 2024, measured by the Landsat thermal sensor. Darker hexagons hold more pixels; the blue line is the best straight fit. This is the temperature of roofs, roads and fields, which rises above air temperature in the sun.
+
+For every 0.1 rise in NDVI the ground was {{lstPer01}} °C cooler. From 2022 to 2026 the city core averaged {{lstcoreMean}} °C in these months and the Changa Manga plantation {{lstchangaMean}} °C. In the core the April-June temperature rose {{lstCore}} °C per ten years since 1990; without a real trend this would appear in {{lstCoreP}} of such series.
+
+\slide{text}{}
+\kicker{Lahore · the answer}
+\title{What the evidence supports}
+\alt{Summary: rice-season greenness rose, wheat-season and urban greenness fell, tree cover is small and uncertain, and built-up surface nearly doubled.}
+
+We ran {{nConfigs}} versions of the analysis, changing the months, threshold, sensor, area and map product. {{nInc}} found a real gain, {{nDec}} a real loss and {{nFlat}} no clear trend. Gains come from images of the rice season and from the outer farmland; losses come from images of the wheat season, from the city and its new housing areas, and from every cropland map, which show farmland shrinking (Dynamic World: {{dwCropOneSix}} to {{dwCropTwoSix}} square kilometres from 2016 to 2026).
+
+The best-supported reading is this: green in the rice season has grown because of irrigated cropping, green in the wheat season and inside the city has shrunk as fields were built on, and tree cover is small and measured too differently by different maps to give a reliable trend. Built-up surface grew from {{ghslNineZero}} to {{ghslTwoZero}} square kilometres between 1990 and 2020.
+
+\slide{text}{}
+\kicker{Sources and methods}
+\title{Where these numbers come from}
+\alt{Sources and methods: satellites, products, tests, literature search and limits.}
+
+Landsat 5, 7, 8 and 9 Collection 2 surface reflectance (30 m, 1990-2026), with older sensors scaled to Landsat 8; Sentinel-2 (10 m, 2017-2026) and MODIS MOD13Q1 (250 m, 2000-2026), all processed in Google Earth Engine. Tree and land-cover maps: Hansen Global Forest Change v1.12, ESA WorldCover, Dynamic World, Esri 10 m land cover, GLAD GLCLU, Meta and WRI canopy height, and GHSL built-up surface. District boundary: OCHA and WFP, 2022. Trends: Mann-Kendall test corrected for autocorrelation, with the Sen slope.
+
+Published studies were found through Crossref and OpenAlex and their DOIs checked. Park, riverfront and housing-scheme areas are circles or bands around approximate centres, not surveyed boundaries. Landsat images are scarce in 1990-1994. Analysis dated 4 December 2026.

@@ -1,0 +1,25 @@
+Alt text, one per slide: paste into Advanced settings > Accessibility > Write alt text.
+
+Slide 1: Cover slide: the question of whether Lahore's vegetation has grown or shrunk between 1990 and 2026, and the finding that the answer depends on the month of the satellite images.
+
+Slide 2: Explanation of NDVI, the vegetation index used in the analysis, and of the green-area threshold of 0.3.
+
+Slide 3: Line chart of green area in Lahore district from 1990 to 2026. The August to October line rises from about 925 to 1,244 square kilometres; the January to March line falls from about 1,181 to 1,035 square kilometres.
+
+Slide 4: Explanation of the Mann-Kendall test and the Sen slope, with the green-area trends and their probabilities.
+
+Slide 5: Monthly NDVI cycle for Lahore's outer farmland, the city core and the Changa Manga plantation. Farmland shows two peaks, in March and September; the core stays flat and lower.
+
+Slide 6: Explanation of where January to March greenness fell: the city core, DHA phases 6 to 9 and Bahria Town and LDA City, while outer farmland greened in August to October.
+
+Slide 7: Bar chart of tree cover in Lahore district according to eight global maps, ranging from 0.1 to 122 square kilometres.
+
+Slide 8: Two grids of green-area change for every pair of start year 1990-2000 and end year 2016-2026. With August to October images, almost every pair is green (gain); with January to March images, almost every pair is red (loss).
+
+Slide 9: Map of Lahore district coloured by the number of seven methods that show more or less green, net. Red, less green, lies along the Ravi and on the edge of the built-up city and in the south-west; green, greener, covers the eastern and southern farmland.
+
+Slide 10: Scatter of ground surface temperature against NDVI for Lahore in April to June 2024, showing temperature falling as NDVI rises.
+
+Slide 11: Summary: rice-season greenness rose, wheat-season and urban greenness fell, tree cover is small and uncertain, and built-up surface nearly doubled.
+
+Slide 12: Sources and methods: satellites, products, tests, literature search and limits.
