@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,graphicx,booktabs,xcolor,tabularx,float}
+\usepackage[margin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../../figures/}}
+\input{../../values.tex}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{Glaciers and glacial lakes of the Chenab basin:\\ a check of reported figures and an independent look with open data}
+\author{Ahmad Ammar}
+\date{Draft, December 2026. Unpublished.}
+\begin{document}
+\maketitle
+
+\section*{Summary}
+A news report of 2 December 2026 (Kashmir Media Service, quoting the Chenab Climate Action Group) cites six scientific studies and several social and economic figures about the Chenab basin.
+We traced each figure to its primary source. The figures from peer-reviewed work are mostly reported correctly. Two are attached to the wrong area.
+The disappearance of 113 glaciers and the 6.7\% area loss (Garg et al., 2025) apply to the Bhut and Warwan sub-basins, not to the whole Chenab basin.
+The lake counts of 253 and 324 come from a 2021 study of the Kashmir Himalaya, not from all of the administrative units named ``Jammu and Kashmir and Ladakh''.
+The social and economic figures carry no sources and could not be verified.
+
+We then repeated the main measurements with open data in Earth Engine, extended to autumn 2026.
+Clean glacier ice mapped in late summer within the glacier outlines of the basin changed by \chgNineThreeTwoOneAll\% from about 1993 to about 2021, and by \chgNineThreeTwoSixAll\% to 2025--26.
+In Bhut and Warwan the change was \chgNineThreeTwoOneBW\% to about 2021 and \chgNineThreeTwoSixBW\% to 2025--26.
+Of the \nDetBW{} glaciers in those two sub-basins with clean ice detected around 1993, \nGoneBW{} had less than 0.01~km$^2$ of detectable clean ice around 2021, and \nGoneNowBW{} by 2025--26.
+Glacial lakes larger than 0.01~km$^2$ covered \lakeAOneNineNineZero~km$^2$ (\lakeNOneNineNineZero{} lakes) around 1990, \lakeATwoZeroTwoTwo~km$^2$ (\lakeNTwoZeroTwoTwo) in 2022 and \lakeATwoZeroTwoSix~km$^2$ (\lakeNTwoZeroTwoSix) in autumn 2026.
+The lake that best matches Lake-B of Sattar et al.\ (2026) covered \lakeBTwoZeroTwoFour~km$^2$ in 2024 and \lakeBTwoZeroTwoSix~km$^2$ in 2026.
+
+\section{Fact-check}
+Verdicts are: \emph{confirmed} (the primary source states the figure); \emph{misreported} (the source exists but the figure or its scope differs); \emph{unverifiable} (no primary source found); \emph{opinion or advocacy}.
+Of 13 claims, 6 are confirmed, 2 misreported, 4 unverifiable and 1 is opinion or advocacy.
+
+\begin{footnotesize}
+\begin{tabularx}{\textwidth}{@{}p{4.2cm}p{3.7cm}p{1.6cm}Y@{}}
+\toprule
+Claim & Source & Verdict & Correct value or note\\\midrule
+113 of 680 glaciers gone in the Chenab basin, 1993--2021; area $-6.7\%$; thinning, more debris, slower & Garg, Agarwal, Haritashya and Kargel 2025, \emph{Sci.\ Total Environ.}, doi:10.1016/j.scitotenv.2025.178430 & misreported & The study covers the Bhut and Warwan sub-basins only. 113 glaciers disappeared, area $-6.7\%$, thinning $-0.3\pm0.4$~m\,a$^{-1}$, debris $+11\%$, velocity $-54\%$ (Bhut) and $-20\%$ (Warwan). The total of 680 is not in the abstract.\\
+55 potentially dangerous lakes in Bhut and Warwan: 11 high, 18 moderate, 26 low & Taloor et al.\ 2024, \emph{Results in Earth Sciences}, doi:10.1016/j.rines.2024.100046 & confirmed & Glacier area fell from 1049.94 to 988.07~km$^2$, 2000--2020.\\
+419 lakes; 42 larger lakes 3.92 to 6.86~km$^2$ (+75\%), 1990--2022; 4 very high susceptibility & Das, Das, Mandal and Sharma 2024, \emph{Geomat.\ Nat.\ Haz.\ Risk}, doi:10.1080/19475705.2024.2356216 & confirmed & The 419 lakes are those over 0.001~km$^2$ (9.97~km$^2$ in 2022). The arithmetic holds: $6.86/3.92-1=75.0\%$.\\
+Haptal Glacier retreat about 1,130~m, 1980--2020 & Rai, Dhar, Kour and Sahu 2024, \emph{J.\ Earth Syst.\ Sci.}, doi:10.1007/s12040-024-02290-7 & confirmed & Derived: $28.25$~m\,a$^{-1}\times40$~a $=1{,}130$~m.\\
+Lakes in ``J\&K and Ladakh'' rose from 253 to 324 and from 18.84 to 22.13~km$^2$, 1990--2018; ``highest GLOF hazard in India'' & Figures: Ahmed et al.\ 2021, \emph{Discover Water}, doi:10.1007/s43832-021-00007-1. Review: Mir, Jain, Ahmed and Rather 2025, \emph{Discover Geoscience}, doi:10.1007/s44288-025-00230-6 & misreported & The figures cover the Kashmir Himalaya, mainly the upper Jhelum, in a 2021 paper. They give $+28.1\%$ in count and $+17.5\%$ in area; the paper prints 21.4\% and 14.7\%. The national ranking is not in the review abstract.\\
+Lake-B: an avalanche drains 97.5\%; flood about 65~km in 6~h to near Qaderna; 9 bridges and 40 buildings & Sattar et al.\ 2026, \emph{NHESS} 26, 5587, doi:10.5194/nhess-26-5587-2026 & confirmed & The figures are for the worst case, SC-1: a 25~million~m$^3$ avalanche into the lake at its modelled future maximum extent.\\
+Lake-B 0.07 to 0.306~km$^2$, 1999--2024, about 308\% & same & confirmed & The paper prints 308\%. The two areas give $+337\%$, and the paper's other value of 0.30~km$^2$ gives $+329\%$. 308\% implies a 1999 area of about 0.075~km$^2$. The difference is rounding in the paper.\\
+Bursar (800~MW) and Pakal Dul (1,000~MW) about 90~km downstream, outside the 85~km model & same & confirmed & The study did not assess them.\\
+Glacial volume $-33.3\%$, 1960 to 2004--05 & SANDRP, 27 April 2025 & unverifiable & SANDRP names no study. An area-based study reports $-21\%$ from 1962 (Kulkarni et al.\ 2007).\\
+Snowmelt about 65\% of flow & none & unverifiable & Published estimates are near 50\% snow and glacier melt.\\
+Springs, apples, saffron, vegetables, paddy & none & unverifiable & No sources are given.\\
+7 projects, 5,190~MW; more than 20,000 facing displacement & none & unverifiable & No sources are given.\\
+Calls for a conservation programme, early warning and compensation & CCAG & opinion or advocacy & These are policy demands, not findings.\\\bottomrule
+\end{tabularx}
+\end{footnotesize}
+
+\section{Independent analysis}
+\paragraph{Data and method.} The basin is the HydroBASINS level-7 catchment of the Chenab above Akhnoor (\basinArea~km$^2$).
+Bhut (\areaBhut~km$^2$) and Warwan (\areaWarwan~km$^2$) are approximated by the level-10 units upstream of their confluences.
+Glacier outlines are the GLIMS records of the GAMDAM inventory, the source of RGI~7.0 for this region. There are \nGlAll{} glaciers of at least 0.01~km$^2$, \glimsArea~km$^2$ in all.
+Clean ice is pixels with a Landsat red/SWIR1 ratio (TM3/TM5) above 2. We use the 25th percentile of August--October scenes in 1992--94, 2020--22 and 2025--26, so that transient snow is rejected. Ice is counted within each outline plus 150~m.
+The ratio does not see debris-covered ice. This method therefore measures loss of clean ice, not glacier area, and it is not directly comparable with the 6.7\% of Garg et al.
+A glacier counts as below detection when its clean ice falls under 0.01~km$^2$ (about 11 Landsat pixels).
+Lakes are pixels with NDWI above 0.3 on slopes under $10^\circ$, above 3000~m and within 10~km of a glacier, in groups of at least 11 pixels.
+Snow is the MODIS MOD10A1 share of the basin with NDSI snow cover of at least 40, averaged over each hydrological year.
+
+\paragraph{Not done.} We did not extend the Hugonnet et al.\ (2021) elevation change or the ITS\_LIVE velocities. Neither dataset is in the Earth Engine catalogue, and both need separate downloads.
+Exposure to buildings and bridges in OpenStreetMap was not counted. We did not compare against the ICIMOD or Shugar et al.\ (2020) inventories.
+
+\begin{figure}[H]\centering\includegraphics[width=.8\textwidth]{map.png}\caption{The basin, the Bhut and Warwan sub-basins, lakes mapped in autumn 2026 (symbol size is lake area) and the Lake-B candidate.}\end{figure}
+
+\subsection{Glaciers}
+\begin{tabular}{lrrrr}\toprule
+& c.\ 1993 & c.\ 2021 & 2025--26 & change to 2021 / to 2026\\\midrule
+Chenab basin, clean ice km$^2$ & \iceNineThreeAll & \iceTwoOneAll & \iceTwoSixAll & \chgNineThreeTwoOneAll\% / \chgNineThreeTwoSixAll\%\\
+Bhut + Warwan, clean ice km$^2$ & \iceNineThreeBW & \iceTwoOneBW & \iceTwoSixBW & \chgNineThreeTwoOneBW\% / \chgNineThreeTwoSixBW\%\\\bottomrule
+\end{tabular}
+
+\smallskip
+The mean rate in the basin was \rateNineThreeTwoOneAll\% a year over 1993--2021 and \rateTwoOneTwoSixAll\% a year over 2021--2026.
+Five years is short, and late-summer snow differs from year to year, so the recent rate is uncertain.
+In Bhut and Warwan, \nGlBW{} outlines lie in the two sub-basins and \nDetBW{} had detectable clean ice around 1993. Of those, \nGoneBW{} fell below detection by about 2021 and \nGoneNowBW{} by 2025--26. Garg et al.\ report 113 of 680.
+Across the basin the counts are \nGoneAll{} by about 2021 and \nGoneNowAll{} by 2025--26, of \nDetAll.
+Glaciers that become debris-covered also fall below detection with this method, so these counts are an upper bound on disappearance.
+\begin{figure}[H]\centering\includegraphics[width=.7\textwidth]{glacier_ice.png}\end{figure}
+
+\subsection{Glacial lakes}
+\begin{tabular}{lrrrrrrr}\toprule
+& 1990 & 2000 & 2010 & 2016 & 2022 & 2024 & 2026\\\midrule
+Lakes, number & \lakeNOneNineNineZero & \lakeNTwoZeroZeroZero & \lakeNTwoZeroOneZero & \lakeNTwoZeroOneSix & \lakeNTwoZeroTwoTwo & \lakeNTwoZeroTwoFour & \lakeNTwoZeroTwoSix\\
+Area, km$^2$ & \lakeAOneNineNineZero & \lakeATwoZeroZeroZero & \lakeATwoZeroOneZero & \lakeATwoZeroOneSix & \lakeATwoZeroTwoTwo & \lakeATwoZeroTwoFour & \lakeATwoZeroTwoSix\\
+Lakes $>$0.05~km$^2$, km$^2$ & \lakeAbigOneNineNineZero & \lakeAbigTwoZeroZeroZero & \lakeAbigTwoZeroOneZero & \lakeAbigTwoZeroOneSix & \lakeAbigTwoZeroTwoTwo & \lakeAbigTwoZeroTwoFour & \lakeAbigTwoZeroTwoSix\\
+Bhut, km$^2$ & \lakeABhutOneNineNineZero & \lakeABhutTwoZeroZeroZero & \lakeABhutTwoZeroOneZero & \lakeABhutTwoZeroOneSix & \lakeABhutTwoZeroTwoTwo & \lakeABhutTwoZeroTwoFour & \lakeABhutTwoZeroTwoSix\\
+Warwan, km$^2$ & \lakeAWarwanOneNineNineZero & \lakeAWarwanTwoZeroZeroZero & \lakeAWarwanTwoZeroOneZero & \lakeAWarwanTwoZeroOneSix & \lakeAWarwanTwoZeroTwoTwo & \lakeAWarwanTwoZeroTwoFour & \lakeAWarwanTwoZeroTwoSix\\\bottomrule
+\end{tabular}
+
+\smallskip
+Lakes over 0.05~km$^2$ changed by \lakeAbigchgNineZeroTwoTwo\% from 1990 to 2022 (Das et al.\ report $+75\%$), and by a further \lakeAbigchgTwoTwoTwoSix\% from 2022 to 2026.
+Lake numbers at 30~m are sensitive to shadow, turbidity and frozen surfaces, and the 1990 composite has fewer clear scenes. Treat the counts as indicative.
+\begin{figure}[H]\centering\includegraphics[width=.85\textwidth]{lakes_trend.png}\end{figure}
+
+\subsection{Lake-B}
+The lake in the Warwan sub-basin whose growth best matches the published Lake-B lies near \lakeBlon\,E, \lakeBlat\,N.
+It covered \lakeBTwoZeroTwoFour~km$^2$ in 2024 (published: 0.306~km$^2$), \lakeBTwoZeroTwoFive~km$^2$ in 2025 and \lakeBTwoZeroTwoSix~km$^2$ in 2026. From 2017 the areas come from Sentinel-2 at 10~m; earlier years use Landsat at 30~m.
+The identification rests on area and growth alone and should be confirmed against the figures of Sattar et al.
+\begin{figure}[H]\centering\includegraphics[width=.7\textwidth]{lake_b.png}\end{figure}
+
+\subsection{Snow}
+The mean snow-covered share of the basin was \snowMean\% over \snowFirst--\snowLast. The Sen slope is \snowSlope{} percentage points per decade (Mann--Kendall $p=\snowP$), and \snowSlopeTwentyOne{} points per decade to 2021.
+\begin{figure}[H]\centering\includegraphics[width=.7\textwidth]{snow.png}\end{figure}
+
+\section{Reading the report}
+The peer-reviewed findings on glacier loss and lake growth stand, and our open-data repetition points the same way through 2026.
+The news report widens one sub-basin study to the whole basin and attaches regional lake counts to a larger area.
+Its social and economic figures and its policy demands are separate from the science and need their own sources.
+\end{document}

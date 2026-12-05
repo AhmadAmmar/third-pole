@@ -1,0 +1,35 @@
+"""Find the lake matching Lake-B of Sattar et al. (2026) in the Warwan sub-basin (proglacial, about 0.07 km2 in 1999 and
+0.30 km2 in 2024) from our NDWI lake polygons, then map its area each autumn 1999-2026 (Landsat; Sentinel-2 from 2017)."""
+import ee, json, pathlib, geopandas as gpd
+ee.Initialize(project="ee-ahmadammargeo")
+D = pathlib.Path(__file__).resolve().parents[2] / "data" / "chenab"
+import json as js
+from shapely.geometry import Point
+w = gpd.read_file(D / "sub_Warwan.geojson").geometry.iloc[0]
+def pts(y):
+    p = js.loads((D / f"lakepts_{y}.json").read_text())
+    g = gpd.GeoDataFrame({"a": [q[2] for q in p], "c": [q[3] for q in p]}, geometry=[Point(q[0], q[1]) for q in p], crs=4326)
+    return g[g.within(w)].to_crs(32643)
+new, old = pts(2024), pts(2000)
+a = new[new["a"].between(0.18, 0.45)].copy()
+a["a2000"] = [old[old.distance(g) < 400]["a"].sum() for g in a.geometry]
+a["growth"] = a["a"] / a["a2000"].clip(lower=0.005)
+c = a[a["a2000"].between(0.03, 0.13)].sort_values("growth", ascending=False)
+print(c[["a", "a2000", "growth"]].head(5))
+geom = gpd.GeoSeries([c.iloc[0].geometry], crs=32643).to_crs(4326).iloc[0]
+roi = ee.Geometry(geom.buffer(0.006).__geo_interface__)
+out = {"centroid": [round(geom.centroid.x, 2), round(geom.centroid.y, 2)], "series": {}}
+import sys; sys.path.insert(0, str(pathlib.Path.home() / "dev" / "research-helpers" / "src"))
+from research_helpers import landsat
+px = ee.Image.pixelArea().divide(1e6)
+for y in range(1999, 2027):
+    c = landsat.collection(roi, y, (8, 10))
+    if c.size().getInfo() == 0: continue
+    nd = c.map(lambda i: i.normalizedDifference(["green", "nir"])).median()
+    out["series"][y] = {"landsat": nd.gt(0.3).multiply(px).reduceRegion(ee.Reducer.sum(), roi, 30).getInfo().get("nd")}
+    if y >= 2017:
+        s2 = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(roi).filterDate(f"{y}-08-01", f"{y}-11-01")
+              .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", 40)).map(lambda i: i.normalizedDifference(["B3", "B8"])).median())
+        out["series"][y]["s2"] = s2.gt(0.3).multiply(px).reduceRegion(ee.Reducer.sum(), roi, 10).getInfo().get("nd")
+    print(y, out["series"][y], flush=True)
+(D / "lake_b.json").write_text(json.dumps(out, indent=1))
