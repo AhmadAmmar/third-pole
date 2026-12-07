@@ -73,6 +73,19 @@ inw = {k: set(cent.filterBounds(g).aggregate_array("glac_id").getInfo()) for k, 
 
 # Glacial lakes: NDWI > 0.3 on gentle (<10 deg) ground above 3000 m within 10 km of glaciers, mapped in 0.5 deg tiles.
 # Each water body is kept as a point with area and compactness (4 pi A / P^2); river reaches are removed later as elongated.
+def water_ndwi(years):
+    """Median Aug-Oct NDWI from Collection 2 surface reflectance with only the cloud and shadow mask.
+    landsat.prepare() also masks non-positive reflectance, which removes most water (NIR <= 0), so it is not used here."""
+    out = None
+    for a, b in (("LANDSAT/LT05/C02/T1_L2", ["SR_B2", "SR_B4"]), ("LANDSAT/LE07/C02/T1_L2", ["SR_B2", "SR_B4"]),
+                 ("LANDSAT/LC08/C02/T1_L2", ["SR_B3", "SR_B5"]), ("LANDSAT/LC09/C02/T1_L2", ["SR_B3", "SR_B5"])):
+        for y in years:
+            if "LE07" in a and y > 2012: continue
+            c = ee.ImageCollection(a).filterBounds(basin).filterDate(f"{y}-08-01", f"{y}-11-01")
+            c = c.map(lambda i: i.select(b, ["g", "n"]).multiply(0.0000275).add(-0.2).updateMask(i.select("QA_PIXEL").bitwiseAnd(0b11010).eq(0))
+                      .normalizedDifference(["g", "n"]).rename("n"))
+            out = c if out is None else out.merge(c)
+    return out.median()
 lakezone = gl.geometry().buffer(10000, 200).intersection(basin, 200)
 okground = slope.lt(10).And(dem.gt(3000))
 LY = {1990: [1989, 1990, 1991], 2000: [1999, 2000, 2001], 2010: [2009, 2010, 2011], 2016: [2016], 2022: [2022], 2024: [2024], 2026: [2026]}
@@ -81,15 +94,15 @@ tiles = [t for t in tiles if t.intersects(lakezone, 100).getInfo()]
 for y, ys in LY.items():
     f = D / f"lakepts_{y}.json"
     if f.exists(): continue
-    c = comp(ys, (8, 10)); pts = []
-    nd = c.map(lambda i: i.normalizedDifference(["green", "nir"]).rename("n")).median()
+    pts = []
+    nd = water_ndwi(ys)
     w = nd.gt(0.3).And(okground).selfMask().clip(lakezone)
     w = w.updateMask(w.connectedPixelCount(100, True).gte(11))
     for t in tiles:
-        v = w.reduceToVectors(geometry=t, scale=30, geometryType="polygon", eightConnected=True, maxPixels=1e10, tileScale=8)
+        v = w.reduceToVectors(geometry=t, scale=30, geometryType="polygon", eightConnected=True, maxPixels=1e10, tileScale=16)
         v = v.map(lambda g: ee.Feature(g.geometry().centroid(5), {"a": g.geometry().area(5).divide(1e6),
                                                                    "c": g.geometry().area(5).multiply(12.566).divide(g.geometry().perimeter(5).pow(2))}))
-        for attempt in range(3):
+        for attempt in range(5):
             try:
                 pts += [[q["geometry"]["coordinates"][0], q["geometry"]["coordinates"][1], q["properties"]["a"], q["properties"]["c"]] for q in v.getInfo()["features"]]; break
             except Exception as e: print("retry", y, e, flush=True)
