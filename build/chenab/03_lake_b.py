@@ -11,11 +11,12 @@ def pts(y):
     g = gpd.GeoDataFrame({"a": [q[2] for q in p], "c": [q[3] for q in p]}, geometry=[Point(q[0], q[1]) for q in p], crs=4326)
     return g[g.within(w)].to_crs(32643)
 new, old = pts(2024), pts(2000)
-a = new[new["a"].between(0.18, 0.45)].copy()
+# lake with the largest area gained since 2000 among lakes already present in 2000 (corrected water rule)
+a = new.copy()
 a["a2000"] = [old[old.distance(g) < 400]["a"].sum() for g in a.geometry]
-a["growth"] = a["a"] / a["a2000"].clip(lower=0.005)
-c = a[a["a2000"].between(0.03, 0.13)].sort_values("growth", ascending=False)
-print(c[["a", "a2000", "growth"]].head(5))
+a["gain"] = a["a"] - a["a2000"]
+c = a[a["a2000"] >= 0.01].sort_values("gain", ascending=False)
+print(c[["a", "a2000", "gain"]].head(5))
 geom = gpd.GeoSeries([c.iloc[0].geometry], crs=32643).to_crs(4326).iloc[0]
 roi = ee.Geometry(geom.buffer(0.006).__geo_interface__)
 out = {"centroid": [round(geom.centroid.x, 2), round(geom.centroid.y, 2)], "series": {}}

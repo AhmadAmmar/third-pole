@@ -1,0 +1,24 @@
+retry 2022 Computation timed out.
+retry 2022 Computation timed out.
+retry 2022 Computation timed out.
+retry 2022 Computation timed out.
+2022 63
+retry 2024 Computation timed out.
+retry 2024 Computation timed out.
+retry 2024 Computation timed out.
+retry 2024 Computation timed out.
+retry 2024 HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x00000128A1B48410>: Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)"))
+retry 2024 Computation timed out.
+2024 80
+retry 2026 Computation timed out.
+retry 2026 Computation timed out.
+retry 2026 Computation timed out.
+2026 81
+{
+"area_Warwan": 4217.476959864819,
+"area_Bhut": 1485.9656905040654,
+"area_basin": 23140.65543330286,
+"n_glaciers": 2840,
+"glims_area": 2862.202855000003,
+"lakes": {}
+}

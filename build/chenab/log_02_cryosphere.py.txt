@@ -1,0 +1,7 @@
+C:\Users\Owner\anaconda3\envs\eo\Lib\site-packages\ee\deprecation.py:207: DeprecationWarning: 
+
+Attention required for COPERNICUS/DEM/GLO30! You are using a deprecated asset.
+To make sure your code keeps working, please update it.
+Learn more: https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_DEM_GLO30
+
+  warnings.warn(warning, category=DeprecationWarning)

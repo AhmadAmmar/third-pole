@@ -49,3 +49,8 @@
   show. Replace images ("the river took", "grows the lakes", "the same economy") with the physical or economic process.
 - Proposal slides may argue, but in plain statements of what should be done and why.
 - Run build/style_audit.py before publishing: it lists every title and flags figurative words.
+
+## Seasons matter for water detection (2026-11-25)
+- Qosh Tepa canal: October-November water composites show the Amu Darya shifting but not the canal, likely dry after
+  the irrigation season. Detect canals from summer (June-August) water or from the earthworks themselves (a straight
+  strip of new bare soil), not autumn water alone.
